@@ -1,7 +1,26 @@
 # Resume here
 
-**Last session: 27 October 2026.** Parts 2 and 3 of `PLAN.md` section 7a are closed and Part 4 is
-begun. State:
+**Status check, 9 December 2026** (checks only, at Carlos's request; no work session):
+
+- The critique (arXiv:2602.16495) is still at version 1 of 18 February 2026. The revised version its
+  authors announced on 27 October has not been posted (arXiv API and listing page; web search).
+- No reply from An T. Le to the letter of 27 October, and no bounce. Carlos answered the critique's
+  authors himself on 27 October (thanks, and the wiki link), so the "E-mail 4" draft in note 03 is
+  superseded; permission to quote their reply has not been asked.
+- Still unsent: the letter to Applied Physics (note 03) with `REPORT.md`, which Carlos has not yet
+  read end to end. The two WarpFactory issues (note 10) wait on that letter.
+- New and unread, found in passing: arXiv:2610.17629 (Idrissov, 13 October 2026), "Exact radial
+  stability threshold for a Minkowski-Schwarzschild thin shell", which calls that shell "the simplest
+  model of a subluminal warp drive". `REPORT.md` and register row C7 say that no stability analysis
+  exists; read this paper before the report goes out.
+- Notes 11 to 15 (the readings and the flattened shell) were added on 27 and 30 October by a side
+  session. Proposed and not started: Le's elastic-shell solver at our parameters; the comoving-frame
+  test (C6); an analytic derivation of the shift ceiling; a review of the report by a second model
+  family.
+- No outside activity on the repository (no issues, forks or stars).
+
+**Last work session: 27 October 2026** (readings added 30 October). Parts 2 and 3 of `PLAN.md`
+section 7a are closed and Part 4 is begun. State:
 
 - `REPORT.md` at the root is the draft report for the two-week comment window (PLAN section 2 and
   Step 7). It is a draft: Carlos has not yet read it end to end.
@@ -37,7 +56,10 @@ note where the field reads.
   float64 first; `JAX_PLATFORMS=cpu`).
 - `wiki/`: clone of the GitHub wiki, own git repository on `master`; push main first, the figures
   are linked from raw.githubusercontent.
-- The Gmail connector: signed into his work address (business), not his personal address.
+- The Gmail connector sends as his work address. Replies to that address are forwarded into the
+  connector's mailbox with the domain's no-reply address shown as sender, so search for them by
+  subject or keyword, never by the sender's domain; the thread list also drops the dots from
+  addresses (display only). No e-mail address of Carlos's belongs in any file of this repository.
 
 ## Traps a fresh session would otherwise rediscover
 

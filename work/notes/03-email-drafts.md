@@ -123,7 +123,13 @@ it in the upcoming version; other mistakes in Fuchs et al. remain and the broade
 remains valid; a significantly revised version will be uploaded to arXiv in a few weeks. Register row
 C1 and `REPORT.md` (section 4.1, appendix) updated.
 
-## E-mail 4: Carlos's reply to Barzegar, Buchert and Vigneron — draft, to send from his personal address
+## E-mail 4: Carlos's reply to Barzegar, Buchert and Vigneron — draft, superseded
+
+**Superseded (recorded 9 December 2026).** Carlos answered them himself on 27 October, in the same
+thread: thanks for the quick response, that he looks forward to the revised arXiv paper, and the link
+to the wiki. The draft below was not sent. Still unasked from it: permission to quote their reply
+verbatim, and notice that the draft report will follow with a two-week window. Status on 9 December:
+their paper is still at version 1 on arXiv, and Dr Le has not replied.
 
 Subject: Re: A question on condition (B.3) in Appendix B of arXiv:2602.16495, from a hobbyist project
 
