@@ -32,6 +32,12 @@ report; the two WarpFactory issues drafted in note 10 for him to post once the a
 asked. Open: the replies, the appendix, Zenodo. Side reading the same day, at Carlos's request and
 filed as a dead end: seven papers on energy bounds, measurement and emergent gravity, none of which
 offers another source for the shell's mass-energy (note 11).
+Update 9 December: status check (the critique is still at version 1 on arXiv; no reply from Le), and
+one new source that changes a register row: the thin-shell stability paper of Idrissov with the two
+instability papers behind it (note 16, `work/stability/`). The hoop stress gains a third, analytic
+route (0.078 against 0.077); C7 now says what is known: stiffness bound for radial stability, fluid
+thin shells found unstable at every multipole sampled, thick or solid walls open. The elastic-shell run, when it
+happens, should ask Le's solver about stability and not only equilibrium.
 
 ## 0. The question
 

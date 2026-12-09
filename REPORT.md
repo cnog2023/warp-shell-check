@@ -30,6 +30,7 @@ nobody had published. The findings, each computed two ways:
 | How much shift the shell carries | **0.09 to 0.10 times the compactness**, at every compactness from 1/3 to 1/100, by WarpFactory's sampled check, a dense null check and warpax's exact check alike. The paper's 0.02 passes; the ceiling at its compactness is 0.030 to 0.033 | sections 4.4, 4.5 |
 | Combined | A shell whose material sustains a strength-to-energy ratio s can carry a shift of about **0.13 s**: centimetres per second for graphene | section 4.4 |
 | A matter model that needs no strength | A swarm of orbiting particles (Einstein's 1939 cluster) supports the same density with a third of the stress and none of it radial, at orbital speeds up to 0.46 c; it makes the physics consistent and the engineering no closer | section 4.3 |
+| Is the shell stable? | Not analysed in the paper. The thin-shell version of it has been since: it holds its radius only if the wall's sound speed exceeds 0.37 c at the paper's mass, and with a fluid wall it was found unstable to wrinkling at every angular scale examined (Yang, Bonga and Pan 2023; Pitre, Schneider and Poisson 2026). A solid or thick wall is the open case | section 4.3 |
 | The critique's central derivation | Its Appendix B imposes a condition the construction never uses and gets the sign of the inner pressure wrong; its broader objection, that no constitutive law is named, stands | section 4.1 |
 | The paper's own figures | Reproduced, same pictures; their amplitudes are 1 to 11 % above the published script's output because the figures were smoothed 12 % less, at the span ratio the paper states rather than the one the code carries | section 4.6 |
 | Two defects in WarpFactory | Its energy-condition sampling demands a GPU as shipped; its Null and Weak maps lower indices with the wrong metric and fail about 1.5 times too early above the paper's point. The published figures are unaffected | section 4.7 |
@@ -185,12 +186,44 @@ every ratio in this report depends on the compactness alone, so a shell of the s
 scaled to 50 cm needs the same strength-to-energy ratio and carries the same shift, with a mass of
 3e17 kg at 6e17 kg/m^3, nuclear density; a smaller shell of the same compactness is denser, not
 weaker. For scale the other way, the pressure at the centre of a heavy neutron star is about 1e35 Pa,
-against 2.6e39 Pa here.
+against 2.6e39 Pa here, and the paper's own shell, at 1.5e23 kg/m^3, is about 660,000 times denser
+than nuclear matter.
+
+**A third route, from the thin-shell limit.** If all the matter sat in an infinitely thin wall
+between a flat interior and a Schwarzschild exterior, the junction conditions would fix the wall's
+tangential pressure over its energy density at (1 - k)/(4k), where k is the rate of interior clocks
+relative to distant ones (Idrissov 2026, arXiv:2610.17629, eq. 7, where it is called s). Our thick
+shell has k = 0.762, which corresponds to a thin shell at 16.2 m, inside the wall, and a predicted
+ratio of 0.078. Our tangential pressure integrated through the wall, over the energy density
+integrated the same way, is 0.077 (`work/stability/thin_shell_benchmark.py`). The agreement is to
+about one percent for integration over proper thickness, the definition of a surface density; the
+two other weightings tried give 0.082 (coordinate radius) and 0.046 (area). The thin-shell formula
+uses only the mass and the clock rate.
 
 ### 4.3 What could supply the stress: two matter models
 
 The paper does not name a material, and "stable" in it means in equilibrium by construction; no
-stability analysis appears in the paper, and we performed none. Two candidate models exist.
+stability analysis appears in the paper, and we performed none. Two candidate models exist, and since
+2023 the literature on thin shells says what any of them has to survive.
+
+**What the thin-shell literature says about stability** (`work/notes/16`). Three results concern the
+thin-walled version of this shell, flat inside and Schwarzschild outside. (1) Radially, the wall must
+be stiff: its squared sound speed must exceed a bound that Idrissov (2026, a preprint) gives in closed
+form and that we re-derived independently to 1e-15. Evaluated at our shell's equivalent radius it is
+0.13, a sound speed above 0.37 c; across the compactness scan it is 0.24 times the compactness, a
+second material requirement next to the strength law. (2) Non-radially, Yang, Bonga and Pan (2023)
+showed that a membrane whose in-plane pressure and surface density have the same sign is unstable to
+warping at short wavelengths, and Pitre, Schneider and Poisson (2026) found numerically a growing
+mode at every multipole they sampled from 2 up, for every sampled compactness and adiabatic index, for
+exactly this configuration with a perfect-fluid wall, and in the Newtonian limit as well. The growth
+time scales as (R^3/GM)^(1/2), which is 1.2e-7 s here. They note that an earlier study of a shell
+with a de Sitter interior (Pani et al.) found no unstable mode, a disagreement they do not resolve.
+(3) The remedies named are rigidity against bending or shear, and thickness; dissipation is not one.
+Our shell has the unstable sign combination, positive energy density with tangential compression,
+but its wall is half its radius and its stress is anisotropic, a case Yang, Bonga and Pan call
+"currently unknown". So the word "stable" in the paper rests on equilibrium alone, the fluid
+thin-shell analogue has been found unstable in two independent analyses, and whether a thick or solid
+wall escapes is an open question that neither the paper nor the critique addresses.
 
 **An elastic shell.** Le's second paper solves the Einstein-elastic boundary-value problem for a
 self-gravitating shell with two free faces; we have not reproduced it and cite it as the place where
@@ -339,8 +372,9 @@ disagreed with separately.
   of anything real carries a shift worth the name. A swarm of orbiting particles removes the strength
   problem and leaves two Jupiter masses at half light speed inside 20 metres.
 - **What the dispute looks like from the numbers.** The paper's descriptive claims about its own
-  object are correct and understated; its word "stable" means equilibrium, and no stability analysis
-  exists on either side. The critique's specific derivation does not describe the construction, and
+  object are correct and understated; its word "stable" means equilibrium, and neither side offers a
+  stability analysis, while the thin-shell literature finds the fluid analogue unstable (section
+  4.3). The critique's specific derivation does not describe the construction, and
   its general objection does. Le's toolkit decides the energy conditions where sampling could only
   estimate them, and the two agree on every verdict that matters here.
 
@@ -354,7 +388,7 @@ disagreed with separately.
 | C4 | WarpFactory's sampled observer check is sufficient | For the verdict on a case, yes; it misses 5 to 66 % of the violating cells at the first failing shift and almost none when the violation is deep |
 | C5 | A shift of 0.02 satisfies all four energy conditions | Yes, for every observer, in both toolkits; the ceiling is 0.030 to 0.033 |
 | C6 | The "comoving frame" obtained by a Galilean transformation is legitimate | Not tested here; interpretive |
-| C7 | The shell is "stable" | Equilibrium by construction; no stability analysis exists; what could supply the stress is section 4.3 |
+| C7 | The shell is "stable" | Equilibrium by construction; no stability analysis in the paper or the critique. The thin-shell analogue needs a wall with sound speed above 0.37 c to hold its radius and, with a fluid wall, was found unstable at every multipole sampled from 2 up; a thick or solid wall is the open case (section 4.3) |
 | C8 | The pressure step integrates the TOV equation | The code applies a solid-sphere closed form, and so does the paper's Figure 4; an initial guess, smoothed afterwards |
 | C9 | WarpFactory's four condition maps are evaluated consistently | The Null and Weak maps use the coordinate metric where the Dominant and Strong use Minkowski; spurious violations above the paper's point, none at it |
 | C10 | The published live script is the configuration behind the paper's figures | The figures were smoothed 12 % less, at ratio 1.72 against the code's 1.79, and sampled every 2 mm; every amplitude difference follows |
@@ -379,7 +413,8 @@ summarised without, and what is right in it will change this text.
 
 Everything is in the repository. `work/precision-probe/` holds the solver error budget;
 `work/hollow-shell/` the TOV routes; `work/shell/` the replica, the identity, the smoothing sweep,
-the compactness scan and the swarm; `work/matrix/` the shift matrix from CI, its analysis, the
+the compactness scan and the swarm; `work/stability/` the thin-shell benchmark and the stability
+bound; `work/matrix/` the shift matrix from CI, its analysis, the
 Null/Weak replica and the exact warpax check; `work/wf-reproduction/` the figure pairs, the
 digitised curves, the smoothing fit and the workbook. Each folder's `README.md` gives the commands;
 `INDEX.md` lists the sources; `CLAIMS.md` the register. The MATLAB jobs run on GitHub Actions under
@@ -397,9 +432,12 @@ reproduced under its CC BY 4.0 licence with attribution.
   figures' smoothing the hoop stress is 9 % higher and the ceiling would be slightly lower, not
   recomputed.
 - The energy-condition verdicts are pointwise. Averaged conditions, dynamics, acceleration and
-  superluminal cases are outside this work; so is any stability analysis.
-- The swarm model is a consistency check, not a design; collisionlessness at nuclear density is an
-  assumption.
+  superluminal cases are outside this work; so is any stability analysis of our own. What section 4.3
+  reports on stability is the thin-shell literature applied to our numbers: we know of no analysis
+  of a thick shell with anisotropic stress and have not searched for one systematically, and
+  Idrissov's paper is a preprint, not yet peer reviewed.
+- The swarm model is a consistency check, not a design; collisionlessness at 660,000 times nuclear
+  density is an assumption, and its stability against buckling has not been examined.
 - The exactness of the warpax check is in the observer problem; the stress-energy it checks is still
   WarpFactory's finite-difference result, with its noise of about 1e-7 rho0.
 

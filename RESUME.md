@@ -9,10 +9,21 @@
   superseded; permission to quote their reply has not been asked.
 - Still unsent: the letter to Applied Physics (note 03) with `REPORT.md`, which Carlos has not yet
   read end to end. The two WarpFactory issues (note 10) wait on that letter.
-- New and unread, found in passing: arXiv:2610.17629 (Idrissov, 13 October 2026), "Exact radial
-  stability threshold for a Minkowski-Schwarzschild thin shell", which calls that shell "the simplest
-  model of a subluminal warp drive". `REPORT.md` and register row C7 say that no stability analysis
-  exists; read this paper before the report goes out.
+- Found in passing and read the same day (note 16, `work/stability/`): arXiv:2610.17629 (Idrissov,
+  13 October 2026), the thin-shell version of the Fuchs shell, with Pitre, Schneider and Poisson 2026
+  and Yang, Bonga and Pan 2023. Its junction formula reproduces our integrated hoop stress (0.078
+  predicted, 0.077 measured); radial stability needs a wall with sound speed above 0.37 c at the
+  paper's mass (0.24 x compactness in general; formula re-derived to 1e-15); a fluid thin shell was
+  found unstable at every multipole sampled; the thick anisotropic case is open. `REPORT.md` sections 4.2, 4.3, 5,
+  6 and 9, register row C7, `INDEX.md` B8 and the wiki (Findings 13) were updated. The draft report's
+  "nuclear density" for the paper's shell was wrong: it is 660,000 times nuclear.
+- **History rewritten once, on 9 December 2026** (git-filter-repo, `--replace-text`, to take
+  Carlos's contact details out of three files in every revision). 13 of 36 commits changed their
+  hash; the other 23, and every file at the head, are unchanged. Carlos published it himself with a
+  forced push and this checkout was moved onto the new history the same day; the wiki was not
+  affected. Local only: the old-to-new commit map in this checkout's `.git` folder, and one
+  follow-up for Carlos drafted in the locally ignored folder `private/`. Rule: none of Carlos's own
+  addresses in any file of this repository; write "his personal address" or "his work address".
 - Notes 11 to 15 (the readings and the flattened shell) were added on 27 and 30 October by a side
   session. Proposed and not started: Le's elastic-shell solver at our parameters; the comoving-frame
   test (C6); an analytic derivation of the shift ceiling; a review of the report by a second model
