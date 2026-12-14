@@ -21,8 +21,10 @@ only). Judgements are marked **[mine]**.
   needs,** at the same compactness: 0.18 times the compactness against our 0.76. That softens our
   strength number by a factor of four and changes nothing about the conclusion: the gap to a real
   material is still a factor of about a hundred million.
-- **One of our own checks got a caveat.** The thin-shell formula that matched our hoop stress to one
-  percent misses Le's shell by 16 percent, so that match is not a general law.
+- **One of our own checks got a caveat.** The thin-shell formula matches our hoop stress to one
+  percent, and that holds at every compactness we scanned. It misses Le's shell by 16 percent. So the
+  match belongs to the paper's construction and is not a law for every thick shell; why the two
+  shells differ is not worked out.
 
 ## 2. What Le's benchmark is
 
@@ -60,8 +62,13 @@ Reading **[mine]**:
 - Graphene's strength-to-energy ratio of 6e-10 (`REPORT.md` 4.2) would then allow a compactness of
   about 3e-9 instead of 8e-10. Against 1/3 that is still a factor of 1e8.
 - The thin-shell benchmark of note 16 agreed to one percent for the Fuchs shell at compactness 1/3
-  and is 16 percent off here. It should be evaluated across our compactness scan before the report
-  calls it a third route without qualification. Not done.
+  and is 16 percent off here. Checked the same day across our compactness scan
+  (`work/stability/thin_shell_scan.py`): for the Fuchs construction the integrated tangential
+  pressure is 0.990 of the junction value at compactness 1/3 and 1.004 to 1.008 of it from 1/10 down
+  to 1e-4, where it equals 0.162 x compactness against Le's 0.135. The one-percent agreement is
+  therefore a property of the Fuchs construction at every compactness, and not of thick shells in
+  general. The difference between the two shells (their pressure split and density profile, in the
+  sense of a virial balance) is not worked out.
 
 ## 5. What the paper says about stability (section 6.1, l. 880-925; abstract l. 88-93)
 
@@ -87,7 +94,8 @@ Reading **[mine]**:
 1. The elastic solver at higher compactness, towards the paper's 1/3: whether solutions exist, and
    where the material law, the energy conditions or causality give out. This is the run "at our
    parameters" and it has not been attempted.
-2. The thin-shell benchmark of note 16 across our compactness scan (section 4, third reading).
+2. Why Le's shell sits at 0.84 of the thin-shell junction value and the Fuchs construction at 1.00
+   (section 4, third reading): a virial accounting of both profiles.
 3. Le's radial-stability theorem (l. 1543, Theorem I.1) and its conditions: not read.
 4. The paper's Ref. 21 on elastic membranes: not identified or read.
 5. Report section 4.3 and the wiki: one paragraph of the report updated today; no wiki section and

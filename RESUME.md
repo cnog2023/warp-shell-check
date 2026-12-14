@@ -13,9 +13,10 @@
   then no further credits on this task). Done: note 17, `work/elastic/`. Le's example 11 reproduced
   exactly; his benchmark needs a peak stress of 0.18 x compactness against our 0.76; his paper
   proves radial stability at weak gravity only and calls shape-changing stability unresolved.
+  The thin-shell benchmark of note 16 holds within 1 % at every compactness of our scan
+  (`work/stability/thin_shell_scan.py`), while Le's shell sits at 0.84 of it: unexplained.
   **Next, on Carlos's word only:** the five items of note 17 section 6, first the elastic solver at
-  higher compactness and the thin-shell benchmark across our scan; then report 4.3 and a wiki
-  section with a figure.
+  higher compactness; then report 4.3 and a wiki section with a figure.
 - Found in passing and read the same day (note 16, `work/stability/`): arXiv:2610.17629 (Idrissov,
   13 October 2026), the thin-shell version of the Fuchs shell, with Pitre, Schneider and Poisson 2026
   and Yang, Bonga and Pan 2023. Its junction formula reproduces our integrated hoop stress (0.078
