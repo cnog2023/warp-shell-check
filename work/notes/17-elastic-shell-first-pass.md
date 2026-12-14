@@ -74,14 +74,18 @@ Reading **[mine]**:
 
 - Radial: a positive energy bound gives a lower bound on squared oscillation frequencies; the
   sufficient criterion "holds at sufficiently small coupling" (l. 904-905), that is, for weak
-  gravity. Nothing is claimed at compactness 1/3.
+  gravity. Nothing is claimed at compactness 1/3. The theorem itself (Theorem I.1, l. 1543-1551) is
+  a sufficient condition that can be evaluated for any given equilibrium: if the quantity in its
+  eq. 85 has a positive lower bound across the wall, every radial eigenfrequency squared is at least
+  that bound; for the benchmark the paper gives about 1.8e-3 in its units (l. 905-906).
 - Twisting (odd parity): exponentially growing modes are excluded for every angular harmonic, with
   no bound on decay (l. 907-911).
 - Shape-changing: "Nonspherical even-parity and rotating stability remain unresolved." (l. 913).
   The paper cites the perfect-fluid thin-shell result (growing even-parity modes at every sampled
-  compactness, adiabatic index and multipole from 2 up, l. 914-916, our note 16) and a result on
-  elastic membranes that are radially stable but unstable to dipolar displacements (l. 916-918, its
-  Ref. 21, not read by us), and concludes: "Neither result decides the stability of this
+  compactness, adiabatic index and multipole from 2 up, l. 914-916: Pitre, Schneider and Poisson,
+  reference at l. 2388, our note 16) and a result on elastic membranes that are radially stable but
+  unstable to dipolar displacements (l. 916-918: Mourão, Natário and Vicente, "Relativistic elastic
+  membranes: rotating disks and Dyson spheres", reference at l. 2391, not read by us), and concludes: "Neither result decides the stability of this
   finite-thickness, self-gravitating solid." (l. 918-919).
 - On transferring results: the limit of vanishing thickness "is singular" (l. 922), and neither the
   thin-shell instabilities nor his own estimates "can be transferred across that limit without a
@@ -96,7 +100,9 @@ Reading **[mine]**:
    parameters" and it has not been attempted.
 2. Why Le's shell sits at 0.84 of the thin-shell junction value and the Fuchs construction at 1.00
    (section 4, third reading): a virial accounting of both profiles.
-3. Le's radial-stability theorem (l. 1543, Theorem I.1) and its conditions: not read.
-4. The paper's Ref. 21 on elastic membranes: not identified or read.
+3. Le's radial-stability criterion (Theorem I.1, eq. 85) evaluated along elastic equilibria of
+   rising compactness: the statement was read, the proof and appendix K were not, and no evaluation
+   was made.
+4. Mourão, Natário and Vicente on elastic membranes: identified, not fetched or read.
 5. Report section 4.3 and the wiki: one paragraph of the report updated today; no wiki section and
    no figure yet.
