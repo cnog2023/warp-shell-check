@@ -9,6 +9,13 @@
   superseded; permission to quote their reply has not been asked.
 - Still unsent: the letter to Applied Physics (note 03) with `REPORT.md`, which Carlos has not yet
   read end to end. The two WarpFactory issues (note 10) wait on that letter.
+- **14 December, elastic-shell step started and stopped on the clock** (Carlos: work until 13:00,
+  then no further credits on this task). Done: note 17, `work/elastic/`. Le's example 11 reproduced
+  exactly; his benchmark needs a peak stress of 0.18 x compactness against our 0.76; his paper
+  proves radial stability at weak gravity only and calls shape-changing stability unresolved.
+  **Next, on Carlos's word only:** the five items of note 17 section 6, first the elastic solver at
+  higher compactness and the thin-shell benchmark across our scan; then report 4.3 and a wiki
+  section with a figure.
 - Found in passing and read the same day (note 16, `work/stability/`): arXiv:2610.17629 (Idrissov,
   13 October 2026), the thin-shell version of the Fuchs shell, with Pitre, Schneider and Poisson 2026
   and Yang, Bonga and Pan 2023. Its junction formula reproduces our integrated hoop stress (0.078

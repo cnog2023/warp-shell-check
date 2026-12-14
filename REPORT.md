@@ -226,9 +226,15 @@ thin-shell analogue has been found unstable in two independent analyses, and whe
 wall escapes is an open question that neither the paper nor the critique addresses.
 
 **An elastic shell.** Le's second paper solves the Einstein-elastic boundary-value problem for a
-self-gravitating shell with two free faces; we have not reproduced it and cite it as the place where
-the strength question is treated properly. The ratios above say what the elasticity would have to
-be.
+self-gravitating shell with two free faces. We reproduced its published benchmark with its own code
+(`work/elastic/`, note 17): a shell of the same 10 to 20 proportions at compactness 0.003, made of a
+relativistically stiff solid. Its peak tangential pressure over its energy density is 0.18 times the
+compactness, against 0.76 for the paper's construction: an elastic equilibrium spreads the stress
+that the paper's profile concentrates at the inner wall. The comparison is not like for like
+(another density profile, one choice of moduli), and we have not run the elastic solver at the
+paper's compactness. On stability the same paper proves radial linear stability at weak gravity,
+excludes growing twisting modes, and states that shape-changing stability is unresolved and that
+thin-shell results cannot be carried over to a thick solid without a separate derivation.
 
 For the record, the warp-drive literature's one attempt to name an ordinary-matter source for a
 positive-energy warp geometry, Lentz's conducting plasma with electromagnetic fields (Class. Quantum
