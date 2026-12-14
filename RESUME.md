@@ -13,6 +13,10 @@
   then no further credits on this task). Done: note 17, `work/elastic/`. Le's example 11 reproduced
   exactly; his benchmark needs a peak stress of 0.18 x compactness against our 0.76; his paper
   proves radial stability at weak gravity only and calls shape-changing stability unresolved.
+  Last minutes: Le's benchmark material has elastic equilibria up to compactness 0.47
+  (`work/elastic/elastic_compactness_scan.py`, note 17 section 7), with a peak stress near 1/3 of
+  about 0.09 of the energy density against our 0.194; our shooting is validated at the benchmark
+  only, so treat this as a first result to be checked.
   The thin-shell benchmark of note 16 holds within 1 % at every compactness of our scan
   (`work/stability/thin_shell_scan.py`), while Le's shell sits at 0.84 of it: unexplained.
   **Next, on Carlos's word only:** the five items of note 17 section 6, first the elastic solver at

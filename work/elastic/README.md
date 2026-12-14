@@ -3,6 +3,7 @@
 | File | What |
 |---|---|
 | `le_benchmark_ratios.py` | Reads the static profile written by warpax's example 11 and prints the stress ratios we compare with our own: peak and integrated tangential pressure over energy density, in units of the compactness, and the thin-shell junction value of note 16 |
+| `elastic_compactness_scan.py` | Le's constitutive law and structure equations, executed in memory from `repos/warpax/examples/11_elastic_shell.py` with the relaxed energy density scaled up, and our own shooting: elastic equilibria of the benchmark material from compactness 0.003 to 0.47 (note 17, section 7). Run: `.venv\Scripts\python work\elastic\elastic_compactness_scan.py` (needs the `_le_copy` folder to exist) |
 | `_le_copy/` | Scratch copy of `repos/warpax/examples/11_elastic_shell.py` with its input data, and what it regenerates. Ignored by git: Le's code and data stay in his repository |
 
 Reproduce (from the repository root; the example needs scipy and sympy, both in `.venv`):

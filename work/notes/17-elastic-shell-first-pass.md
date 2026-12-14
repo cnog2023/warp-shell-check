@@ -26,6 +26,14 @@ only). Judgements are marked **[mine]**.
   match belongs to the paper's construction and is not a law for every thick shell; why the two
   shells differ is not worked out.
 
+- **The same solid carries the paper's compactness, on paper** (section 7, added in the last
+  minutes). Turning gravity up in Le's own equations, with his benchmark material unchanged, gives
+  balanced shells up to a compactness of at least 0.47, past the paper's 1/3. Near 1/3 the wall is
+  squeezed by about 20 percent and its peak sideways pressure is about 0.09 of its energy density,
+  less than half of the 0.19 the paper's construction needs. The material is an idealised solid in
+  which sound travels at 0.58 of light speed, pushed far beyond the small strains its law was
+  written for, and nothing here says the result is stable.
+
 ## 2. What Le's benchmark is
 
 From `repos/warpax/results/elastic_shell/README.md`: units G = c = 1; reference radii (10, 20);
@@ -93,11 +101,48 @@ Reading **[mine]**:
   0.37 c and the wrinkling instability are statements about thin shells, which is how note 16 and
   the report label them.
 
+## 7. The benchmark material at rising compactness (`work/elastic/elastic_compactness_scan.py`)
+
+The script executes, in memory and unmodified, the constitutive law and structure equations of Le's
+example 11 with the relaxed energy density m0 multiplied by a factor (moduli kept at m0/5 and m0/10,
+reference radii 10 and 20), and shoots on the inner tangential stretch with our own wider bracket.
+At factor 1 it returns Le's benchmark (compactness 2.9321e-3, inner stretch 1.00147, faces 9.9853
+and 19.9832, cavity lapse 0.99811). Ten seconds for the table.
+
+| Factor on m0 | Compactness 2M/b | Faces a, b | Inner tangential n_t | Cavity lapse | Peak p_t / peak rho | Same / compactness | (rho - max abs p) / peak rho, minimum | Radial sound speed squared |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 2.93e-3 | 9.985, 19.983 | 1.0015 | 0.9981 | 5.30e-4 | 0.181 | 0.999 | 0.333 |
+| 3 | 8.80e-3 | 9.956, 19.949 | 1.0045 | 0.9943 | 1.60e-3 | 0.182 | 0.997 | 0.333 to 0.334 |
+| 10 | 2.93e-2 | 9.851, 19.829 | 1.0152 | 0.9810 | 5.42e-3 | 0.185 | 0.989 | 0.333 to 0.334 |
+| 30 | 8.80e-2 | 9.535, 19.469 | 1.0488 | 0.9418 | 1.72e-2 | 0.195 | 0.965 | 0.334 to 0.337 |
+| 60 | 0.177 | 9.012, 18.873 | 1.1096 | 0.8795 | 3.78e-2 | 0.214 | 0.923 | 0.336 to 0.344 |
+| 100 | 0.298 | 8.199, 17.928 | 1.2197 | 0.7869 | 7.42e-2 | 0.249 | 0.847 | 0.344 to 0.368 |
+| 150 | 0.466 | 6.838, 16.251 | 1.4623 | 0.6384 | 0.152 | 0.327 | 0.688 | 0.371 to 0.454 |
+| 200, 300 | no equilibrium found with inner stretch between 0.99 and 1.60 | | | | | | | |
+
+Reading **[mine]**, with the limits stated first:
+
+- Limits. The shooting is ours and is validated only at factor 1. The material law is Le's
+  quasi-Hookean model, written for small strain and here taken to stretches of 1.2 to 1.5. Only the
+  radial longitudinal sound speed and the static-frame dominant-condition margin are reported; the
+  other wave speeds, the conditions for all observers, and stability are not examined. Whether the
+  missing equilibria at factors 200 and 300 mean a maximum compactness or a bracket that is too
+  narrow is not determined.
+- Within those limits: the same idealised solid that Le uses at compactness 0.003 has equilibria
+  on both sides of the paper's 1/3 (0.298 and 0.466), with the dominant-condition margin positive
+  and the radial sound speed below light. Interpolating between the two, the peak tangential
+  pressure at 1/3 is about 0.09 of the peak energy density, against 0.194 for the Fuchs
+  construction (`work/shell/RESULTS.md`).
+- So the strength demand of the paper's shell is in part a property of its construction: an elastic
+  equilibrium of the same proportions needs about half the peak stress at the paper's compactness
+  and about a quarter of it in weak gravity. The material that does it is hypothetical: a solid
+  with sound at 0.58 c and a strength of nearly a tenth of its rest energy.
+
 ## 6. Not done (stopped at 13:00)
 
-1. The elastic solver at higher compactness, towards the paper's 1/3: whether solutions exist, and
-   where the material law, the energy conditions or causality give out. This is the run "at our
-   parameters" and it has not been attempted.
+1. The elastic sequence of section 7 done properly: a run exactly at compactness 1/3, a check of
+   our shooting against a boundary-value solver, the other wave speeds, the energy conditions for
+   all observers with warpax, the maximum compactness of this material, and other moduli.
 2. Why Le's shell sits at 0.84 of the thin-shell junction value and the Fuchs construction at 1.00
    (section 4, third reading): a virial accounting of both profiles.
 3. Le's radial-stability criterion (Theorem I.1, eq. 85) evaluated along elastic equilibria of
