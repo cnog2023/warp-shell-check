@@ -1,0 +1,20 @@
+check of the orbit integration against warpax
+   8 orbits followed for 2000 m of proper time: this script's Hamiltonian RK4 (step 0.5 m) against warpax's integrator
+   pericentre, apocentre [m] | turns (about) | largest distance between the two paths [m] | at the end [m]
+    21.61,  21.68 |   7.4 | 1.51e-06 | 1.51e-06
+     5.22,  25.82 |   5.6 | 4.30e-07 | 4.30e-07
+    12.67,  14.85 |   6.4 | 2.64e-07 | 2.64e-07
+    18.88,  23.02 |   7.4 | 2.62e-06 | 2.62e-06
+    13.63,  15.07 |   6.7 | 3.06e-07 | 3.06e-07
+    13.88,  21.48 |   7.2 | 1.37e-06 | 1.37e-06
+     4.48,  24.39 |   5.6 | 3.90e-07 | 3.90e-07
+     9.37,  16.22 |   6.0 | 2.64e-07 | 1.77e-07
+   largest distance over all: 2.62e-06 m
+check of the averaging and of the linear programmes
+   24 orbits, 4000 steps of 0.5 m: energy and flux per bin, this script's run against a NumPy recomputation on warpax's path
+   largest difference over largest entry, worst orbit: energy per bin 4.8e-09, flux per bin 4.1e-04, flow along the required direction 7.3e-04
+   the same flow with the required direction interpolated linearly: 1.0e-01 for the orbit between 21.61 and 21.68 m
+   the three programmes on 24 of these orbits and their partners: optimum, the same from the weights, dual optimum
+      total   : 0.044644304  0.044644304  0.044644304   (largest excess of energy in a bin 8.7e-19)
+      supplied: 0.031801199  0.031801199  0.031801195   (largest excess 4.6e-09)
+      pattern : 0.990753486  0.990753494  0.990753539   (largest excess 4.3e-08)

@@ -37,3 +37,6 @@ work/wf-reproduction/paper_curves.csv
 
 # Scratch copy of warpax example 11 and its regenerated output (other people's code, never committed)
 work/elastic/_le_copy/
+
+# Per-orbit tables of the orbit experiment, several MB and regenerable with swarm_orbits.py
+work/shift-matter/swarm_orbits_C*.csv

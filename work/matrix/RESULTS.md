@@ -13,17 +13,20 @@ dropped on every side. Figure: `matrix_fine.png`; coarse pass `matrix_coarse.png
 First failing shift per compactness, as a bracket between the largest passing and the smallest
 failing value tested. "Sampled dominant" is WarpFactory's own check (100 directions x 10 speeds).
 "Null, 4000 directions" is a direct minimisation of the null contraction in the Eulerian frame.
-"Swarm" is the largest shift at which every active point is still Hawking-Ellis Type I with the
-trace condition satisfied, the condition for the matter to be a swarm of subluminal particles.
+"Trace" is the largest shift at which every active point is still Hawking-Ellis Type I with the
+trace condition satisfied. (Corrected 18 December 2026: this column was headed "Swarm-realisable
+everywhere". The trace condition is necessary for the matter to be a swarm of subluminal particles
+and not sufficient: every principal pressure must be non-negative as well, which fails at zero
+shift already. `work/shift-matter/RESULTS.md` section 1.)
 
-| Compactness 2GM/(R2 c²) | M [kg] | Sampled dominant: passes / fails | Null, 4000 directions | Swarm-realisable everywhere | In units of C (all three) |
+| Compactness 2GM/(R2 c²) | M [kg] | Sampled dominant: passes / fails | Null, 4000 directions | Type I and trace condition everywhere | In units of C (all three) |
 |---|---|---|---|---|---|
 | 0.3333 (the paper) | 4.49e27 | 0.0300 / 0.0333 | 0.0300 / 0.0333 | 0.0300 / 0.0333 | 0.09 / 0.10 |
 | 0.1 | 1.35e27 | 0.0090 / 0.0100 | 0.0090 / 0.0100 | 0.0090 / 0.0100 | 0.09 / 0.10 |
 | 0.0333 | 4.49e26 | 0.0030 / 0.0033 | 0.0030 / 0.0033 | 0.0030 / 0.0033 | 0.09 / 0.10 |
 | 0.01 | 1.35e26 | 0.0009 / 0.0010 | 0.0009 / 0.0010 | 0.0009 / 0.0010 | 0.09 / 0.10 |
 
-Three independent readings put the ceiling in the same place at every compactness:
+Three readings put the ceiling in the same place at every compactness:
 
 **beta_max = (0.09 to 0.10) x compactness**, over a range of 33 in compactness, for this geometry
 and smoothing.
@@ -33,9 +36,16 @@ The margins themselves collapse onto one curve when plotted against shift over c
 density grows as 0.303 rho0 per 0.02 of shift at C = 1/3 and scales as beta / C, because the shift
 profile and its gradients are fixed by the geometry while the energy density is fixed by the mass.
 At the threshold the largest momentum density is 0.40 to 0.45 rho0 at every compactness, which is
-where it reaches the local energy density in the wall; there the stress-energy loses its timelike
+about half the local energy density in the wall, 0.89 rho0 (corrected 18 December 2026: this
+sentence said "where it reaches the local energy density"; the null condition fails where twice the
+momentum density reaches the energy density plus the pressure along the flow,
+`work/shift-matter/RESULTS.md` section 3). There the stress-energy loses its timelike
 eigenvector (the Type I fraction drops below 100 % at exactly the failing shift) and the dominant
-condition's flux bound, the null condition and swarm realisability all fail together.
+condition's flux bound and the null condition fail together. (Corrected 18 December 2026: the
+sentence also named the trace condition. The third column of the table below fails there because
+it asks for a rest frame first; the trace inequality itself holds in every cell of every case of
+the fine run, up to 0.15 C, and first fails at shifts of 1.6 C and more:
+`work/shift-matter/RESULTS.md` section 1.)
 
 ## 2. The paper's own point
 
@@ -58,6 +68,13 @@ model of `work/notes/06`, which needs no strength, the compactness is bounded in
 stability near 1/3, so the swarm ceiling is the paper's: about 0.03, at the paper's two Jupiter
 masses. Within this construction there is no corner in which a shell made of anything real carries
 a shift worth the name.
+
+**Corrected 18 December 2026** (`work/shift-matter/RESULTS.md` sections 1, 4 and 8). The bound
+0.13 x s counts the static stress only. The matter that circulates to produce the shift must itself
+hold a tension that grows with the square of the shift, which lowers the bound to about
+0.26 x s^1.5: about a micrometre per second for graphene (s = 6e-10 there), not centimetres. And the
+swarm has no ceiling of 0.03: a swarm whose matter is at rest on average carries no shift, and free
+orbits deliver about a tenth of the flow the paper's shift needs.
 
 ## 4. WarpFactory's Null and Weak maps use the wrong metric for the index change
 

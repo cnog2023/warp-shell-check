@@ -1,0 +1,31 @@
+1. energy flux q at rest relative to the shell, exact formula against the 3D solver (shift 0.02 C)
+   compactness | largest |q| formula | solver | rms difference / largest | largest difference / largest
+   0.3333 | 0.10865 rho0 | 0.10865 rho0 | 9.83e-06 | 4.06e-05
+   0.1000 | 0.09322 rho0 | 0.09322 rho0 | 6.77e-06 | 2.10e-05
+   0.0333 | 0.09023 rho0 | 0.09023 rho0 | 6.91e-06 | 2.20e-05
+   0.0100 | 0.08929 rho0 | 0.08929 rho0 | 6.96e-06 | 2.23e-05
+2. the ceiling on the shift: predicted from the 1D profiles, against the 3D solver
+   compactness | predicted v/C | at r, angle from the motion | solver v/C | at r | exported bracket
+   0.3333 | 0.0878 | 12.31 m, 90 deg | 0.0911 | 12.3 m | 0.09 to 0.10
+   0.1000 | 0.0961 | 12.30 m, 90 deg | 0.0970 | 12.3 m | 0.09 to 0.10
+   0.0333 | 0.0980 | 12.30 m, 90 deg | 0.0983 | 12.3 m | 0.09 to 0.10
+   0.0100 | 0.0987 | 12.30 m, 90 deg | 0.0988 | 12.3 m | 0.09 to 0.10
+3. how much circulates at the paper's point (compactness 1/3, shift 0.02)
+   forward inside r = 15.32 m, back outside it, at right angles to the motion
+   energy circulating: 1.979e+50 W = 2.202e+33 kg/s; shell mass 4.573e+27 kg; one turnover of the whole mass every 2.08e-06 s
+4. how fast the matter moves relative to the shell (rest frame of the solver's stress-energy, observers at rest in the shell)
+   compactness | shift / C | fastest anywhere in the plane | on the line at right angles to the shift: forward, at r | backward, at r
+   0.3333 | 0.02 | 0.115 c | 0.115 c at 12.3 m | 0.085 c at 17.7 m
+   0.3333 | 0.04 | 0.239 c | 0.239 c at 12.3 m | 0.174 c at 17.7 m
+   0.3333 | 0.05 | 0.308 c | 0.308 c at 12.3 m | 0.221 c at 17.7 m
+   0.3333 | 0.06 | 0.386 c | 0.386 c at 12.3 m | 0.271 c at 17.7 m
+   0.3333 | 0.07 | 0.480 c | 0.480 c at 12.3 m | 0.326 c at 17.7 m
+   0.3333 | 0.08 | 0.605 c | 0.605 c at 12.3 m | 0.388 c at 17.7 m
+   0.3333 | 0.09 | 0.861 c | 0.861 c at 12.3 m | 0.460 c at 17.7 m
+   0.0100 | 0.02 | 0.102 c | 0.102 c at 12.3 m | 0.086 c at 17.9 m
+   0.0100 | 0.04 | 0.212 c | 0.212 c at 12.3 m | 0.176 c at 17.9 m
+   0.0100 | 0.05 | 0.272 c | 0.272 c at 12.3 m | 0.224 c at 17.9 m
+   0.0100 | 0.06 | 0.339 c | 0.339 c at 12.3 m | 0.275 c at 17.9 m
+   0.0100 | 0.07 | 0.416 c | 0.416 c at 12.3 m | 0.331 c at 17.9 m
+   0.0100 | 0.08 | 0.511 c | 0.511 c at 12.3 m | 0.394 c at 17.9 m
+   0.0100 | 0.09 | 0.645 c | 0.645 c at 12.3 m | 0.468 c at 17.9 m

@@ -1,0 +1,37 @@
+1. symbolic, arbitrary shape function, constant v
+   Alcubierre: Lie derivative of the metric along d/dt + v d/dx vanishes identically: True
+      norm of that vector = v**2*(f - 1)**2 - 1;   comoving g_tx = -v*(f - 1);   f and B depend on (x - v t, y, z) only
+   Van Den Broeck: Lie derivative of the metric along d/dt + v d/dx vanishes identically: True
+      norm of that vector = B**2*v**2*(f - 1)**2 - 1;   comoving g_tx = -B**2*v*(f - 1);   f and B depend on (x - v t, y, z) only
+2. numeric, warpax's Alcubierre metric (R = 15, sigma = 0.5)
+   v = 0.1: largest norm of d/dt + v d/dx over the sample -0.9900 (timelike everywhere sampled)
+   v = 0.5: largest norm of d/dt + v d/dx over the sample -0.7500 (timelike everywhere sampled)
+   v = 0.9: largest norm of d/dt + v d/dx over the sample -0.1900 (timelike everywhere sampled)
+   v = 2.0: largest norm of d/dt + v d/dx over the sample +3.0000 (spacelike outside the bubble)
+   largest |Lie derivative| over 1600 points: 2.8e-17;  largest deviation of the norm from -1 + v^2 (1 - f)^2: 4.4e-16
+3. the warp shell: stationary by construction, Killing vector d/dt with norm g_tt = -N^2 < 0 everywhere
+4. the cavity: its inertial coordinates, and the frame in which the observer at rest in the shell has no momentum
+   (a) T = sqrt(N0^2 + v^2) t, X = x - v t turns the cavity metric into -dT^2 + dX^2: True
+       an observer at rest in the shell (x fixed) moves at dX/dT = -v / sqrt(N0^2 + v^2) in these coordinates
+   (a') t' = t + v x / N0^2 alone gives g_t't' = -N0**2, g_t'x = 0, g_xx = (N0**2 + v**2)/N0**2: inside the cavity the shift is a choice of time coordinate
+   (b) observer at rest in the shell: u_x = -v/N0; in the frame A in which the shell moves at +w: u_x(A) = -(-N0**2*w + v)/(N0*sqrt(1 - w)*sqrt(w + 1))
+       it vanishes for w = v/N0**2
+5. the two free-falling observers in the cavity of the paper's shell (shift 0.02)
+   cavity of the paper's shell: g_tt = -0.5802, g_tx = -0.02, g_xx = 1
+   observer at rest relative to the shell: dx/dt = 0, u_x = -0.0263 (not zero), energy per unit mass 0.7617
+   observer of eq. (8), u_i = 0: dx/dt = 0.02 of far-away time; speed relative to the shell measured in the cavity 0.02625 c
+   at that speed the nominal 10 m from the centre to the inner radius R1 take 1.668 microseconds of far-away time, 1.271 of its own (uniform cavity assumed; as built, see below)
+   energy per unit mass of that observer, E = -u_t = 0.7620: below 1, so it cannot leave the shell; leaving needs a speed of 0.648 c in the cavity
+   frame in which the observer at rest in the shell has u_x = 0: the shell moves at w = v / N0^2 = 0.03447 c in it
+   in the construction as built (smoothed wall), the eq. (8) observer released at the centre along the shift:
+      reaches matter of density 1e-06 rho0 at r = 2.99 m after 0.499 microseconds of far-away time, moving at dx/dt = 0.0200
+      reaches matter of density 0.001 rho0 at r = 4.16 m after 0.694 microseconds of far-away time, moving at dx/dt = 0.0200
+      reaches matter of density 0.01 rho0 at r = 5.28 m after 0.880 microseconds of far-away time, moving at dx/dt = 0.0199
+      reaches matter of density 0.1 rho0 at r = 7.26 m after 1.225 microseconds of far-away time, moving at dx/dt = 0.0174
+      if it passed through the matter freely it would turn back at r = 8.39 m, where the lapse equals its energy 0.7620 (density there 0.232 rho0); the metric is uniform to 1e-9 below r = 3.44 m
+6. the paper's Figure 2: the Alcubierre metric after a Lorentz boost with the bubble's velocity
+   x - v t = x' / gamma: the boosted metric does not depend on t'
+   outside the bubble (f = 0): g'_tt = -1, g'_tx = 0, g'_xx = 1
+   inside the bubble  (f = 1): g'_tt = 1/((v - 1)*(v + 1)), g'_tx = v/((v - 1)*(v + 1)), g'_xx = -(v**2 - v - 1)*(v**2 + v - 1)/((v - 1)*(v + 1))
+   the passenger of the original frame (u_i = 0, dx/dt = v): in the boosted frame u^x' = 0, u_x' = -v/(sqrt(1 - v)*sqrt(v + 1))
+   so in the frame of Figure 2 the passengers are the observers with u^i = 0; the condition u_i = 0 selects other observers there

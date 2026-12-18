@@ -1,0 +1,14 @@
+ceiling: largest shift with all four energy conditions satisfied on the central plane (0.2 m grid, margin -1e-4 rho0)
+   optimised S between 10.0 and 20.0 m (strict)
+   compactness | paper's S: v/C, first-order prediction | optimised S: v/C, first-order prediction | gain
+   0.3333 | 0.0911, 0.0878 | 0.1452, 0.1483 | 1.59
+   0.1000 | 0.0970, 0.0961 | 0.1523, 0.1531 | 1.57
+   0.0333 | 0.0984, 0.0980 | 0.1535, 0.1538 | 1.56
+   0.0100 | 0.0988, 0.0987 | 0.1538, 0.1540 | 1.56
+   optimised S between 8.5 and 21.5 m (wide)
+   compactness | paper's S: v/C, first-order prediction | optimised S: v/C, first-order prediction | gain
+   0.3333 | 0.0911, 0.0878 | 0.1934, 0.1990 | 2.12
+   0.1000 | 0.0970, 0.0961 | 0.2020, 0.2035 | 2.08
+   0.0333 | 0.0984, 0.0980 | 0.2035, 0.2039 | 2.07
+   0.0100 | 0.0988, 0.0987 | 0.2039, 0.2040 | 2.06
+written: ceiling_3d.csv

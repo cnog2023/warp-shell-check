@@ -168,7 +168,9 @@ Goes with the draft report (PLAN Step 7). Addresses from the paper's author line
 (jared@appliedphysics.org, `sources/papers-text/2024_fuchs...txt` line 56) and the contributing
 guide (create@appliedphysics.org, PLAN section 3, Step 7). Carries the register's questions to the
 authors: the pressure step (C8), the configuration behind Figures 4 to 10 (C10), and the two toolkit
-defects (C9 and the GPU flag), with the report attached and a two-week comment window.
+defects (C9 and the GPU flag), with the report attached and a two-week comment window. Revised
+18 December 2026: the "centimetres per second" of the earlier draft is corrected, and item 4 carries
+the four questions on the shift (C6, C12, C13; report sections 4.8 and 7).
 
 To: jared@appliedphysics.org, create@appliedphysics.org
 Subject: Your constant-velocity warp shell, reproduced and measured by a hobbyist and an AI: a draft for your comment before publication
@@ -190,10 +192,14 @@ warpax's exact tests alongside WarpFactory's sampled ones, and put your Figures 
 ours. The draft report (attached, and at github.com/cnog2023/warp-shell-check/blob/main/REPORT.md) says
 what we found; the short version is that your construction
 does what your paper says it does, that the hoop stress it needs is about a fifth of its peak
-energy density, and that the shift it can carry is about a tenth of its compactness, which puts a
-shell made of any known material at centimetres per second.
+energy density, and that the shift it can carry is about a tenth of its compactness, which, once
+the strength of the circulating matter is counted, puts a shell made of any known material at about
+a micrometre per second. A section added in December (4.8) looks at the shift itself: it is
+invariant, as you say; it requires the matter of the wall to circulate; and at constant velocity we
+find nothing a passenger gains from it, so that the open question, to us, is the one your section
+5.3 raises.
 
-Four things we would value your view on, briefly:
+Five things we would value your view on, briefly:
 
 1. The pressure step. Your section 3.1 describes integrating the TOV equation with the shell's own
    enclosed mass; TOVconstDensity.m applies the closed form of a uniform solid sphere, and your
@@ -215,7 +221,31 @@ Four things we would value your view on, briefly:
    maps show none, so your published figures stand; above it they fail about 1.5 times too early.
    We would like to open both as issues on your tracker, with the replica, if you agree.
 
-4. Anything in the attached draft that you consider wrong or unfair. It will not be published
+4. The shift itself (section 4.8 of the draft). Four short questions.
+   (a) Your light-ray test. With the metric of the W1 script we find 6.84 ns between the ray along
+   the shift and the ray against it at a shift of 0.02, and 13.68 ns at 0.04, where Table 1 gives
+   7.6 ns under a caption of 0.04 c. Which shift does the warp-shell row use, and how is its time
+   difference defined? (The Alcubierre row we do recover: 8.0 ns is twice 0.04 times the 30 m
+   diameter, divided by c. The Van Den Broeck and Modified Time rows we recover only one at a time:
+   9.1 ns with the metric in its original form, 6.7 ns with the comoving form of your code and a
+   wall parameter of about a third per metre, so we could not tell from the table which reading the
+   warp-shell row follows. On the clock of an emitter just outside the shell we find 5.7 ns in
+   place of 6.84.)
+   (b) The observers of your equation (8), with u_i = 0, move through the cabin at 0.026 c as
+   measured there, by our calculation, and are inside the matter of the smoothed wall within about a
+   microsecond; observers at rest in the cabin have u_x = -0.026. Which of the two are the
+   passengers?
+   (c) The momentum flux you describe as indicative of a circulation pattern is, by an identity for
+   stationary metrics that we checked against your solver to one part in 10^5, required by any
+   shift: matter at rest gives none, and at your point the whole mass of the shell goes around once
+   every two microseconds. Is there a matter model you have in view for it?
+   (d) Optimising the shift profile for your shell, a linear problem, we find 1.6 to 2.1 times more
+   shift, and with the density profile free as well a mass about six times lower, for spherical
+   designs in weak field with the pressures of a static shell; the dominant energy condition would
+   allow at most twice that for any pressures. Is there a design beyond these behind the "orders of
+   magnitude" of your conclusion?
+
+5. Anything in the attached draft that you consider wrong or unfair. It will not be published
    before you have had two weeks to comment, and your replies will be quoted verbatim only with
    your permission.
 

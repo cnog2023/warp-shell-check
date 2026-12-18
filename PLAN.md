@@ -38,6 +38,25 @@ instability papers behind it (note 16, `work/stability/`). The hoop stress gains
 route (0.078 against 0.077); C7 now says what is known: stiffness bound for radial stability, fluid
 thin shells found unstable at every multipole sampled, thick or solid walls open. The elastic-shell run, when it
 happens, should ask Le's solver about stability and not only equilibrium.
+Update 18 December (work of 17 and 18 December, the step chosen by Claude on Carlos's word of
+17 December): the shift itself taken apart (note 19, `work/shift-matter/RESULTS.md`). An exact law for
+the energy flux that a stationary shift requires, checked against WarpFactory to 1e-5: the shell's matter
+has to circulate, the whole mass every 2.1 microseconds at the paper's point, and matter at rest gives no
+shift (new row C13). The ceiling of Part 1 is derived (0.0988 x compactness in weak field). The
+circulating matter is under tension along the flow, which changes the material law from 0.13 s to
+0.26 s^1.5. The "swarm" test of Part 1 was half of the condition (a rest frame and the trace
+condition): completed, it shows that the paper's stress state is not a swarm's, and an orbit experiment
+puts the best mixture of free-falling particles we found at about a tenth of the required flow. The best shift profile carries 1.6 to 2.1 times more (linear programme,
+confirmed in 3D with warpax), a free density profile about six times less mass in weak gravity with
+negligible pressures, at most twice that for any pressures (new row C12). C6 is
+closed as a result: the comoving frame is legitimate for constant subluminal velocity, the spacetime is
+then stationary and transports nothing, the observers of the paper's equation (8) are not at rest in
+the cabin, and the light-time difference is 6.84 ns against the paper's 7.6. Report: new section 4.8,
+corrections in 4.3, 4.4, 5, 6 and 7; wiki Findings 15 with five figures. Open from this part: the
+paper's 7.6 ns (a question for the authors); the Landau-Lifshitz reference to be checked against the
+book; the five papers of `INDEX.md` B9 to be fetched on Carlos's word; a circulating fluid shell with
+a cavity (not examined); and the elastic items of note 17 section 6, which now concern the matter
+shell only.
 
 ## 0. The question
 

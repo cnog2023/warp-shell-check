@@ -1,0 +1,6 @@
+stream function: d/dr (N^2 r^2 q_r) against -2 N^2 sqrt(B) r q_theta, largest difference over largest value 1.1e-13
+written: circulation.png
+written: strength_law.png
+written: best_profile.png
+written: light_time.png
+written: swarm_orbits.png

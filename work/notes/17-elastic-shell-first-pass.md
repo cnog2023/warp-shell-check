@@ -140,6 +140,10 @@ Reading **[mine]**, with the limits stated first:
 
 ## 6. Not done (stopped at 13:00)
 
+*Added 18 December 2026 (note 19, section 4): an elastic solid at rest relative to the shell can be
+a source for the static matter shell only. Matter that does not flow produces no shift, so the items
+below concern the matter shell, not the warp shell.*
+
 1. The elastic sequence of section 7 done properly: a run exactly at compactness 1/3, a check of
    our shooting against a boundary-value solver, the other wave speeds, the energy conditions for
    all observers with warpax, the maximum compactness of this material, and other moduli.

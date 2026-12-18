@@ -14,6 +14,10 @@ Log entry; the write-up is `work/matrix/RESULTS.md`.
   dense null check, swarm realisability). The paper's 0.02 passes; its ceiling is 0.030 to 0.033.
   Combined with the strength law of `work/shell/RESULTS.md`, the shift a real material allows is
   about 0.13 times its strength-to-energy ratio: centimetres per second for graphene.
+  *Correction, 18 December 2026 (note 19, sections 3 and 6): the third reading tested that the
+  matter has a rest frame and meets the trace condition in it, which is half of swarm realisability
+  (what fails at the ceiling is the rest frame); and with the tension of the circulating matter
+  the bound is 0.26 times the ratio to the power 1.5, about a micrometre per second for graphene.*
 - Found on the way: WarpFactory's Null and Weak maps lower the frame tensor's indices with the
   coordinate metric instead of the Minkowski one its Dominant and Strong branches use. A NumPy
   replica reproduces its map to 1e-16 and the Minkowski version removes the spurious violations.
@@ -26,7 +30,9 @@ Log entry; the write-up is `work/matrix/RESULTS.md`.
   (Ostrowski 2025, shell by shell) and in the halo regime (Böhmer and Harko 2007); the swarm on
   the authors' density is marginal only in its outermost skin. The swarm realisability of the warp
   shell's own stress-energy coincides with its Type I region, so the swarm ceiling on the shift is
-  the same 0.09 to 0.10 C.
+  the same 0.09 to 0.10 C. *Correction, 18 December 2026 (note 19, sections 3, 4 and 7): that was
+  the rest frame and the trace condition only; a swarm at rest on average carries no shift, and the
+  best mixture of free orbits we found delivers about a tenth of the flow the paper's shift needs.*
 
 Open after Part 1: warpax's exact energy conditions on the same slices (Part 2), the side-by-side
 figures (Part 3), the write-up and contact (Part 4). The Null/Weak finding should go to the

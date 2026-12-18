@@ -1,6 +1,6 @@
 # What matter does the Fuchs et al. warp shell require? An independent, reproducible check
 
-**Draft for comment, 27 October 2026.** Carlos Nogueira (Frankfurt) with Claude Code (Anthropic's
+**Draft for comment, 27 October 2026; last revised 18 December 2026.** Carlos Nogueira (Frankfurt) with Claude Code (Anthropic's
 Fable model). Repository: github.com/cnog2023/warp-shell-check, MIT licence; wiki:
 github.com/cnog2023/warp-shell-check/wiki. Every number in this report names the file it comes from,
 and every claim tested is quoted and located in `CLAIMS.md` and `work/notes/01-reading.md`.
@@ -28,8 +28,11 @@ nobody had published. The findings, each computed two ways:
 | The construction's one free parameter | The smoothing width. The hoop stress scales as its inverse; below a wall width of about 2 m the dominant energy condition fails. The paper's setting has a margin of 2.6 | section 4.2 |
 | The paper's remedy, a larger and less compact shell, quantified | The strength-to-energy ratio required is **0.76 times the compactness**. Graphene's ratio, 6e-10, needs a compactness below 8e-10 | section 4.2 |
 | How much shift the shell carries | **0.09 to 0.10 times the compactness**, at every compactness from 1/3 to 1/100, by WarpFactory's sampled check, a dense null check and warpax's exact check alike. The paper's 0.02 passes; the ceiling at its compactness is 0.030 to 0.033 | sections 4.4, 4.5 |
-| Combined | A shell whose material sustains a strength-to-energy ratio s can carry a shift of about **0.13 s**: centimetres per second for graphene | section 4.4 |
-| A matter model that needs no strength | A swarm of orbiting particles (Einstein's 1939 cluster) supports the same density with a third of the stress and none of it radial, at orbital speeds up to 0.46 c; it makes the physics consistent and the engineering no closer | section 4.3 |
+| What the shift asks of the matter | To circulate through the wall like a smoke ring: at the paper's shift the shell's whole mass every 2 microseconds, at 0.39 c forward and 0.27 c back. Matter at rest relative to the shell gives no shift at all; both statements follow from an exact law that matches WarpFactory's stress-energy to 1e-5 | section 4.8 |
+| Combined | A shell whose material sustains a strength-to-energy ratio s can carry a shift of about **0.26 s^1.5**, once the tension of the circulating matter is counted: about a micrometre per second for graphene | sections 4.4, 4.8 |
+| A matter model that needs no strength | A swarm of orbiting particles (Einstein's 1939 cluster) supports the same density with a third of the stress and none of it radial, at orbital speeds up to 0.46 c. It is a source for the static shell's density only: it does not reproduce the construction's own stress state, which is under slight tension in its outer fifth, and the best mixture of free orbits we found delivers about a tenth of the flow the shift needs | sections 4.3, 4.8 |
+| How much a better design could carry | With the best shift profile, 1.6 to 2.1 times the paper's ceiling; with the density profile free as well, a sixth to a seventh of the published mass at best in weak gravity with the pressures of a static shell (the paper's own margin of 1.6 included), and no less than a twelfth to a thirteenth for any pressures. Not orders of magnitude | section 4.8 |
+| What a passenger gains | At constant velocity, nothing we can find. The comoving frame is legitimate and the spacetime stationary; light through the shell arrives 46.8 ns later than through empty space across 40 m, and the shift changes that by 3.4 ns either way. The light-time difference the paper reports is real; we get 6.84 ns where it states 7.6, and could not reproduce the 7.6. The acceleration phase is not modelled | section 4.8 |
 | Is the shell stable? | Not analysed in the paper. The thin-shell version of it has been since: it holds its radius only if the wall's sound speed exceeds 0.37 c at the paper's mass, and with a fluid wall it was found unstable to wrinkling at every angular scale examined (Yang, Bonga and Pan 2023; Pitre, Schneider and Poisson 2026). A solid or thick wall is the open case | section 4.3 |
 | The critique's central derivation | Its Appendix B imposes a condition the construction never uses and gets the sign of the inner pressure wrong; its broader objection, that no constitutive law is named, stands | section 4.1 |
 | The paper's own figures | Reproduced, same pictures; their amplitudes are 1 to 11 % above the published script's output because the figures were smoothed 12 % less, at the span ratio the paper states rather than the one the code carries | section 4.6 |
@@ -38,7 +41,11 @@ nobody had published. The findings, each computed two ways:
 In one sentence: the construction does what its authors say it does, the matter it requires is a
 hoop stress of a fifth of its energy density that no material can supply by a factor of about a
 billion, and the warp shift a real material could carry is a tenth of a compactness that would have
-to be a billionth. Our judgements, where they go beyond the numbers, are labelled as such.
+to be a billionth. Since the revision of 18 December: the shift also requires the wall's matter to
+circulate at a third of light speed, which none of the matter models we examined does while holding
+the shell, and at constant velocity it changes light travel times by a few percent of the delay the
+mass causes and transports nothing. Our judgements, where they go beyond the numbers, are labelled
+as such.
 
 ## 1. Who is writing, and how
 
@@ -242,7 +249,9 @@ that the paper's profile concentrates at the inner wall. The comparison is not l
 (another density profile, one choice of moduli), and we have not run the elastic solver at the
 paper's compactness. On stability the same paper proves radial linear stability at weak gravity,
 excludes growing twisting modes, and states that shape-changing stability is unresolved and that
-thin-shell results cannot be carried over to a thick solid without a separate derivation.
+thin-shell results cannot be carried over to a thick solid without a separate derivation. An elastic
+solid at rest relative to the shell can be a source for the static shell only: matter that does not
+flow produces no shift (section 4.8).
 
 For the record, the warp-drive literature's one attempt to name an ordinary-matter source for a
 positive-energy warp geometry, Lentz's conducting plasma with electromagnetic fields (Class. Quantum
@@ -257,25 +266,32 @@ circular geodesics, zero radial pressure, tangential pressure rho v^2/2 with v s
 mass. On the authors' density profile it needs a peak tangential stress of 0.066 rho0 at 18.1 m,
 against 0.194 for the construction, none of it radial, and orbital speeds rising to 0.46 c at the
 outer wall; the photon-orbit constraint is met with 5.3 m to spare. It satisfies every pointwise
-energy condition automatically. The construction's own stress state can be produced by a swarm with
-velocity dispersions if and only if (P_r + 2 P_t)/rho < 1, which it is at the authors' setting with
-a margin of 0.15, at the price of rms particle speeds of 0.92 c at the inner wall; for walls a
-quarter sharper it cannot be produced by any swarm. The literature's radial-stability criterion for
+energy condition automatically. The construction's own stress state is another matter. A swarm with
+velocity dispersions can produce a stress state only if no principal pressure is negative and
+(P_r + 2 P_t)/rho < 1. The second condition holds at the authors' setting with a margin of 0.15, at
+the price of rms particle speeds of 0.92 c at the inner wall, and fails for walls a quarter sharper.
+The first does not hold: between 18.0 and 20.2 m the construction is under a slight tangential
+tension, down to -0.009 rho0, and there no swarm produces it (`work/shift-matter/RESULTS.md` section
+1; the October draft gave the second condition as sufficient). The literature's radial-stability criterion for
 such clusters, r > 6 m(r) shell by shell (Ostrowski 2025; Böhmer and Harko 2007 for the halo regime),
 makes the swarm on the authors' density marginal only in its outermost skin. Our reading [ours]: the
 inner-wall spike is a feature of the construction's isotropic starting guess, not of the problem;
-the swarm closes the physics, with two Jupiter masses orbiting at half light speed inside 20 m, and
-brings the engineering no closer.
+a swarm is a consistent source for the static shell's density, with two Jupiter masses orbiting at
+half light speed inside 20 m, and brings the engineering no closer. It is not a source for the warp
+shell (section 4.8).
 
 ### 4.4 How much shift the shell carries, against compactness
 
 With the shell built at four compactnesses (1/3, 1/10, 1/30, 1/100) and the warp metric formed at
 eleven shifts each, in units of the compactness (`matlab/shift_matrix.m`, `work/matrix/RESULTS.md`),
-three independent readings on every case: WarpFactory's own sampled dominant condition (100
-directions, 10 speeds, the paper's setting), a direct null check over 4000 directions, and the
-swarm-realisability test of section 4.3.
+two independent readings on every case: WarpFactory's own sampled dominant condition (100
+directions, 10 speeds, the paper's setting) and a direct null check over 4000 directions. (The
+October draft counted a third, "swarm realisability"; what was tested is that the matter has a rest
+frame and meets the trace condition in it, which is half of what a swarm needs. It fails in the same
+bracket because the rest frame is lost there; the trace inequality itself holds in every case up to
+0.15 times the compactness: section 4.3 and `work/shift-matter/RESULTS.md` section 1.)
 
-| Compactness | First failing shift, all three readings | In units of compactness |
+| Compactness | First failing shift, both readings | In units of compactness |
 |---|---|---|
 | 1/3, the paper | 0.030 to 0.033 | 0.09 to 0.10 |
 | 1/10 | 0.0090 to 0.0100 | 0.09 to 0.10 |
@@ -286,10 +302,13 @@ swarm-realisability test of section 4.3.
 this geometry and smoothing. The mechanism is visible in the exported numbers: the Eulerian momentum
 density that the shift adds grows as shift over compactness, 0.30 rho0 per 0.02 of shift at the
 paper's compactness, because the shift profile is fixed by the geometry while the energy density is
-fixed by the mass. Failure arrives where the momentum density reaches the local energy density, 0.40
-to 0.45 rho0 at the threshold, in the inner wall at right angles to the direction of travel; there
-the stress-energy loses its timelike eigenvector, and the dominant condition, the null condition and
-swarm realisability fail together. The paper's 0.02 passes every check with every margin at the
+fixed by the mass. Failure arrives where twice the momentum density reaches the local energy density
+plus the pressure along the flow, that is at a momentum density of about half the local energy
+density (the October draft said the energy density itself): 0.40 to 0.45 rho0 at the last passing
+shift and 0.45 to 0.50 at the first failing one, where the energy density is 0.89 rho0, in the inner
+wall at right angles to the direction of travel; there the stress-energy loses its timelike
+eigenvector, and the dominant condition and the null condition fail together.
+An exact law for the flux reproduces this ceiling from the 1D profiles alone (section 4.8). The paper's 0.02 passes every check with every margin at the
 noise floor; its footnote that 0.02 "is likely not an upper limit" is right by a factor of about
 1.6. (C5.)
 
@@ -300,12 +319,16 @@ here of the energy saving that flattening buys the Alcubierre bubble (`work/obla
 register row C11).
 
 Put together with section 4.2: a shell whose material sustains a strength-to-energy ratio s has
-compactness at most s/0.76 and therefore a shift of at most about **0.13 s**. For graphene that is
-8e-11, about 2.5 centimetres per second. The swarm needs no strength and is limited instead by
-orbital stability: a compactness of 1/3 means R2 = 6GM/c^2, so the paper's outer wall sits exactly at
-the innermost stable circular orbit of its own mass, and any more compact swarm would have unstable
+compactness at most s/0.76 and therefore a shift of at most about 0.13 s from the static stress
+alone. The circulating matter needs strength of its own (section 4.8), which lowers this to about
+**0.26 s^1.5**: for graphene 4e-15, about a micrometre per second, where the October draft said 2.5
+centimetres per second. A swarm needs no strength, and its compactness is limited by orbital
+stability: a compactness of 1/3 means R2 = 6GM/c^2, so the paper's outer wall sits exactly at the
+innermost stable circular orbit of its own mass, and any more compact swarm would have unstable
 outer orbits (section 4.3; a reading of the cluster literature, not a stability analysis of ours).
-Its ceiling is therefore the paper's, about 0.03, at the paper's two Jupiter masses.
+The October draft concluded that the swarm's ceiling is the paper's, about 0.03. That does not
+follow: a swarm whose matter is at rest on average carries no shift, and the best mixture of free
+orbits we found delivers about a tenth of the flow the paper's shift needs (section 4.8).
 
 ### 4.5 The exact check: warpax on the same points
 
@@ -362,6 +385,127 @@ else in this report changes. (C10; C8 confirmed from Figure 4.)
   Strong panel reaches 7.1e39, by about the square of g00. (C9.) Both are to be reported upstream
   with the replica, if the authors agree.
 
+### 4.8 The shift: what it asks of the matter, what a better design buys, what a passenger gains
+
+Added on 18 December 2026 (`work/shift-matter/RESULTS.md`, `work/notes/19`). It closes register row
+C6 and corrects three statements of the October draft, marked where they stood in sections 4.3 and
+4.4. A second instance of Claude with no part in the work checked the underlying note before this
+section was published; what it found and what was changed is listed in note 19, section 12.
+
+**The shift requires the matter to circulate.** Write a stationary metric as
+ds^2 = -N^2 (dt - w_i dx^i)^2 + h_ij dx^i dx^j. Einstein's equations then give the energy flux that
+observers at rest relative to the shell measure, exactly: q^i = -1/(16 pi N^2) D_j (N^3 f^ij), with
+f = dw. Evaluated for the paper's metric from the 1D profiles, the formula matches WarpFactory's
+stress-energy to 1e-5 of the largest flux at all four compactnesses. Two consequences are exact. The
+flux has no divergence, so the energy runs in closed loops: forward through the inner part of the
+wall, outward at the front, back through the outer part, inward at the rear. This is the
+"circulation pattern" the paper notes in its section 4.2, and it belongs to any shift, not to this
+shell. And if the matter is at rest relative to the shell, the flux vanishes everywhere, f vanishes
+with it, and what is left of the shift is a relabelling of time with no measurable effect: a shell
+whose matter does not flow has no shift. (The conditions: no horizon or ergoregion, a shift that
+dies out far away, a regular and simply connected space, and "at rest" meaning that no energy flows
+relative to the shell in the matter or in any other field.) At the paper's point the flow is 2.2e33 kg/s, the shell's
+whole mass every 2.1 microseconds, and the matter moves relative to the shell at 0.39 c forward at
+12.3 m and at 0.27 c back at 17.7 m; at the ceiling it reaches 0.86 c.
+
+**The ceiling, derived.** The null condition at a point is rho + p_n - 2 q.n >= 0 for every
+direction n. With the flux from the law, the 1D profiles alone predict the ceiling: 0.0878, 0.0961,
+0.0980 and 0.0987 times the compactness at 1/3, 1/10, 1/30 and 1/100, against 0.0911, 0.0970, 0.0983
+and 0.0988 in the solver's stress-energy. The "tenth of the compactness" of section 4.4 is 0.0988 in
+weak field for the paper's profiles.
+
+**The circulating matter needs strength of its own.** The construction keeps the static lapse and
+radial metric when it adds the shift, so it adds no stress along the flow. Matter that carries a
+momentum density j with no such stress is, in its own rest frame, under a tension along the flow of
+F(x) = (1 - sqrt(1 - x^2)) / (1 + sqrt(1 - x^2)) times its rest energy, with x = 2j/rho; for small x
+that is x^2/4, the tension of a rope running over a pulley. The exported cases show it: at
+compactness 1/100 the largest tension over rest energy is 0.009 at a shift of 0.02 times the
+compactness, 0.11 at 0.06 and 0.41 at 0.09, within 0.018 of F at every shift. The law is one of weak
+gravity: at 1/3 the tension is about half of it, 0.07 at the paper's point against 0.16, because the
+static shell is compressed along the flow. A material that
+holds a tension of s times its energy density carries at most 2 sqrt(s) of the ceiling, which gives
+the 0.26 s^1.5 of section 4.4. Our reading [ours]: the tension belongs to the paper's ansatz; a
+solution in which lapse and spatial metric respond to the flow could let pressure gradients or
+gravity do part of the holding, and we have not built one.
+
+**Which matter could do both jobs** [ours]. A solid at rest holds the static shell and gives no
+shift. A fluid can circulate (stationary stars with a circulation of this kind have been computed:
+Birkl, Stergioulas and Müller 2011), but a fluid at rest cannot hold a hollow shell, and whether a
+circulating one can keep a cavity open we did not examine. Free particles need no strength; we
+followed 12,000 bound orbits inside the shell with the shift on and let linear programmes choose the
+mixture that delivers the most of the required flow without putting more energy anywhere than the
+shell has there, with no condition on the pressures. The best mixture delivers about a tenth of the
+flow the shift needs: 12.6 % when the weights are chosen and scored on the same orbit histories, and
+5.4 % when they are chosen on one half of each history and scored on the other. The first reading is
+biased upward and the second downward by the selection among thousands of orbits; with the shift
+off, where orbits that do not close carry no such flow, the same two readings give 2.2 % and -1.9 %,
+which sizes the bias. For 3,000 of the orbits followed for twice as long the two readings meet, at
+9.4 and 9.2 %. The share depends little on the shift and is proportional to the compactness, about a
+quarter of it: 2.2 % at 1/10, 0.8 % at 1/30, 0.25 % at 1/100. A frame with a medium pumped through it needs the strength above. None of the
+four does both; that is a list of what we examined, not a proof that no matter can.
+
+**How much a better design buys.** The paper calls its shift "very conservative" (its section 5.2)
+and holds that optimising the radial profiles of density, pressure and shift is a way of "possibly
+reducing required mass by orders of magnitude" (its section 6). Because the flux is linear in the shift profile and the null condition is linear in the flux,
+the best profile is the solution of a linear programme. For the paper's shell, with the profile free
+between 10 and 20 m the ceiling rises from 0.091 to 0.145 times the compactness, a factor 1.59; free
+between 8.5 and 21.5 m it rises to 0.193, a factor 2.12; both were confirmed on the full 3D
+stress-energy with warpax's exact conditions. With the density free as well, for spherical shells
+with a shift of this form in weak field, the least mass for a shift v through a cavity of radius R1
+is 2GM/c^2 = 5.71 v R1 at the paper's proportions and 4.96 v R1 at any thickness, against 33.3 v R1
+for the paper's shell as published and 20.2 v R1 with the paper's own profile at its ceiling: a
+factor of six to seven in mass against the published shell, of which 1.6 is the margin the paper's
+profile already leaves. This bound takes the pressures as negligible, as they are in a static shell
+in weak gravity. For any pressures, the dominant energy condition bounds the flux by the energy
+density, and the same programme then gives half the mass: a factor of at most twelve to thirteen
+[ours: arithmetic on the bound; no design with such pressures was built]. Both are weak-field bounds
+applied to a shell of compactness 1/3.
+
+**What a passenger gains (C6).** For the Alcubierre and Van Den Broeck metrics at constant velocity
+v, the vector d/dt + v d/dx is a Killing vector for any shape function f, with norm
+-1 + v^2 (1 - f)^2 (for Van Den Broeck with a factor B^2 on the second term, where B differs from 1
+only inside the region f = 1): timelike everywhere below light speed, spacelike outside the bubble
+above it.
+For constant subluminal velocity the comoving frame that Helmerich et al. and the paper use is
+therefore legitimate and no time derivative is lost in it; the critique's Errors 11 (iii) and 12
+deny this without restriction to a velocity, and are right for a bubble faster than light or one
+whose velocity changes. The criticism that the critique endorses in its Error 11 (ii) then holds as
+well: such a spacetime is stationary, and "there is no motion". The shell's exterior is
+Schwarzschild (to 1e-11 beyond 30 m, with the shift exactly zero beyond 21.6 m), so its total
+momentum vanishes in these coordinates. The critique's Error 13, that the difference between u_i and u^i
+matters here, is borne out in the cavity (g_tt = -0.5802, g_tx = -0.02): the observers of the
+paper's eq. (8), with u_i = 0, move at 0.026 c relative to the shell and are inside the matter of
+the wall about a microsecond after leaving the centre, while the observers at rest in the shell have
+u_x = -0.026.
+
+The paper's light-ray test measures an invariant, as the paper says: light crossing the shell along
+the shift and against it differs by 2v times the integral of S/N^2, which no change of coordinates
+removes. From the released construction we get 6.84 ns at shift 0.02 and 13.68 ns at 0.04 on a
+far-away clock, by the closed formula and by geodesic integration with warpax alike, and less on the
+clock of an emitter near the shell (5.7 ns at 21.6 m for the shift 0.02). The paper states 7.6 ns,
+in a table whose caption gives 0.04 c. The table's Alcubierre row, 8.0 ns, is the difference between
+the two directions at 0.04 c. Its two other reference rows we reproduce only one at a time, with two
+different readings, so we cannot tell from the table how the difference is defined; the test code is
+not in the public repository. Against empty space the shell delays light, with the shift or
+without: 180.2 ns instead of 133.4 ns across 40 m, of which the shift returns 3.4 ns in one
+direction and adds as much in the other. For any spherical design of this form in weak field, the
+gain is at most 0.41 of the delay that the mass causes across the shell, by a linear programme and
+by the best member of a family of designs (`work/shift-matter/RESULTS.md` section 7; the delay is
+measured against flat space in the areal radius).
+
+Our reading [ours]: at constant velocity the shift transports nothing and saves no time. It is frame
+dragging by a circulating wall, the gravitational counterpart of the field-free space inside a
+toroidal coil. It could matter only while the velocity changes, and the paper's section 5.3 already
+names that use and its difficulty: a shell pushed like a rocket, with the shift cancelling the
+acceleration for the passengers, and a need for mass that "becomes quickly untenable". The
+underlying effect is known (inside a heavy shell that is being accelerated, test masses are dragged
+along to some degree: Lynden-Bell, Bičák and Katz 1999, read as an abstract). We add a remark and a
+number. The remark: the shell should not be able to start itself by spinning up its matter, since
+the momentum of an isolated system is conserved; this is the conservation law the paper itself
+points to, not a computation of ours. The number: the scale is set by G/c^3, and one metre per
+second of dragging takes 3.7e26 kg/s of circulation through a wall of this geometry, a fifth of
+Jupiter's mass every second. Nothing here models the acceleration phase.
+
 ## 5. Interpretation [ours]
 
 Everything in this section is our judgement on the numbers above, labelled so that it can be
@@ -382,14 +526,24 @@ disagreed with separately.
   proportion to the compactness, and the shift the shell can carry falls with it.
 - **The warp shift is small in the paper and smaller for anything real.** 0.02 is about 6000 km/s;
   the ceiling at the paper's compactness is 0.03; at the compactness a graphene shell could sustain
-  it is centimetres per second. Within this construction there is no corner in which a shell made
-  of anything real carries a shift worth the name. A swarm of orbiting particles removes the strength
-  problem and leaves two Jupiter masses at half light speed inside 20 metres.
+  it is about a micrometre per second. Within this construction there is no corner in which a shell
+  made of anything real carries a shift worth the name. A swarm of orbiting particles removes the
+  strength problem of the static shell, leaves two Jupiter masses at half light speed inside 20
+  metres, and does not carry the shift.
+- **The shift is a property of moving matter, and at constant velocity it moves nobody.** It exists
+  only while the wall's matter circulates, the whole mass every two microseconds at the paper's
+  point; no matter model we examined does that and holds the shell. A better profile buys a factor
+  of two in shift, a free density a factor of six in mass against the published shell (a weak-gravity
+  bound; at most twice that for any pressures). What remains inside is frame dragging
+  that changes light travel times by a few percent of the delay the mass causes (section 4.8).
 - **What the dispute looks like from the numbers.** The paper's descriptive claims about its own
   object are correct and understated; its word "stable" means equilibrium, and neither side offers a
   stability analysis, while the thin-shell literature finds the fluid analogue unstable (section
   4.3). The critique's specific derivation does not describe the construction, and
-  its general objection does. Le's toolkit decides the energy conditions where sampling could only
+  its general objection does. On the comoving frame each side is right about a different thing: for
+  constant subluminal velocity the frame is legitimate and the metric stationary, as the paper
+  assumes; a stationary spacetime of this kind contains no motion, and the difference between u_i
+  and u^i decides who the passenger is, as the critique says (section 4.8). Le's toolkit decides the energy conditions where sampling could only
   estimate them, and the two agree on every verdict that matters here.
 
 ## 6. The claim register, in one table
@@ -401,12 +555,14 @@ disagreed with separately.
 | C3 | The paper: every pressure stays below the energy density | True at the authors' setting, margin 2.6; fails for walls sharper than about 2 m |
 | C4 | WarpFactory's sampled observer check is sufficient | For the verdict on a case, yes; it misses 5 to 66 % of the violating cells at the first failing shift and almost none when the violation is deep |
 | C5 | A shift of 0.02 satisfies all four energy conditions | Yes, for every observer, in both toolkits; the ceiling is 0.030 to 0.033 |
-| C6 | The "comoving frame" obtained by a Galilean transformation is legitimate | Not tested here; interpretive |
+| C6 | The "comoving frame" obtained by a Galilean transformation is legitimate | For constant subluminal velocity, yes: d/dt + v d/dx is a Killing vector, timelike everywhere, for the Alcubierre and Van Den Broeck metrics; above light speed it is spacelike outside the bubble. The spacetime is then stationary and contains no motion, as the critique says; the paper's eq. (8) observers (u_i = 0) are not at rest in the shell. The light-time difference is an invariant: 6.84 ns here against the paper's 7.6 (section 4.8) |
 | C7 | The shell is "stable" | Equilibrium by construction; no stability analysis in the paper or the critique. The thin-shell analogue needs a wall with sound speed above 0.37 c to hold its radius and, with a fluid wall, was found unstable at every multipole sampled from 2 up; a thick or solid wall is the open case (section 4.3) |
 | C8 | The pressure step integrates the TOV equation | The code applies a solid-sphere closed form, and so does the paper's Figure 4; an initial guess, smoothed afterwards |
 | C9 | WarpFactory's four condition maps are evaluated consistently | The Null and Weak maps use the coordinate metric where the Dominant and Strong use Minkowski; spurious violations above the paper's point, none at it |
 | C10 | The published live script is the configuration behind the paper's figures | The figures were smoothed 12 % less, at ratio 1.72 against the code's 1.79, and sampled every 2 mm; every amplitude difference follows |
 | C11 | Bobrick and Martire: flattening along the motion is more energy-efficient, "likely" for positive-energy drives too | For this shell the mass is fixed by the exterior; flattening the cavity by 15 % raises the shift ceiling by about 10 %, stretching lowers it by the same, more fails the dominant condition at zero shift |
+| C12 | The paper: the shift 0.02 is "very conservative"; optimising the profiles could reduce the mass "by orders of magnitude" | The best shift profile carries 1.6 to 2.1 times the paper's ceiling (first-order optimum, confirmed in 3D with warpax); with density and shift both free, spherical class, weak field, the mass falls to 0.17 of the paper's at its proportions and to 0.15 at any thickness with the pressures negligible, and to no less than half of that for any pressures (section 4.8) |
+| C13 | The paper: the momentum density is "indicative of a circulation pattern" | Confirmed and exact: the flux a shift requires has no divergence; at the paper's point the shell's mass circulates every 2 microseconds at up to 0.39 c; matter at rest gives no shift (section 4.8) |
 
 ## 7. What we ask the people involved
 
@@ -414,7 +570,13 @@ disagreed with separately.
   With the lapse normalised at infinity the cavity clock runs at 0.761; what remains of (B.6)?
 - To Fuchs and Helmerich: is the closed-form pressure step intended as an equivalent initial guess?
   Which smoothing spans and grid produced Figures 4 to 10? May we open the two toolkit defects as
-  issues, with the replica?
+  issues, with the replica? And from section 4.8: which shift does the light-ray test use, 0.02 or
+  the 0.04 of the caption of Table 1, and how is its time difference defined (we get 6.84 ns and
+  13.68 ns, and recover the table's Alcubierre row but not both of its other reference rows with
+  one reading)? Are the passengers meant to be the observers of eq. (8), who move at 0.026 c relative to
+  the shell, or the observers at rest in it? Is there a matter model in view for the circulation?
+  Is there a design in view, beyond spherical ones or with pressure along the flow, behind the
+  "orders of magnitude"?
 - To Le: may we quote the four-sentence statement of the hollow-shell impossibility? Have you
   computed the anisotropy of your own FuchsMetric? Would a comparison of WarpFactory's native
   profiles with FuchsMetric be welcome in warpax?
@@ -430,7 +592,9 @@ Everything is in the repository. `work/precision-probe/` holds the solver error 
 the compactness scan and the swarm; `work/stability/` the thin-shell benchmark and the stability
 bound; `work/matrix/` the shift matrix from CI, its analysis, the
 Null/Weak replica and the exact warpax check; `work/wf-reproduction/` the figure pairs, the
-digitised curves, the smoothing fit and the workbook. Each folder's `README.md` gives the commands;
+digitised curves, the smoothing fit and the workbook; `work/shift-matter/` the flux law, the
+circulation, the tension law, the optimised profiles with their 3D check, the comoving frame, the
+light times and the orbit experiment. Each folder's `README.md` gives the commands;
 `INDEX.md` lists the sources; `CLAIMS.md` the register. The MATLAB jobs run on GitHub Actions under
 MathWorks' free licence for public repositories and export their artifacts; the central-plane slices
 (gitignored, re-downloadable) are the inputs to every Python step. The paper's figures are
@@ -452,6 +616,16 @@ reproduced under its CC BY 4.0 licence with attribution.
   Idrissov's paper is a preprint, not yet peer reviewed.
 - The swarm model is a consistency check, not a design; collisionlessness at 660,000 times nuclear
   density is an assumption, and its stability against buckling has not been examined.
+- Section 4.8: the optimised profiles are first-order optima, confirmed in 3D as profiles and not as
+  optima; the mass bound covers spherical shells with a shift of the paper's form in weak field and
+  takes the pressures as negligible (for any pressures it is at most twice as loose); the tension
+  law assumes the paper's ansatz and weak gravity; the comparison of light-time gain and delay is a
+  weak-field bound in the areal radius; the orbit experiment is a search
+  over a finite library, bracketed and not pinned (its integration, averaging and linear programmes
+  were each checked by a second implementation, its design was not); the
+  flux law is quoted from a textbook problem from memory, with its normalisation fixed by the
+  comparison with the solver; the theorems on time delay were read as abstracts and statements, not
+  as proofs.
 - The exactness of the warpax check is in the observer problem; the stress-energy it checks is still
   WarpFactory's finite-difference result, with its noise of about 1e-7 rho0.
 

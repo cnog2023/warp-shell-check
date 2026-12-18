@@ -132,6 +132,18 @@ session (the fourth of those papers, Sanches et al., is in B5): none found.
 | `2026_pitre_schneider_poisson_thin_shells_unstable_all_angular_scales_2604.05980` | Pitre, Schneider, Poisson. arXiv v1 (2026); cited by Idrissov as Phys. Rev. D 113, 124055 | Quasinormal modes of exactly that configuration with a perfect-fluid wall: a growing mode for every sampled multipole (2, 3, 4), compactness and adiabatic index; Newtonian shell unstable too (sections I.4, I.6, VII, X); the introduction notes a disagreement with Pani et al., who found no unstable mode with a de Sitter interior. The source for register row C7's non-radial statement. Read for those passages, not in full |
 | `2023_yang_bonga_pan_instability_self_gravitating_membranes_2207.13754` | Yang, Bonga, Pan. Phys. Rev. Lett. 130, 011402 (2023); arXiv v2 | Warping instability of any membrane whose in-plane pressure and surface density share a sign; the discussion names the remedies (rigidity, thickness; not dissipation) and says the dynamics of a thick shell with anisotropic stress is "currently unknown", which is our shell's case |
 
+### B9. Time delay, dragging and circulation (found 17 and 18 December 2026; `work/notes/19`)
+
+**Not held.** Read on their arXiv abstract pages only; cited in note 19 for their statements, not for their proofs. All five are open access.
+
+| arXiv | Citation | Why it matters |
+|---|---|---|
+| gr-qc/9805003 | Olum. "Superluminal travel requires negative energies", Phys. Rev. Lett. 81, 3567 (1998) | A definition of superluminal travel under which it needs a violation of the weak energy condition |
+| gr-qc/9810026 | Visser, Bassett, Liberati. "Superluminal censorship", Nucl. Phys. B Proc. Suppl. 88, 267 (2000) | With the null energy condition, weak gravitational fields delay light relative to flat space; the shell's light times are a case of it |
+| gr-qc/0007021 | Gao, Wald. "Theorems on gravitational time delay and related issues", Class. Quantum Grav. 17, 4999 (2000) | Under the null energy and null generic conditions, the fastest null geodesic between two sufficiently distant points cannot enter a given compact region |
+| gr-qc/9812033 | Lynden-Bell, Bičák, Katz. "On Accelerated Inertial Frames in Gravity and Electromagnetism", Annals Phys. 271, 1 (1999) | Inertial frames inside an accelerated massive shell are dragged along to some degree (abstract only; no size taken from it): the one use we see for a shift, in an acceleration phase |
+| 1011.5475 | Birkl, Stergioulas, Müller. "Stationary, Axisymmetric Neutron Stars with Meridional Circulation in General Relativity", Phys. Rev. D 84, 023003 (2011) | Stationary bodies whose matter circulates in the meridional plane exist as solutions; filled stars, not hollow shells |
+
 ## C. Web pages (`sources/web/`, tag-stripped text with URL and date)
 
 | File | What |
@@ -156,7 +168,8 @@ session (the fourth of those papers, Sanches et al., is in B5): none found.
 | `work/stability/` | 9 December: the thin-shell limit as a benchmark for the hoop stress (0.078 predicted, 0.077 measured) and as a radial-stability bound on the wall's stiffness; independent re-derivation of Idrissov's formula. Write-up in `work/notes/16-thin-shell-stability.md` |
 | `work/wf-reproduction/` | Part 3: the paper's Figures 4 to 10 next to ours from the slices (`pairs/`), the paper's curves digitised from the PDF (`digitise_paper.py`, `comparison.csv`), and the smoothing behind the figures fitted with the replica (`fit_smoothing.py`); `RESULTS.md` has the verdicts |
 | `work/oblate-shell/` | Does a flattened shell carry more shift? The shell rebuilt in NumPy with an ellipsoidal cavity and inner wall (`oblate_shell.py`, validated against the CI export at ratio 1), the shift ceiling against the axis ratio; `RESULTS.md` has the tables and the figure `ceiling_vs_ratio.png` |
-| `work/notes/` | Session notes, dated; 03 holds the letters as sent, 10 the two WarpFactory issue drafts, 11 and 12 the readings on energy sources (seven papers from an AI list; White, Bobrick-Martire, Lentz), 13 the flattened-shell test and White 2013, 18 White's 2013 chart digitised and the three papers behind it |
+| `work/notes/` | Session notes, dated; 03 holds the letters as sent, 10 the two WarpFactory issue drafts, 11 and 12 the readings on energy sources (seven papers from an AI list; White, Bobrick-Martire, Lentz), 13 the flattened-shell test and White 2013, 18 White's 2013 chart digitised and the three papers behind it, 19 the shift and its matter (register rows C6, C12, C13 and three corrections to our own statements) |
+| `work/shift-matter/` | 17 and 18 December: what the shift needs from the matter (exact flux law against WarpFactory, the circulation, the tension along the flow, the complete swarm test, an orbit experiment), how much a better design could carry (linear programmes, checked in 3D with warpax), and what a passenger gains (Killing vector, observers in the cavity, light times by formula and by geodesics, the reference rows of the paper's Table 1 under two readings, a weak-field bound on the gain against the delay). Note 19, section 12, lists what an independent check changed before publication. `RESULTS.md` has the tables, `README.md` the commands, `logs/` the printed output of every script; five figures |
 | `work/white-chart/` | The chart on slide 16 of White's 2013 deck digitised from the page image (`digitise.py`): axes calibrated on the chart's grid lines, the six curves found by colour, their spacing measured two ways against five candidate rules, the top curve set against Pfenning and Ford's total; `RESULTS.md` is generated, `README.md` has the method; `plot_chart.py` draws `chart_measured.png` from the measured points, the figure of the wiki's Findings section 16 |
 | `REPORT.md` (root) | The draft report for the comment window, 27 October 2026; its appendix will hold the replies |
 
@@ -166,3 +179,5 @@ session (the fourth of those papers, Sanches et al., is in B5): none found.
 - Abellán et al., Bolívar et al., Garattini and Zatrimaylov: cited on both sides, not yet fetched.
 - Kuwahara and Cannon 2023 on searching detector data for exotic bursts, cited by Clough et al.
 - Any reply by Applied Physics to the February 2026 critique. None found as of 18 October 2026.
+- The five papers of B9, read as abstracts only: fetching them into `sources/` waits for Carlos's word.
+- The problem to section 95 of Landau and Lifshitz, *The Classical Theory of Fields*, cited in note 19 from memory for the form of the flux law; to be checked against the book.

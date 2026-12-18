@@ -1,0 +1,8 @@
+validate: warpax autodiff on the spline metric against WarpFactory's exported slices (central plane)
+   case | compactness | shift | points | largest |T^{mu nu} difference| / rho0 | rms / rho0 | worst margins / rho0, here: nec wec sec dec
+   f1_b1 | 0.3333 | 0.00000 | 68312 | 3.84e-05 | 4.18e-06 | -0.0000 -0.0000 -0.0000 -0.0000 | largest metric difference 2.9e-13
+   f1_b5 | 0.3333 | 0.02000 | 68312 | 3.84e-05 | 4.47e-06 | -0.0000 -0.0000 -0.0000 -0.0000 | largest metric difference 2.9e-13
+   f1_b8 | 0.3333 | 0.03000 | 68312 | 3.84e-05 | 5.03e-06 | -0.0000 -0.0000 -0.0000 -0.0000 | largest metric difference 2.9e-13
+   f1_b9 | 0.3333 | 0.03333 | 68312 | 3.84e-05 | 5.26e-06 | -0.0484 -0.0484 -0.0484 -0.0484 | largest metric difference 2.9e-13
+   f4_b5 | 0.0100 | 0.00060 | 68312 | 1.78e-05 | 2.40e-06 | -0.0000 -0.0000 -0.0000 -0.0000 | largest metric difference 3.3e-15
+   f4_b8 | 0.0100 | 0.00090 | 68312 | 1.78e-05 | 3.02e-06 | -0.0000 -0.0000 -0.0000 -0.0000 | largest metric difference 3.3e-15

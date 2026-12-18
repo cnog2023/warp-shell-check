@@ -1,0 +1,53 @@
+shell of the paper: 2GM/c^2 = 6.792 m (smoothed), cavity clock rate 0.7617
+1. on the axis, exact integral
+   L [m] | shift | forward [ns] | backward [ns] | difference [ns] | delay of the faster ray against flat [ns] | one-way gain / delay without shift
+       20 | 0.00 |   180.176 |   180.176 |   0.000 |   46.750 | 0.0000
+       20 | 0.02 |   176.797 |   183.637 |   6.840 |   43.372 | 0.0723
+       20 | 0.03 |   175.139 |   185.399 |  10.260 |   41.713 | 0.1077
+       20 | 0.04 |   173.501 |   187.181 |  13.680 |   40.076 | 0.1428
+       30 | 0.00 |   271.880 |   271.880 |   0.000 |   71.741 | 0.0000
+       30 | 0.02 |   268.501 |   275.341 |   6.840 |   68.363 | 0.0471
+       30 | 0.03 |   266.843 |   277.103 |  10.260 |   66.704 | 0.0702
+       30 | 0.04 |   265.205 |   278.885 |  13.680 |   65.067 | 0.0930
+      100 | 0.00 |   801.868 |   801.868 |   0.000 |  134.740 | 0.0000
+      100 | 0.02 |   798.490 |   805.330 |   6.840 |  131.362 | 0.0251
+      100 | 0.03 |   796.831 |   807.091 |  10.260 |  129.703 | 0.0374
+      100 | 0.04 |   795.194 |   808.874 |  13.680 |  128.066 | 0.0495
+     1000 | 0.00 |  6913.235 |  6913.235 |   0.000 |  241.953 | 0.0000
+     1000 | 0.02 |  6909.857 |  6916.696 |   6.840 |  238.575 | 0.0140
+     1000 | 0.03 |  6908.198 |  6918.458 |  10.260 |  236.916 | 0.0208
+     1000 | 0.04 |  6906.561 |  6920.240 |  13.680 |  235.279 | 0.0276
+   the paper's test at shift 0.02: difference 6.840 ns here against 7.6 ns stated in the paper (ratio 0.900); one-way gain 1.025 m = 0.151 of 2GM/c^2
+2. null geodesics through the 3D metric (warpax), L = 100 m, shift 0.02
+   metric continued beyond the 1D profile with the Schwarzschild exterior; the profile's own exterior (30 to 50.7 m) differs from it by at most 1.0e-11
+   the shift profile S is exactly zero beyond r = 21.61 m and exactly one below r = 8.40 m, so the exterior is static and the cavity uniform
+   impact parameter [m] | forward [ns] | backward [ns] | difference [ns] | arrival offset y - b [m]
+     0.0 |  798.4898 |  805.3297 |   6.8399 | +0.000
+     2.0 |  798.8517 |  805.8707 |   7.0190 | -5.620
+     5.0 |  800.8839 |  808.9085 |   8.0245 | -14.354
+     8.0 |  805.4142 |  815.6489 |  10.2347 | -24.069
+   on the axis, geodesic integration against the exact integral: difference 6.8399 against 6.8399 ns; forward time 798.4898 against 798.4898 ns; backward 805.3297 against 805.3297 ns
+3. bound for spherical designs in weak field (best_profile.py): one-way gain = 2 v * integral of g dr
+   and 2GM/c^2 >= v * integral of max(2 g, r |g'|) dr >= 2 v * integral of g dr, so the gain never exceeds 2GM/c^2.
+   Against the delay the mass causes: delay_bound.py (in weak field at most 0.41 of the delay between -R2 and R2).
+   Here: gain 1.025 m, 2GM/c^2 = 6.792 m, delay across the shell (L = 20 m) 14.015 m, gain over delay 0.0732.
+4. readings of the difference, closest to the paper's 7.6 ns first (36 in all: 2 shifts, 9 weights, 2 clocks; the metric's own four and the flat-space two are among them)
+   ns | shift | weight in the integral 2 v * integral of S N^a B^b dx | read on
+     7.971 | 0.04 | a = -1, b = 0.0 | clock in the cavity
+     8.006 | 0.04 | a = 0, b = 0.0 | far-away clock
+     8.096 | 0.04 | a = -1, b = 0.5 | clock in the cavity
+     8.133 | 0.04 | a = 0, b = 0.5 | far-away clock
+     7.058 | 0.02 | a = -2, b = 1.0 | far-away clock
+     8.229 | 0.04 | a = -1, b = 1.0 | clock in the cavity
+   the metric's own answer (a = -2, b = 0): 6.840 ns at shift 0.02 on a far-away clock; 5.210 ns at shift 0.02 on a clock in the cavity; 13.680 ns at shift 0.04 on a far-away clock; 10.420 ns at shift 0.04 on a clock in the cavity
+   flat space with the same shift profile (a = 0, b = 0, the Alcubierre row of the paper's Table 1 is 8.0 ns): 4.003 ns at shift 0.02; 8.006 ns at shift 0.04
+   read on the clock of an emitter at rest outside the shell (N(R) times the far-away value), shift 0.02: 5.668 ns at 21.61 m; 5.873 ns at 25.84 m; 6.016 ns at 30 m; 6.232 ns at 40 m; 6.604 ns at 100 m; 6.817 ns at 1000 m; twice that at 0.04
+   7.6 ns would take a clock rate of 1.111 at shift 0.02 or 0.556 at 0.04; the clock rates of the construction lie between 0.7617 (cavity) and 1 (far away)
+   the paper's Alcubierre row (R = 15 m, 8.0 ns): a bubble of radius 15 m with unit lapse and a sharp wall at 0.04 c gives 2 v * 2 R / c = 8.006 ns; all three reference rows: table1_rows.py
+   the released shell: integral of S along the axis 30.00 m (the same 2 R), integral of S / N^2 51.26 m; 7.6 ns at 0.04 c would take 28.48 m, at 0.02 c 56.96 m
+5. the same difference for other smoothing settings of the construction (the script's is 4000; the figures' about 3540)
+   smoothFactor | cavity clock rate | difference at shift 0.02 [ns] | at 0.04 [ns]
+    4000 | 0.7617 | 6.840 | 13.680
+    3540 | 0.7614 | 6.848 | 13.696
+    1000 | 0.7600 | 6.880 | 13.761
+     100 | 0.7599 | 6.884 | 13.767

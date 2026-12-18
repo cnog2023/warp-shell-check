@@ -1,0 +1,16 @@
+difference between the two directions at 0.04 c, in ns; reading A | reading B
+   wall parameter s [1/m] | Alcubierre | Van Den Broeck | Modified Time
+    0.250 |   8.025   8.030 |   9.106   7.966 |  27.153   6.219
+    0.333 |   8.017   8.021 |   9.117   7.986 |  28.366   6.648
+    0.500 |   8.017   8.020 |   9.133   8.001 |  29.649   7.099
+    1.000 |   8.018   8.019 |   9.140   8.005 |  30.939   7.552
+    2.000 |   8.018   8.019 |   9.141   8.005 |  31.584   7.779
+    5.000 |   8.018   8.018 |   9.142   8.005 |  31.970   7.915
+   20.000 |   8.018   8.018 |   9.143   8.006 |  32.164   7.983
+   printed in the paper   |     8.0         |     9.1         |     6.7        
+range over the wall parameter, against the printed value
+   Alcubierre      printed 8.0 | A: 8.02 to 8.02 | B: 8.02 to 8.03
+   Van Den Broeck  printed 9.1 | A: 9.11 to 9.14 | B: 7.97 to 8.01
+   Modified Time   printed 6.7 | A: 27.15 to 32.16 | B: 6.22 to 7.98
+sharp wall, unit lapse: 2 v * 2 R / c = 8.006 ns; Van Den Broeck in reading A, sharp walls: 9.126 ns
+Modified Time in reading A with the lapse A inside instead of 1/A: 2.45, 2.12, 2.01 ns at s = 0.25, 1, 20

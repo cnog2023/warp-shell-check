@@ -46,6 +46,9 @@ Two further results:
   than the dominant one. At the authors' smoothing the margin is 0.15, and it demands an rms particle
   speed of 0.92 c at the inner wall. For smoothFactor 3000 and below the Fuchs state is not
   realisable by any swarm, although the dominant energy condition still holds down to about 1500.
+  *Correction, 18 December 2026 (note 19, section 3): the trace condition is necessary and not
+  sufficient. A swarm also needs every principal pressure to be non-negative, and the construction
+  is under slight tangential tension between 18.0 and 20.2 m; there no swarm realises it.*
   The sweep is in the script's output.
 - **The hoop-stress spike at the inner wall is a feature of the Fuchs construction, not of the
   problem.** A swarm shell with the same density spreads its support with the enclosed mass and
@@ -63,7 +66,8 @@ Two further results:
 - The warp shift. The shift adds a circulating momentum density of up to 0.30 rho0 c^2 at beta =
   0.02. Whether the warp shell's full stress-energy is still swarm-realisable (Hawking-Ellis Type I,
   energy flux below the energy density, trace condition) is a direct check on the exported slices
-  and is the second half of this line of work.
+  and is the second half of this line of work. *18 December 2026: done in note 19. The answer is no,
+  and for a second reason as well: the shift needs matter that circulates.*
 - Frame dragging. Counter-rotation cancels the net angular momentum; each ring still drags frames
   locally, and the random-axis average cancels that too. A single pair of rings, as in the novel,
   does not: it is a caricature of the swarm, not an instance of it.
