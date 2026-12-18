@@ -225,6 +225,14 @@ but its wall is half its radius and its stress is anisotropic, a case Yang, Bong
 thin-shell analogue has been found unstable in two independent analyses, and whether a thick or solid
 wall escapes is an open question that neither the paper nor the critique addresses.
 
+For context, the one time-evolution of a warp geometry that we know of concerns a different object:
+Clough, Dietrich and Khan (Open J. Astrophys. 7, 2024; arXiv:2406.02466) evolve the Alcubierre bubble,
+a negative-energy geometry with no ADM mass, write in their introduction that "There is (to our
+knowledge) no known equation of state that would maintain the warp drive metric in a stable
+configuration over time", and follow its collapse under a stiff equation of state in a setup they
+call "somewhat ad hoc" (their section 4); it says nothing either way about a massive shell of
+positive-energy matter.
+
 **An elastic shell.** Le's second paper solves the Einstein-elastic boundary-value problem for a
 self-gravitating shell with two free faces. We reproduced its published benchmark with its own code
 (`work/elastic/`, note 17): a shell of the same 10 to 20 proportions at compactness 0.003, made of a
