@@ -46,16 +46,17 @@ shift (new row C13). The ceiling of Part 1 is derived (0.0988 x compactness in w
 circulating matter is under tension along the flow, which changes the material law from 0.13 s to
 0.26 s^1.5. The "swarm" test of Part 1 was half of the condition (a rest frame and the trace
 condition): completed, it shows that the paper's stress state is not a swarm's, and an orbit experiment
-puts the best mixture of free-falling particles we found at about a tenth of the required flow. The best shift profile carries 1.6 to 2.1 times more (linear programme,
+puts the best mixture of free-falling particles we found at about a tenth of the required flow. A perfect fluid, at rest or in steady flow that is symmetric about the axis and has no swirl, does not enclose an empty cabin on the axis; one case stays open in general relativity, a gas around an exactly flat and empty cabin in a very fast flow (Bernoulli's theorem and the maximum principle, a derivation with conditions; added later on 18 December, note 19 section 8). The best shift profile carries 1.6 to 2.1 times more (linear programme,
 confirmed in 3D with warpax), a free density profile about six times less mass in weak gravity with
 negligible pressures, at most twice that for any pressures (new row C12). C6 is
 closed as a result: the comoving frame is legitimate for constant subluminal velocity, the spacetime is
 then stationary and transports nothing, the observers of the paper's equation (8) are not at rest in
 the cabin, and the light-time difference is 6.84 ns against the paper's 7.6. Report: new section 4.8,
-corrections in 4.3, 4.4, 5, 6 and 7; wiki Findings 15 with five figures. Open from this part: the
+corrections in 4.3, 4.4, 5, 6 and 7; wiki Findings 15 with six figures. Open from this part: the
 paper's 7.6 ns (a question for the authors); the Landau-Lifshitz reference to be checked against the
-book; the five papers of `INDEX.md` B9 to be fetched on Carlos's word; a circulating fluid shell with
-a cavity (not examined); and the elastic items of note 17 section 6, which now concern the matter
+book; the six papers of `INDEX.md` B9 to be fetched on Carlos's word; a ring of circulating fluid,
+which has no closed cabin, and fluid flows with swirl (not examined; for the hollow fluid shell
+without swirl see note 19, section 8, with its one open case); and the elastic items of note 17 section 6, which now concern the matter
 shell only.
 
 ## 0. The question

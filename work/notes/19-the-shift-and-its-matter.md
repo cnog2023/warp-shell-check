@@ -31,8 +31,18 @@ Judgements are marked **[mine]**.
   shift that dies out far away; the conditions are in section 4). The solid wall we were about to
   study can hold the shell up, but it cannot make it a warp shell.
 - **No kind of matter we looked at does both jobs,** holding a hollow shell and carrying the flow. A
-  solid at rest: no shift. A fluid: can flow, but at rest it cannot hold a hollow shell, and whether
-  a flowing one could we did not examine. Particles in free fall: the best mixture of orbits we could
+  solid at rest: no shift. A fluid: can flow, but we find no way for it to enclose an empty cabin
+  that the axis of motion passes through. Where that axis meets the cabin's face the fluid stands
+  still and has no pressure, and that point is the highest of the face in the body's own gravity,
+  so the fluid beyond it has nothing to rest on; where that local argument does not reach, one over
+  the whole body does (the highest point of the outside of a body lies higher than any point
+  within it). This is
+  derived for a perfect fluid in steady flow
+  that is symmetric about the axis and does not rotate about it, at any speed of the flow. In
+  Newtonian gravity the derivation is complete under its conditions. In general relativity it
+  leaves one case open, a gas around an exactly flat and empty cabin in a very fast flow
+  (Bernoulli's theorem and the maximum principle; added on 18 December, section 8, with the
+  conditions and what is not covered). Particles in free fall: the best mixture of orbits we could
   find carries about a tenth of the flow, and less in a less compact shell. A frame with something
   pumped through it: the frame is pulled apart by the flow, and for graphene that allows about a
   micrometre per second.
@@ -286,6 +296,11 @@ while the shift is added. A different solution, in which lapse and spatial metri
 at second order, could let pressure gradients or gravity do part of the holding, the way the low
 pressure in the core holds a vortex in a fluid. We have not built one. What the law does say: if a
 solid frame is what keeps the circulating matter on its path, the frame needs this strength.
+(Added on 18 December: with pressure and gravity alone, that is, with a perfect fluid, no steady
+solution symmetric about the axis encloses an empty cabin that the axis crosses when the flow has
+no swirl, apart from one case that section 8 leaves open. The argument turns on the two poles of
+the cabin, not on the place where the tension of this section is largest. Section 8, with its
+conditions.)
 
 ## 7. Can particles in free fall carry the circulation?
 
@@ -414,17 +429,303 @@ library, of bins and of run length.
   plane have been computed (Birkl, Stergioulas and Müller 2011); they are filled balls. A fluid at
   rest cannot hold a hollow shell: at the free inner face the pressure is zero, and hydrostatic
   balance makes it fall from there outward, so it would have to be negative (`work/hollow-shell/`).
-  Whether a circulating fluid could keep a cavity open is a free-boundary problem that we did not
-  examine.
+  A circulating one does not enclose an empty cabin on the axis either, under the conditions and
+  with the one open case of the paragraphs after this list.
 - *Free particles* can hold the static density (Einstein's cluster) but not the paper's stress state
   (section 3), and the best mixture of free orbits we found supplies about a tenth of the flow
   (section 7).
 - *A frame with a circulating medium*: the frame carries the rope-law tension (section 6).
 
+**A perfect fluid around an empty cabin: Bernoulli's theorem and the maximum principle.** Added on
+18 December, after this note was first published. Script `fluid_bernoulli.py`, log `fluid_bernoulli`,
+figure `fluid_bernoulli.png`. The argument is a derivation, not a computed solution. Three
+independent checks of its drafts corrected it. The first two each supplied a step, the second
+found a case that the argument does not close, and the third went over the repairs. What they found
+is in section 12.
+
+*The theorem.* A perfect fluid has the stress-energy (rho + p) u^a u^b + p g^ab and a conserved
+rest-mass current n u^a. Let the spacetime be stationary with a Killing vector ξ that is timelike
+everywhere, and let the flow be stationary as well. The current T^a_b ξ^b is then conserved. It
+equals n u^a (h u·ξ) + p ξ^a, with h = (rho + p)/n the enthalpy per unit rest mass, and its
+divergence is n u^a ∇_a (h u·ξ), because rest mass is conserved, ξ has no divergence and the
+pressure does not change along ξ. Write −u·ξ = Γ Z,
+with Z = √(−ξ·ξ) the rate of a clock at rest against a far-away one and Γ ≥ 1 the Lorentz factor of
+the fluid for the observers at rest. Then **h Γ Z is constant along every flow line.** This is the
+relativistic form of Bernoulli's theorem (treated in Gourgoulhon 2006; the derivation here does not
+rest on that text). In the Newtonian limit it reads h + v^2/2 + Φ = constant, with v the speed of
+the fluid and Φ the potential. A perfect fluid
+conducts no heat, so a fluid element keeps its entropy and dh = dp/n along its path: h grows with
+the pressure, and h ≥ h0, its value at zero pressure, wherever p ≥ 0. As an energy balance: a fluid
+element gains height in the gravitational field (larger Z) or speed (larger Γ) only by giving up
+pressure.
+
+*At the pole of the cabin.* Let the wall be such a fluid, with rho + p > 0 and a pressure that is
+nowhere negative, in steady flow symmetric about the axis, around an empty cabin. Let the cabin's
+face be a free surface of the fluid, smooth where the axis meets it and without surface tension, and
+let the velocity be continuous up to the face. At the point P where the axis meets the face the
+pressure is zero and the fluid is at rest: a steady free surface is not crossed by the flow, and a
+flow symmetric about the axis has no sideways motion on it. On the flow line along the axis that
+starts or ends at P, h Γ Z = h0 Z(P), with h0 the zero-pressure enthalpy of the fluid on that line.
+Since h ≥ h0 and Γ ≥ 1,
+
+    Z(Q) ≤ Z(P)      at every point Q of that flow line.
+
+Fluid that leaves the cabin's face along the axis is found only where clocks run slower than at that
+face: it starts from rest with no pressure behind it and cannot climb. If the fluid next to P is at
+rest instead, hydrostatic balance, dp = −(rho + p) d ln Z, makes the pressure fall wherever Z rises.
+Either way: **if clocks run faster in the wall next to P than at P, the fluid there would need a
+negative pressure.**
+
+*The paper's geometry.* In the paper's metric g_tt = −N(r)^2 whatever the shift, so Z = N(r). From
+the replica (log, part 1):
+
+| r | cavity | 4.16 m, inner edge of the matter | 10 m | 15 m | 20 m | 25.84 m, outer edge of the matter |
+|---|---|---|---|---|---|---|
+| Z | 0.761735 | 0.761735 | 0.763119 | 0.779642 | 0.815460 | 0.858569 |
+
+Z rises at every radius within the matter: dZ/dr lies between 2.7e-7 and 8.3e-3 per metre.
+WarpFactory's g_tt in the 592 cells beside the axis gives the same Z to 1.1e-8 at shifts 0, 0.02
+and 0.03, and does not change with the shift at all (log, part 2). So in this geometry no perfect
+fluid adjoins an empty cabin on the axis, moving or not. The same holds at the other compactnesses
+of Part 1 (log, part 5):
+
+| C | Z at 10 m | Z at 20 m | rise from 10 to 20 m | rise from the inner to the outer edge of the matter |
+|---|---|---|---|---|
+| 1/3 | 0.763119 | 0.815460 | 6.9 % | 12.7 % |
+| 1/10 | 0.934223 | 0.948283 | 1.5 % | 2.8 % |
+| 1/30 | 0.978496 | 0.983054 | 0.47 % | 0.86 % |
+| 1/100 | 0.993591 | 0.994946 | 0.14 % | 0.25 % |
+
+*How far off, at the paper's point.* The energy flux of section 4 runs along the axis through the
+wall, outward at the front and inward at the rear, and in a perfect fluid energy flows only where
+the fluid itself moves: its flux is (rho + p) Γ^2 times its velocity. The law gives a flux on the
+front axis that is nowhere inward, is largest at 14.3 m and exceeds a thousandth of its largest
+value from 6.46 to 20.41 m. WarpFactory's stress-energy in the 560 cells beside the axis agrees
+with the law to 1.8e-4 of the largest flux; of the 280 cells on each side, 140 carry more than a
+thousandth of the largest flux, and in all of them it points outward at the front and inward at the
+rear (log, part 3). A perfect fluid with the shell's energy density and radial stress would have to
+move along the axis at up to 0.112 c, at 14.2 m; in the cells at 14.3 m the law gives 0.1118 c and
+the rest frame of WarpFactory's stress-energy moves at 0.1114 c (log, part 4).
+
+Take the inner face at the inner edge of the matter, 4.16 m. Where the flow along the axis is
+fastest, clocks run 1.8 % faster than at the inner face, and Bernoulli would require them to run at
+least 0.6 % slower. Where that flow ends, at 20.41 m, they run 7.5 % faster. Put as a pressure:
+the enthalpy would have to be 0.976 and 0.930 of its zero-pressure value at these two places,
+which for a liquid of fixed density is a pressure of −2.4 % and −7.0 % of its rest energy density.
+That is a pull, and a fluid cannot pull. A fluid at rest would already need 1.8 % and 7.0 % of it;
+the motion adds 0.6 % where the flow is fastest and nothing where it ends. (With the inner face
+taken at 10 m the clocks run 1.65 % and 7.3 % faster, and the enthalpies are 0.978 and 0.932.) The
+paper's own matter is not pulled along the axis. In the frame in which no energy flows, its stress
+along the axis is a compression, between 0.05 % and 9.9 % of its energy density from 6.46 to
+20.41 m; at 14.3 m it is 0.0497 of the energy density by the law and 0.0495 in WarpFactory's
+stress-energy (log, part 4). It can be compressed there because its stress in the two directions
+across the axis, the hoop stress of Part 1, differs from its stress along the axis. The stress of a
+fluid is the same in all directions. The pull of section 6 is a different one: it grows with the
+square of the speed, that square is at most 0.013 on the axis, and it is largest abeam. Figure:
+`fluid_bernoulli.png`.
+
+*A body made of fluid.* The paper's stress-energy is not that of a perfect fluid in any case, and a
+body made of fluid has a geometry of its own. A fluid body is deformed by its own flow at the order
+of the square of its speed over the depth of its field, and at the paper's point the matter moves
+at 0.39 c (section 4), so the paper's geometry is no guide to it. What follows is for a body that is
+symmetric about the axis, in steady flow without swirl: neither the fluid nor its field rotates
+about the axis. The steps came out of the independent checks, and we re-derived each.
+
+1. *The poles are the highest points of the face.* On the cabin's face the pressure is zero, so
+   Γ Z is constant along each flow line of the face. Without swirl those lines are meridians, and
+   they end at points of rest, the two poles among them. So Z = Z(P)/Γ ≤ Z(P) on the whole face,
+   and Z is the same at both poles. This needs the whole face to be a free surface of the fluid.
+2. *The cabin is static.* In the empty cabin the law of section 4 gives D_j (N^3 f^ij) = 0, with
+   N = Z. Without swirl the twist f has one component, the one in the meridional plane. The law
+   then makes N^3 f^rθ times the square root of the determinant of h_ij constant in the cabin, and
+   the constant is zero because the axis is regular. So f = 0 in the cabin, and Z is harmonic
+   there: D^2 Z = 0.
+3. *A cabin that is not flat.* A harmonic function takes its largest value on the boundary, and by
+   step 1 that is its value at P. At such a point of a smooth boundary it increases outward with a
+   slope that is not zero, by Hopf's lemma, unless it is constant throughout. Z has continuous
+   first derivatives across a face that carries no surface layer. So unless Z is constant in the
+   cabin, clocks run faster in the wall next to P than at P, and by the statement in bold above the
+   fluid there would need a negative pressure. This holds for any equation of state. It also holds
+   for a cabin with matter at rest in it that does not touch the face, a ship for instance, if
+   that matter has rho + S > 0, with S the sum of its three principal stresses: Z is then
+   subharmonic in the cabin, both theorems still apply, and Z cannot be constant.
+4. *A flat, empty cabin.* If Z is constant in the cabin, which is the flat cabin a design would aim
+   at, its gradient vanishes on the face, the whole face is at rest by step 1, and the second
+   derivative decides. The observers at rest follow a Killing vector: their expansion and shear
+   vanish, their acceleration is the gradient of ln Z and their vorticity is (Z/2) f. The
+   Raychaudhuri equation for them reads
+
+       D^2 Z = 4π Z [ (rho + p)(2Γ^2 − 1) + 2p ] − (Z^3/4) f_ij f^ij.
+
+   The first term, the matter term, is positive wherever there is fluid. The second, the twist
+   term, is zero on the face and grows from there with the momentum of the fluid; at a depth d
+   below the face it is smaller than the first by a factor of the order of 16π (rho + p) v^2 d^2,
+   with v the typical speed of the fluid down to that depth. Three cases:
+   - *A liquid*, whose density rho at the free surface is not zero. On the face the equation
+     reduces to a second derivative along the normal of 4π rho Z. So Z rises into the wall as
+     2π rho Z d^2 at every point of the face, P included, and the fluid next to P would need a
+     negative pressure.
+   - *Fluid at rest next to P*, with any equation of state and a single entropy in that zone. There
+     h Z keeps the value h0 Z(P), and h ≥ h0 because the pressure is not negative, so Z stays at
+     or below Z(P) in the fluid next to P. The twist vanishes there as it does in the cabin, so Z
+     is subharmonic there and not constant, and Hopf's lemma, applied from the side of the wall,
+     makes Z fall from P into the wall with a slope that is not zero. But the slope at P is zero.
+   - *A gas in motion next to P*, that is, a fluid whose density falls to zero at its free surface
+     and which is not at rest in a whole neighbourhood of P. Here the local argument fails: where
+     the density vanishes on the face, a positive D^2 Z just inside the wall does not make Z rise
+     along the axis. The function w = 6 ϖ^2 d^3 − d^5, with ϖ the distance from the axis and d the
+     depth below a flat face, has the Laplacian 4 d (9 ϖ^2 + d^2), which is zero on the face and
+     positive everywhere below it; w vanishes with its gradient on the face; and it is negative
+     on the axis (log, part 7 d). This case needs step 5.
+5. *The whole body.* This step came from the second check. We re-derived it, and the third check
+   re-derived it on its own and tried to break it. On the two faces Γ Z keeps its value along
+   each flow line, as in step 1, and on the axis h Γ Z does. These values carry across points of
+   rest by continuity, across a zone of rest on a free face, where Z is constant because the
+   pressure is, and across a zone of fluid at rest on the axis if that zone has a single entropy,
+   since h Z is constant in it. So Z is the same at the pole of the outer surface as at P, and
+   Z ≤ Z(P) on the whole outer surface. (If the outer surface is not free but carries a pressure,
+   as it would against a hull, the inequality still holds, since h ≥ h0 there, provided that
+   fluid at rest against the hull has a single entropy. With that proviso a hull around the
+   outside changes nothing here.) Now suppose that the matter term is nowhere smaller than the
+   twist term, and that the body has no further hollow away from the axis. (A further hollow on
+   the axis is harmless: Γ Z carries over its face as in step 1, and the twist vanishes in it as
+   in step 2.) Then D^2 Z ≥ 0 in the fluid and D^2 Z = 0 in the cabin, and since Z has continuous
+   first derivatives across the inner face, Z is subharmonic, in the weak sense, in the whole
+   region inside the outer surface. It is
+   not constant there, because the twist vanishes on the axis and D^2 Z is positive where the
+   axis crosses the fluid. Such a function is smaller at every interior point than its largest
+   value on the boundary (the strong maximum principle). But P is an interior point, and Z(P) is
+   at least as large as Z anywhere on the outer surface. So there is no such body. This route
+   uses neither Hopf's lemma nor a smooth face nor anything about the density. In Newtonian
+   gravity there is no twist: the first supposition holds, and the second is not needed. In
+   general relativity the first limits the speed of the flow, and the second excludes a hollow
+   in which the twist need not vanish. At the surfaces of a gas both terms vanish, the twist
+   term faster (the twist is zero outside the body for the same reason as in the cabin), so the
+   first supposition can hold for a gas. For scale: in the paper's geometry
+   at the paper's point the twist term is at most 0.7 % of the matter term (log, part 7 c), and
+   it grows with the square of the shift.
+
+**So a perfect fluid in steady flow, symmetric about the axis and without swirl, encloses no empty
+cabin that the axis crosses, at any speed of the flow, in Newtonian gravity. In general relativity
+the same is shown for every liquid; for every fluid if the cabin is not exactly flat, or holds
+matter at rest with rho + S > 0; and for a gas around a flat, empty cabin as long as the twist
+term stays below the matter term. One case is open: a gas around an exactly flat and exactly empty
+cabin in a flow so fast that the twist term exceeds the matter term somewhere in the body.** For a
+gas around a flat, empty cabin the statement rests on step 5, or on the second case of step 4, and
+with them on two further conditions, listed below: a single entropy in any zone of fluid at rest
+on the axis, in Newtonian gravity too, and in general relativity no further hollow away from the
+axis. We found no solution in the open case and could not exclude one.
+
+In words: the fluid at the pole stands still and has no pressure, and the pole is the highest
+point of the cabin's face in the body's own gravity. In most cases gravity at that point then
+points into the cabin or vanishes, and the fluid beyond the pole has nothing to rest on. In the
+remaining one, a gas around a flat cabin, the argument runs over the whole body: the pole of the
+outer surface would have to lie exactly as high as the pole of the cabin, with no point of the
+outer surface higher, while the highest point of the outside of a body lies above every point
+within it.
+
+A fluid wholly at rest needs none of the steps, and neither a symmetry nor an assumption about its
+equation of state or its layering. A body wholly at rest has no twist (section 4, under the
+conditions given there), so D^2 Z is 4π Z (rho + 3p) in the fluid and zero in the empty cabin. In
+a fluid at rest, hydrostatic balance, dp = −(rho + p) d ln Z, makes Z fall wherever the pressure
+rises. The pressure is zero on the cabin's face and positive inside the fluid (if it vanished at
+a point inside, it would have a minimum there, and D^2 Z would be zero or negative at that point).
+Take a surface of constant small pressure just inside the wall, around the cabin. The pressure
+rises from the face to that surface, so on it Z nowhere increases in the direction away from the
+cabin. But by Gauss's theorem the flux of the gradient of Z through that surface, away from the
+cabin, equals the integral of D^2 Z over what the surface encloses, which is positive. So a fluid
+at rest holds no hollow shell of any shape (the spherical case is `work/hollow-shell/`). We made
+no systematic search of the literature for the statements of this block; two web queries on
+18 December found nothing that states them.
+
+Checks of the steps (log, part 7). The equation of step 4, with the stresses of the paper's matter
+in place of the fluid's (rho + p_r + 2 p_t in the bracket), holds on the replica at zero shift to
+6.7e-6 of its largest value. Its twist term was checked symbolically on a frame that rotates at
+angular velocity Ω in flat space, where Z = √(1 − Ω^2 ϖ^2), f_ij f^ij = 8 Ω^2/Z^6 and
+D^2 Z = −2 Ω^2/Z^3. The second check confirmed the whole equation on the Kerr and Gödel metrics and
+on a shell-like metric with a shift of 0.3, with scripts of its own that are not in the repository.
+The third check derived the twist of the paper's metric exactly in the shift and recomputed the
+0.7 % of step 5 from the replica.
+The two uses of the maximum principle were tried in Newtonian gravity on explicit bodies: a
+spherical cabin in a uniform shell, with two caps on the axis and a ring around the equator, in
+3,000 random mixtures. For step 3, the cabin that is not flat: the pole is the highest point of the
+face in 759 of them, and in every one of those the potential rises from the pole into the wall; it
+falls from the pole into the wall in 2,005, and in none of those is the pole the highest point of
+the face. Heavy caps on the axis, which would let fluid flow from the pole down into the wall, put
+the pole below other points of the face, and step 1 forbids that. For step 5: in none of the 3,000
+does the potential at the pole of the cabin reach its largest value on the shell's outer surface,
+the sphere of radius 2 (caps and ring may reach beyond it, which the principle allows). The
+second check ran the first test on wider families (sources that are not mirror-symmetric, a cabin
+with a waist) with the same outcome. These are tests of the mathematics on distributions of mass.
+No fluid solution was computed.
+
+*The conditions.*
+
+- Matter: a perfect fluid, that is, an isotropic pressure, no viscosity and no heat flow; conserved
+  rest mass; rho + p > 0 and p ≥ 0.
+- Flow: steady in the frame of the body and symmetric about the axis, with velocity, pressure and
+  entropy continuous up to the faces and on the axis. Everything after the statement at P needs a
+  flow without swirl; the statement at P alone does not.
+- Body and field: symmetric about the axis, and unchanged when the sense of rotation about the axis
+  is reversed. That is how "without swirl" enters step 2. We expect a flow without swirl to have
+  such a field unless something else in the spacetime rotates; we did not derive that.
+- Cabin: crossed by the axis and bounded everywhere by a free surface of the fluid that is smooth
+  and carries no surface tension or other surface layer; empty, or with matter at rest in it that
+  does not touch the face and has rho + S ≥ 0 (step 3 uses rho + S > 0 somewhere in it).
+- Spacetime: stationary, with a Killing vector that is timelike everywhere (no ergoregion), regular
+  on the axis; Einstein's equations without a cosmological constant.
+- For a gas around a flat, empty cabin in addition, unless the fluid is wholly at rest: one entropy
+  in any zone of fluid at rest on the axis (step 5 and the second case of step 4); no further
+  hollow away from the axis; and the matter term nowhere smaller than the twist term (step 5).
+
+Within these conditions nothing is assumed about the shape of the body's meridian, its outer
+surface or the shift. The equation of state enters in step 4 only.
+
+*Not covered.*
+
+- The open case above, and a gas around an exactly flat, empty cabin that fails one of the two
+  further conditions of step 5: layers of different entropy in a zone at rest on the axis (a fluid
+  wholly at rest excepted), or a further hollow away from the axis.
+- A cabin with moving matter in it: the twist need not vanish there, D^2 Z can be negative, and
+  step 3 does not apply.
+- A cabin with fluid under pressure in it. Fluid under pressure at the inner face could climb. In the paper's
+  geometry it would need an enthalpy 1.069 to 1.127 times its zero-pressure value before any motion
+  is counted: a pressure of 1.7 to 3.2 % of its rest energy density for an ideal gas of index 4/3,
+  3.4 to 6.4 % for index 2, and 6.9 to 12.7 % for a liquid of fixed density (log, part 6).
+  Something has to hold that pressure. If it is more fluid, the body is a filled ball, like the
+  stars of Birkl et al.; in a ball a flow line along the axis can run from a pole of the outer
+  surface down towards the centre, where clocks are slowest, and up again, which Bernoulli allows.
+  If it is a wall, the wall is the frame of section 6.
+- A cabin that the axis does not cross: a ring-shaped empty space around fluid that streams along
+  the axis through the middle of the body. Fluid that reaches the wall already moving could climb;
+  in the paper's geometry it would need a Lorentz factor of 1.069 to 1.127, that is 0.35 to 0.46 c
+  (log, part 6).
+- A body with no matter on the axis: a ring, or a shell that is open at the front and at the rear.
+  There the flow passes no point of rest, and Bernoulli gives a relation in place of a prohibition:
+  Γ Z is constant along each flow line of a free surface, so the fluid moves faster where clocks
+  run slower. Such a body has no closed cabin. It is the natural shape for a flow of the smoke-ring
+  kind, and we have not examined it.
+- A flow with swirl. Inside a rotating body the cabin can carry twist, Z is then not harmonic there,
+  and step 3 fails as it stands.
+- A fluid between solid walls: the walls supply what the fluid cannot, the frame again. It is a
+  wall on the cabin's side that changes the case; a hull around the outside alone does not (steps 3
+  and 4 concern the cabin's face only, and step 5 holds against a hull with the proviso given
+  there). Also a thin
+  wall treated as a two-dimensional fluid, the "fluid wall" of the stability papers in `REPORT.md`
+  4.3: its pressure acts along the wall only, which makes it matter with stresses that differ with
+  direction in the sense used here.
+- Matter that can pull in every direction, that is, a negative pressure. The 2.4 to 7.0 % above
+  are within what the energy conditions allow, and forty to a hundred and twenty million times the
+  6e-10 of graphene (log, part 6; section 6).
+- Matter that is not a perfect fluid: viscosity, heat flow, electric charge, magnetic fields,
+  stresses that differ with direction.
+- A cabin's face with a cusp on the axis; a flow that is not symmetric about the axis; a flow that
+  is not steady.
+
 None of the four does both as far as we examined them: the solid by an exact statement, the frame by
-the rope law within the paper's ansatz, the swarm by a search, the fluid with the question of the
-circulating case left open. That is not a
-proof that no matter can.
+the rope law within the paper's ansatz, the swarm by a search, the perfect fluid by the derivation
+above, under its conditions and with its one open case. That is not a proof that no matter can. Of the cases left open, the ring
+is the one we would look at first.
 
 ## 9. How much a better design buys
 
@@ -682,6 +983,111 @@ quotations were verbatim and every table matched its log. What it found and what
 The reviewer's own scripts are not in the repository. The checks that carry a statement here were
 rebuilt in this folder and can be rerun.
 
+**Added after the first publication, with checks of its own (18 December).** The fluid case of
+section 8, which the first version left open as "a free-boundary problem that we did not examine".
+Another instance of Claude, with no part in the work, checked the first draft of the addition. It
+re-derived the theorem two ways and tested it numerically, tried counterexamples (Hill's vortex in
+a self-gravitating ball, a fountain, a rotating star, a stagnation flow at a free surface, dust),
+reran the script, compared every number of the text with the log, and recomputed the clock rates
+and the direction of the flux from the slice files with a loader of its own. The theorem and the
+numbers stood. What it found and what was done:
+
+- The draft stated the result for fluid shells in general in four places. It was shown only for
+  the paper's geometry, and the argument offered for other shells, that a slow flow changes the
+  field little, fails at the paper's point: the square of the matter's speed there is 0.15, against
+  a rise of Z of 0.07 to 0.13. The check supplied a step towards a general statement for flows
+  without swirl, the maximum principle on the cabin's face. We re-derived it, checked the sign of
+  its twist term on a rotating frame and its equation for Z on the replica, and added a Newtonian
+  test on explicit bodies (log `fluid_bernoulli`, part 7). Neither the check nor we saw then that
+  the step does not cover every case; the next check did.
+- The draft called the negative pressure "a pull along the flow, the demand that the rope law of
+  section 6 makes on a frame". Nearly all of it would be needed by a fluid at rest, and the paper's
+  own matter is compressed along the axis, not pulled. Corrected, with both numbers now in the
+  script.
+- One comparison of speeds was made at two radii 0.1 m apart (the law at 15.0 m, the solver's cell
+  at 14.9 m), and the "front, rear" pairs of the log compared cells at different distances from
+  the centre. The script now takes one pair of cells and the law at their radius; front and rear
+  agree to four digits.
+- The list of conditions lacked rho + p > 0 with conserved rest mass, a continuous velocity, and
+  the absence of a surface layer and of an ergoregion. The list of cases not covered lacked
+  electric charge, a cabin that the axis does not cross, and the two-dimensional "fluid wall" of
+  the stability papers; "pointed tip" should have been "cusp".
+- Smaller: "tens of millions of times" graphene's strength is forty to a hundred and twenty
+  million times; the "140 of 140" cells are those with more than a thousandth of the largest flux,
+  out of 280 on each side; the inner face of the comparison is the edge of the matter at 4.16 m.
+
+A further instance, again with no part in the work and without the first check's files, checked
+the revised text the same day. It re-derived each step, reran the script (identical to the log),
+compared every number of the text with the log, rebuilt the numbers of the paper's shell from the
+slice files with code of its own, and confirmed the flux law and the equation for Z on the Kerr and
+Gödel metrics, on a rotating frame and on a shell-like metric with a large shift. The numbers
+stood. What it found and what was done:
+
+- A gap in the proof. For a flat cabin the revised text argued that Z rises into the wall because
+  D^2 Z is positive just inside it. That holds for a liquid. For a fluid whose density vanishes at
+  its surface it does not follow: the check gave a local example and a complete
+  distribution of mass with a flat spherical cabin, positive density in the wall and a potential
+  that lies below the cabin's along the axis (its own script; not a fluid solution). Step 4 now
+  separates three cases, and the general statement names the one that stays open.
+- Two repairs, both re-derived by us: Hopf's lemma from the side of the wall for fluid at rest
+  next to the pole, and the argument over the whole body (step 5), which closes the gap in
+  Newtonian gravity. The third check, below, went over both.
+- The Newtonian test was described as broader than it was. Two thirds of its 3,000 bodies had only
+  caps or only a ring, for which the outcome is fixed in advance, so that 19 bodies carried the
+  statement. The scan now draws caps and ring together every time (759 bodies with the pole
+  highest), a test of step 5 was added, and the text says which step each test concerns.
+- The parenthesis in section 6 left out "steady", "symmetric about the axis" and "that the axis
+  crosses"; a hollow vortex ring, which section 8 lists as not covered, would have contradicted it.
+  Section 1 and the heading and bullet of section 8 said "whatever the shape of the body" and
+  "cannot enclose an empty cabin" without the symmetry and the axis. Reworded.
+- A cabin with matter at rest in it that does not touch the face is covered by step 3; the text did
+  not say so.
+- Smaller: "at most 0.012" was a bound rounded down from 0.0124; the letter h stood for the
+  enthalpy and for a determinant, the speed was u in one place and v in another, Ω and ϖ were not
+  defined; the symmetry of the field and the absence of a cosmological constant were missing from
+  the conditions; the check on a rotating frame was by hand and is now in the script; this folder's
+  README, the report and the status files still called the fluid case open; the figure was not
+  cited in the text.
+
+A third instance, with the same independence, was given the repaired text and asked to break
+steps 4 and 5 and to compare the summaries in the report, the register and the wiki with this
+note. It re-derived both steps and tried ways around step 5: points, circles and zones of rest on
+the axis and on the outer surface, flow lines of the outer surface that miss the pole, entropy
+that differs between flow lines, a gas with zero density at both surfaces, further hollows, masses
+outside the body, matter at rest in the cabin. None worked. It reran the script (identical to the
+log) and rederived the twist of the paper's metric. What it found and what was done:
+
+- The Hopf argument for fluid at rest next to the pole took "Z at or below Z(P) in the fluid next
+  to P" from hydrostatic balance. That follows at once only for a zone of one entropy; with layers
+  of different entropy, hydrostatic balance alone would allow the pressure to stay positive while
+  Z climbs above Z(P) further in. The case now carries that condition. The check sketched an
+  argument that closes the layered case; we did not take it up. For a fluid wholly at rest the
+  note now argues with Gauss's theorem, which needs no such condition. That paragraph is ours,
+  written after this check; the same instance then read it and could not break it.
+- The example for the flat cabin was mislabelled. The Laplacian of ϖ^2 d^2/2 − d^4/6 vanishes on
+  the axis and not on the face, so it is not the density of a gas. The check supplied one that is,
+  6 ϖ^2 d^3 − d^5, now in step 4 and in the script.
+- The summaries said more than the note. The wiki wrote "fluid" for a perfect fluid, dropped the
+  symmetry about the axis, and left the ring-shaped cabin out of its list of what is not covered;
+  several places gave the local picture, a negative pressure next to
+  the pole, as the reason in every case, where for a gas around a flat cabin the contradiction
+  sits at the outer surface; a fast flow was named as the only door left open and the Newtonian
+  case called complete, without the two further conditions of step 5; four short lines left out
+  "symmetric about the axis". Reworded, and the two conditions now stand in the list of conditions.
+- Smaller: matter at rest in the cabin needs rho + S > 0 for step 3, and moving matter in the
+  cabin was missing from what is not covered; "both suppositions hold" in Newtonian gravity was
+  wrong for the second, which is not needed there; the sphere of radius 2 in the Newtonian test is
+  the shell's outer surface and not the body's, since caps and ring may reach beyond it; "first
+  order in the shift" stood for a ratio that goes with its square; the report and the wiki did not
+  say that step 5 had had no independent check when they were written.
+- It noted that a hull around the outside of the fluid does not change step 5, and proposed a
+  sharpening over the circulation cells that touch the cabin, which we have not examined.
+- In a second reading, of the passages changed after its report, it found nothing wrong in
+  substance. It added a proviso to its own remark about the hull (a single entropy in fluid at
+  rest against it), and asked for the source of "no twist" in the paragraph on a fluid at rest,
+  for "the highest point of the outside" where the text had "the outside", and for two clauses in
+  step 5 (a zone of rest on a free face; a further hollow on the axis). All are in the text.
+
 ## 13. Limits of this part
 
 - The design optimum is first order in the shift; the 3D check confirms the two optimal profiles,
@@ -693,12 +1099,21 @@ rebuilt in this folder and can be rerun.
   programmes each have a second implementation; the design of the experiment (library, bins, run
   length) has controls only. Pressures are not constrained, which can only help the swarm.
 - The rope law assumes the paper's ansatz and weak gravity (section 6).
+- The fluid statement (section 8) is a derivation under the conditions listed there, not a
+  computed solution. Three independent checks went over it and each found something to correct; a
+  derivation that needed three rounds may need a fourth. The argument over the whole body (step 5)
+  came from the second check and was re-derived by us and by the third. The paragraph on a fluid
+  wholly at rest was rewritten after the third. In general relativity one case is open: a gas
+  around an exactly flat and empty cabin in a very fast flow. A ring, a shell open on the axis, a
+  ring-shaped cabin around fluid streaming along the axis, flows with swirl and flows that are not
+  symmetric about the axis are not covered. We made no systematic search of the literature.
 - The comparison of the light-time gain with the delay (at most 0.41) is for weak gravity and for
   the areal radius (section 10).
 - Everything is at constant velocity. The acceleration phase is where the open physics is, and
   nothing here models it.
 - The Landau and Lifshitz reference is from memory; Olum, Visser et al., Gao and Wald, Lynden-Bell
-  et al. and Birkl et al. were read on their arXiv abstract pages only and are not in `sources/`.
+  et al., Birkl et al. and Gourgoulhon were read on their arXiv abstract pages only and are not in
+  `sources/`.
 
 ## 14. References added
 
@@ -712,3 +1127,6 @@ rebuilt in this folder and can be rerun.
   Electromagnetism", Annals Phys. 271, 1 (1999), arXiv:gr-qc/9812033.
 - R. Birkl, N. Stergioulas, E. Müller, "Stationary, Axisymmetric Neutron Stars with Meridional
   Circulation in General Relativity", Phys. Rev. D 84, 023003 (2011), arXiv:1011.5475.
+- E. Gourgoulhon, "An introduction to relativistic hydrodynamics", EAS Publications Series 21, 43
+  (2006), arXiv:gr-qc/0603009. Its abstract names "the relativistic generalizations of Bernoulli's
+  theorem" among the conservation laws it derives.

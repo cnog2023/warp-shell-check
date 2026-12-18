@@ -13,7 +13,12 @@ earlier rule is back: each part on his word, nothing running in the background.
   profile carries 1.6 to 2.1 times more shift (linear programme, confirmed in 3D with warpax); a free
   density profile about six times less mass (a weak-gravity bound with negligible pressures; at most
   twice that for any pressures). The best mixture of free-fall orbits we found carries about a tenth
-  of the flow (orbit experiment, a search over a finite library). C6 is closed as a
+  of the flow (orbit experiment, a search over a finite library). A perfect fluid, at rest or in
+  steady flow that is symmetric about the axis and has no swirl, does not enclose an empty cabin on
+  the axis, with one case open in general relativity: a gas around an exactly flat and empty cabin
+  in a very fast flow (Bernoulli's theorem and the maximum principle; a derivation with conditions,
+  added later on 18 December: note 19 section 8,
+  `fluid_bernoulli.py`, `work/shift-matter/RESULTS.md` section 10). C6 is closed as a
   result: the comoving frame is legitimate for constant subluminal velocity, the spacetime is then
   stationary and transports nothing, the observers of the paper's equation (8) are not at rest in the
   cabin, and the light-time difference is 6.84 ns against the paper's 7.6 ns (unexplained; the
@@ -26,6 +31,14 @@ earlier rule is back: each part on his word, nothing running in the background.
   one wrong bound (the light delay, by a factor of two), one overstatement about the paper's Table 1,
   an end-point error of 0.06 ns in the light times, and a summary that said more than the body in
   four places. All fixed; the list is in note 19, section 12. Worth doing before every part goes out.
+- The fluid addition had independent checks of its own, by fresh instances with no part in the
+  work. The first found that the general claim of the draft did not follow and supplied a step (the
+  maximum principle on the cabin's face). The second confirmed every number and found that this
+  step does not cover a gas around an exactly flat cabin, that the Newtonian test was described as
+  broader than it was, and several sentences that said more than was shown; it supplied the
+  argument over the whole body. The third could not break the repaired argument and found a
+  mislabelled example, one missing condition, and summaries (mostly on the wiki) that still said
+  more than the note. Note 19, section 12.
 - Three statements of ours were wrong and are corrected with dated notes where they stood (report
   4.3 and 4.4, `work/matrix/RESULTS.md` 1 and 3, notes 06, 07 and 17, wiki Findings 7 and 9): the
   "swarm test" of Part 1 was half of the condition (a rest frame and the trace condition), and the
@@ -35,9 +48,10 @@ earlier rule is back: each part on his word, nothing running in the background.
   new questions (its item 4). Still a draft, still Carlos's to send.
 - Open from this part, none started: the paper's 7.6 ns (question to the authors); the
   Landau-Lifshitz reference (problem to section 95 of volume 2, cited from memory) checked against
-  the book; the five papers of `INDEX.md` B9 fetched into `sources/` (read on their arXiv abstract
-  pages only; a download needs Carlos's word); whether a circulating fluid shell can keep a cavity
-  open; an upper bound for free particles in place of the search; the acceleration phase, which no stationary
+  the book; the six papers of `INDEX.md` B9 fetched into `sources/` (read on their arXiv abstract
+  pages only; a download needs Carlos's word); a ring of circulating fluid, which has no closed
+  cabin, fluid flows with swirl, and the one case that note 19, section 8, leaves open for a hollow
+  fluid shell; an upper bound for free particles in place of the search; the acceleration phase, which no stationary
   calculation reaches.
 - Note 18 and `work/white-chart/` are a side session's work of 18 December at Carlos's request
   (White's 2013 chart digitised, the division-by-gamma^4 reading confirmed); its open point is

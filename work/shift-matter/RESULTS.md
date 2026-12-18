@@ -426,3 +426,154 @@ where the required flux vanishes; each programme against its dual, equal to 5e-8
 | Orbit experiment as a whole (library, bins, run length) | one design | controls only (section 8) |
 | Complete swarm test | principal pressures and trace in the rest frame of the matter | smallest eigenvalue of the matrix T^ab and the trace from the exported components: within 0.02 % of the cells (fine run), 0.03 % (coarse) |
 | Static tension | 1D profiles | `work/shell/RESULTS.md` section 3 has the same tension, -0.009 rho0 at 19.1 m |
+| Clock rate Z along the axis (section 10) | 1D replica | WarpFactory's g_tt in 592 cells beside the axis: within 1.1e-8 |
+| Energy flux along the axis (section 10) | flux law on the replica | WarpFactory's stress-energy in 560 cells beside the axis: within 1.8e-4 of the largest flux; direction as the law gives it in all 280 cells that carry more than 0.001 of the largest |
+| Speed of the frame without flux on the axis, and the stress along the axis in it (section 10) | the law with the 1D profiles | rest frame and eigenvalues of WarpFactory's stress-energy in the same cells: 0.1118 against 0.1114 c and 0.0497 against 0.0495 at 14.3 m |
+| A perfect fluid around an empty cabin on the axis, steady flows without swirl (section 10) | a derivation (note 19, section 8), with one case open in general relativity | no computed solution; re-derived in the independent checks (note 19, section 12); its equation for Z holds on the replica to 6.7e-6 and symbolically on a rotating frame; its two uses of the maximum principle were tried on 3,000 Newtonian bodies |
+
+## 10. A perfect fluid around an empty cabin (added 18 December)
+
+Log `fluid_bernoulli`; figure `fluid_bernoulli.png`. The argument, its conditions, the case it
+leaves open and what it does not cover are in note 19, section 8; this section holds the numbers.
+In a stationary spacetime a perfect fluid in steady flow keeps h Γ Z constant along each flow line
+(Bernoulli's theorem): h is the enthalpy per unit rest mass, Γ the Lorentz factor of the fluid for
+observers at rest relative to the shell, and Z = sqrt(-g_tt) the rate of a clock at rest. Where a
+smooth free inner face meets the axis the fluid is at rest at zero pressure, so if Z rises from
+that point into the wall, the fluid next to it would need a negative pressure.
+
+**Z on the axis**, C = 1/3 (log, part 1; in the paper's metric Z = N(r) whatever the shift):
+
+| r [m] | Z | Z / Z(cavity) − 1 | density / peak |
+|---|---|---|---|
+| 3.40 | 0.761735 | 9.4e-10 | 0.0000 |
+| 4.16 | 0.761735 | 8.7e-8 | 0.0010 |
+| 8.40 | 0.762001 | 3.5e-4 | 0.2331 |
+| 10.00 | 0.763119 | 1.8e-3 | 0.5064 |
+| 12.30 | 0.768144 | 8.4e-3 | 0.8685 |
+| 15.00 | 0.779642 | 2.35e-2 | 1.0000 |
+| 17.70 | 0.797092 | 4.64e-2 | 0.8685 |
+| 20.00 | 0.815460 | 7.05e-2 | 0.5063 |
+| 21.61 | 0.828729 | 8.80e-2 | 0.2316 |
+| 25.84 | 0.858569 | 1.271e-1 | 0.0010 |
+| 30.00 | 0.879544 | 1.547e-1 | 0.0000 |
+| 50.00 | 0.929601 | 2.204e-1 | 0.0000 |
+
+The matter (density above 0.001 of the peak) lies between 4.16 and 25.84 m; dZ/dr there is between
+2.7e-7 and 8.3e-3 per metre. Z exceeds its cavity value by 1e-9 from 3.41 m, by 1e-6 from 4.89 m
+and by 1e-3 from 9.37 m.
+
+**The same from WarpFactory** (part 2): sqrt(-g_00) in the 592 cells within 0.15 m of the axis
+differs from the replica's Z by at most 1.1e-8 at shifts 0, 0.02 and 0.03, and g_00 is identical at
+the three shifts. Over the whole exported plane at the paper's point Z runs from 0.761735 to
+0.914984 (at 41.72 m, the corner of the plane) and never falls from one cell to the next in radius.
+
+**The energy flux along the axis** at the paper's point (part 3). From the law: outward at the
+front, largest at 14.30 m, above 0.001 of the largest from 6.46 m (Z = 0.7618) to 20.41 m
+(Z = 0.8189), nowhere inward. From WarpFactory's stress-energy in the 560 cells within 0.15 m of
+the axis, 280 at the front and 280 at the rear: within 1.8e-4 of the largest flux of the law. Of
+the 280 on each side, 140 carry more than 0.001 of the largest flux; in all 140 at the front it
+points outward and in all 140 at the rear inward. The sideways part, which the law makes
+proportional to the sine of the polar angle, is within 1.1e-5 of the law's value in these cells.
+
+**Speeds and stresses on the axis** (part 4). Each row is one pair of cells of the slice, 0.1 m
+beside the axis at +x and −x, and the law at the radius r of those cells. "Speed" is that of the
+frame in which no energy flows: from the law with the 1D profiles, u/(1 + u^2) = q/(rho + p_r), and
+from the timelike eigenvector of WarpFactory's stress-energy. A perfect fluid with the shell's
+energy density and radial stress would move at that speed. "Stress" is the stress along the axis
+over the energy density in that frame, positive for compression.
+
+| x [m] | r [m] | flux / largest | speed, law [c] | speed, WarpFactory, front and rear [c] | Z / Z(inner face) − 1 | 1/Γ − 1 | stress, law | stress, WarpFactory, front and rear |
+|---|---|---|---|---|---|---|---|---|
+| 6.1 | 6.1008 | 0.0006 | 0.0024 | 0.0024, 0.0024 | +0.0000 | −0.0000 | −0.0000 | +0.0000, +0.0000 |
+| 8.5 | 8.5006 | 0.0085 | 0.0038 | 0.0039, 0.0039 | +0.0004 | −0.0000 | +0.0389 | +0.0389, +0.0389 |
+| 10.1 | 10.1005 | 0.0457 | 0.0093 | 0.0093, 0.0093 | +0.0020 | −0.0000 | +0.0901 | +0.0901, +0.0901 |
+| 12.3 | 12.3004 | 0.6009 | 0.0745 | 0.0742, 0.0742 | +0.0084 | −0.0028 | +0.0825 | +0.0822, +0.0822 |
+| 14.3 | 14.3003 | 1.0000 | 0.1118 | 0.1114, 0.1114 | +0.0188 | −0.0063 | +0.0497 | +0.0495, +0.0495 |
+| 14.9 | 14.9003 | 0.9730 | 0.1086 | 0.1082, 0.1082 | +0.0228 | −0.0059 | +0.0443 | +0.0442, +0.0442 |
+| 15.1 | 15.1003 | 0.9536 | 0.1065 | 0.1062, 0.1062 | +0.0242 | −0.0057 | +0.0428 | +0.0427, +0.0427 |
+| 17.7 | 17.7003 | 0.3407 | 0.0444 | 0.0444, 0.0444 | +0.0464 | −0.0010 | +0.0293 | +0.0293, +0.0293 |
+| 20.1 | 20.1002 | 0.0039 | 0.0009 | 0.0009, 0.0009 | +0.0716 | −0.0000 | +0.0106 | +0.0106, +0.0106 |
+| 21.1 | 21.1002 | 0.0000 | 0.0000 | 0.0000, 0.0000 | +0.0825 | −0.0000 | +0.0044 | +0.0044, +0.0044 |
+
+The inner face is taken at the inner edge of the matter, 4.16 m. Bernoulli requires
+Z / Z(inner face) ≤ 1/Γ: the sixth column would have to be at or below the seventh, and it is above
+it in every row. The largest speed needed is 0.1119 c at 14.22 m (Lorentz factor 1.0063): there Z
+would have to be at most 0.9937 of its value at the inner face and is 1.0183 of it. At the end of
+the flow along the axis, 20.41 m, it is 1.0750 of it. The enthalpy that Bernoulli would give a
+fluid starting at rest and without pressure at the inner face, h/h0 = Z(inner face)/(Γ Z), is
+0.9758 at 14.22 m and 0.9302 at 20.41 m. A value below one means a negative pressure; for a liquid
+of fixed density, h/h0 − 1 is the pressure as a share of the rest energy density. Of that
+shortfall a fluid at rest would have −0.0180 and −0.0698, and the motion adds −0.0062 and −0.0000.
+With the inner face taken at 10 m instead: Z is 1.0165 and 1.0730 of its value there, and h/h0 is
+0.9776 and 0.9319. The paper's own matter, between 6.46 and 20.41 m on the front row of cells: its
+stress along the axis in the frame without flux runs from +0.0005 to +0.0985 of the energy density
+(compression), and the rope-law term u^2 of section 4 is at most 0.0124 there.
+
+**The rise of Z through the wall at the four compactnesses** (part 5, 1D replica):
+
+| C | Z at the inner edge of the matter | Z at 10 m | Z at 20 m | Z at the outer edge | Z(20 m)/Z(10 m) − 1 | Z(outer)/Z(inner) − 1 | smallest dZ/dr in the matter [1/m] |
+|---|---|---|---|---|---|---|---|
+| 1/3 | 0.761735 | 0.763119 | 0.815460 | 0.858569 | 0.06859 | 0.12712 | 2.74e-7 |
+| 1/10 | 0.933841 | 0.934223 | 0.948283 | 0.959761 | 0.01505 | 0.02776 | 1.01e-7 |
+| 1/30 | 0.978371 | 0.978496 | 0.983054 | 0.986769 | 0.00466 | 0.00858 | 3.52e-8 |
+| 1/100 | 0.993554 | 0.993591 | 0.994946 | 0.996049 | 0.00136 | 0.00251 | 1.07e-8 |
+
+**What a perfect fluid would need instead, in the paper's geometry** (part 6). Equal Z at the two
+ends of the axis line through the wall, where Z is 0.7617 and 0.8586 at 4.16 and 25.84 m (ratio
+1.1271) and 0.7631 and 0.8155 at 10 and 20 m (ratio 1.0686). Or a cabin that is not empty: an
+enthalpy at the inner face 1.069 to 1.127 times its zero-pressure value before any motion is
+counted, which is a pressure of 0.017 to 0.032 of the rest energy density for an ideal gas of
+index 4/3, 0.034 to 0.064 for index 2, and 0.069 to 0.127 for a liquid of fixed density. Or fluid
+that reaches the wall already moving, with a Lorentz factor of 1.069 to 1.127, that is 0.35 to
+0.46 c. The negative pressures above against graphene's strength over rest energy, 6e-10
+(`work/shell/RESULTS.md` section 6): 4.0e7 and 1.2e8 times.
+
+**Checks of pieces of the argument for a body made of fluid** (part 7; note 19, section 8, steps 3
+to 5). None of them is a fluid solution.
+
+a. The equation for Z at zero shift, D^2 Z = 4 pi Z (rho + p_r + 2 p_t), holds on the replica to
+6.7e-6 of its largest value between 3 and 28 m.
+
+b. Its twist term, on a frame rotating at angular velocity Ω in flat space (symbolic, sympy):
+D^2 Z + (Z^3/4) f_ij f^ij = 0, with D^2 Z = −2 Ω^2/Z^3 and f_ij f^ij = 8 Ω^2/Z^6.
+
+c. The size of the twist term against the matter term in the paper's geometry at the paper's
+point, to leading order in the shift, N^2 v^2 s'^2 sin^2(theta) / (8 pi B (rho + p_r + 2 p_t)) with
+s = S/N^2: zero on the axis, largest abeam, 0.0071 at 14.81 m; 1.3e-4 at 11.0 m and 1.9e-3 at
+12.3 m. It grows with the square of the shift.
+
+d. The example that limits the local argument for a flat cabin (step 4): w = 6 b^2 d^3 − d^5,
+with b the distance from the axis and d the depth below a flat face, has the Laplacian
+4 d (9 b^2 + d^2), which is zero on the face and positive below it, has value 0 and slope 0 on the
+face, and is −d^5 on the axis. A density that vanishes on the face can leave the potential on the
+axis below its value on the face. (The example is from the third independent check. The one used
+before it, b^2 d^2/2 − d^4/6, has a Laplacian that vanishes on the axis and not on the face.)
+
+e. The two uses of the maximum principle, in Newtonian gravity (G = 1), on a spherical cabin of
+radius 1 in a uniform shell from 1 to 2 of mass 1, with two caps (uniform balls on the axis,
+outside the cabin) and a thin ring in the equatorial plane. For the shell alone the potential is
+constant on the face, its slope into the wall is zero, and its second derivative just inside the
+wall is 0.4285 against 4 pi rho = 0.4286.
+
+| caps: mass, centre, radius | ring: mass, radius | potential at the pole minus its largest value on the face | slope of the potential at the pole, into the wall | potential at the pole minus its largest value on the sphere r = 2 |
+|---|---|---|---|---|
+| 1.0, 1.5, 0.5 | none | −1.29060 | −3.83999 | −1.74286 |
+| 0.3, 1.5, 0.5 | none | −0.38718 | −1.15200 | −0.62286 |
+| none | 1.0, 1.5 | 0 | +0.17068 | −0.29756 |
+| none | 0.3, 2.5 | 0 | +0.01537 | −0.16057 |
+| 1.0, 1.5, 0.5 | 3.0, 1.5 | −0.87026 | −3.32796 | −1.86626 |
+| 1.0, 2.0, 1.0 | 1.0, 1.5 | −0.26751 | −0.71821 | −0.75737 |
+
+In 3,000 random mixtures, each with caps and ring (cap mass 0.001 to 3.2 and ring mass 0.03 to
+3.2, uniform in the logarithm; cap centre 1.1 to 2.5 with any radius that keeps the caps outside
+the cabin; ring radius 1.2 to 3; seed 1). For step 3, Hopf's lemma at the pole of a cabin that is
+not flat: the pole is the highest point of the face in 759, and in none of those does the
+potential fail to rise from the pole into the wall (smallest slope +0.00048); the potential falls
+from the pole into the wall in 2,005, and in none of those is the pole the highest point of the
+face (it lies below the highest point by at least 0.00005); in the other 236 the pole is not the
+highest point and the potential rises. For step 5, the whole body: in none of the 3,000 does the
+potential at the pole of the cabin reach its largest value on the sphere r = 2, the shell's outer
+surface (it stays below by at least 0.14382; caps and ring may reach beyond that sphere, which the
+maximum principle allows). The earlier version of this scan, with caps only or ring only in two
+thirds of its draws, had 19 informative cases among 1,019 and was replaced after the second
+independent check (note 19, section 12).

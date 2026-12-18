@@ -4,3 +4,4 @@ written: strength_law.png
 written: best_profile.png
 written: light_time.png
 written: swarm_orbits.png
+written: fluid_bernoulli.png

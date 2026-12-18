@@ -20,7 +20,8 @@ Everything else is rebuilt from `work/shell/replicate_profiles.py`.
 | `light_time.py` | Light crossing the shell along and against the shift: exact on the axis, by geodesic integration (warpax) on and off the axis; against the delay from the mass; on a far-away clock and on the clocks of emitters near the shell; 36 readings tried against the paper's 7.6 ns. Writes `light_time_rays.csv` |
 | `table1_rows.py` | The three reference rows of the paper's Table 1 (Alcubierre, Van Den Broeck, Modified Time) under two readings of the light-time difference, with the shape function and the comoving forms of WarpFactory's code, for wall parameters from 0.25 to 20 per metre |
 | `delay_bound.py` | Weak field: the delay the mass causes across the shell (formula against a direct integral and against the exact light time), and the largest light-time gain a shift can return against it, over all spherical designs of the class: a linear programme, and the best member of a three-piece family of designs |
-| `figures.py` | `circulation.png`, `strength_law.png`, `best_profile.png`, `light_time.png`, `swarm_orbits.png` |
+| `fluid_bernoulli.py` | Added after the first publication. Can a perfect fluid enclose an empty cabin and carry the circulation? Bernoulli's theorem where the axis meets the cabin's face. For the paper's shell, from the 1D replica and from WarpFactory's slices: the clock rate Z along the axis, the energy flux along it, the speed a fluid would need there, the stress the paper's own matter has there, and the rise of Z at the four compactnesses. Its last part checks pieces of the argument for a body made of fluid (note 19, section 8): the equation for Z on the replica and, symbolically, on a rotating frame; the size of its twist term in the paper's geometry; the example that limits the local argument; and the two uses of the maximum principle on Newtonian bodies (a cabin in a shell with caps on the axis and a ring). Needs scipy and sympy, both in `.venv` |
+| `figures.py` | `circulation.png`, `strength_law.png`, `best_profile.png`, `light_time.png`, `swarm_orbits.png`, `fluid_bernoulli.png`; with a figure's name as argument it draws that one alone |
 | `logs/` | The printed output of every script, as run for `RESULTS.md` |
 
 Commands (repository root, Windows; times on a laptop CPU):
@@ -39,6 +40,7 @@ Commands (repository root, Windows; times on a laptop CPU):
 .venv\Scripts\python work\shift-matter\delay_bound.py
 .venv\Scripts\python work\shift-matter\swarm_orbits.py check
 .venv\Scripts\python work\shift-matter\swarm_orbits.py 3000 600 120000
+.venv\Scripts\python work\shift-matter\fluid_bernoulli.py
 .venv\Scripts\python work\shift-matter\figures.py
 ```
 
@@ -46,7 +48,7 @@ Run times as measured (16 logical cores, CPU only, another job running alongside
 (fine run) and 10 s (coarse); `circulation` 5 min; `strength_law` under 1 s; `best_profile` 2.3 min;
 `local_solver validate` 1.7 min; `local_solver ceiling` 11.5 min; `comoving_frame` 9 s; `light_time` 32 s;
 `table1_rows` under 2 s; `delay_bound` 12 s; `swarm_orbits check` 10 s; `swarm_orbits 3000 600 120000` 93 min (174 min on the clock, of which the job stood
-suspended for 81); `figures` 5 s. With no arguments `swarm_orbits.py` runs a small version (600 + 300 orbits,
+suspended for 81); `fluid_bernoulli` 3 s; `figures` 5 s. With no arguments `swarm_orbits.py` runs a small version (600 + 300 orbits,
 60,000 steps), a tenth of the work.
 
 `logs/<script>.txt` holds the printed output of each command above as run for `RESULTS.md`, with Python's
@@ -64,6 +66,11 @@ sample below it, 0.06 ns short across 40 m), no longer states a general bound on
 the emitter-clock readings; `delay_bound.py` and `table1_rows.py` are new. The logs and CSV files of
 these four were regenerated; those of the other scripts are unchanged.
 
+Added on 18 December after the first publication: `fluid_bernoulli.py`, its log, and the figure
+`fluid_bernoulli.png`. `figures.py` was rerun for it; the other five figures came out unchanged, and
+its log gained one line. The addition had independent checks of its own; note 19, section 12, lists
+what they changed.
+
 Two implementations (rule 4): the flux law is an analytic formula checked against WarpFactory
 (`circulation.py`); every statement about a shift profile other than the paper's is checked with warpax on the
 full 3D stress-energy (`local_solver.py`), itself validated against WarpFactory's slices; the light times are a
@@ -73,4 +80,8 @@ linear programme and the best member of a family of designs, and its delay formu
 direct integral and the exact light time (`delay_bound.py`). `table1_rows.py` has closed integrals only,
 no second implementation; it is a reading of a table, not a headline number. In the orbit experiment the integration, the averaging and the linear
 programmes each have a second implementation (`swarm_orbits.py check`); its design (library, bins, run length) has
-controls but no second version, and it is labelled a search.
+controls but no second version, and it is labelled a search. `fluid_bernoulli.py` takes each of its
+numbers for the paper's shell twice, from the 1D replica (with the flux law) and from WarpFactory's
+slices: the clock rate, the flux along the axis, the speed of the frame without flux and the stress
+along the axis in it. The statement about bodies made of fluid in note 19, section 8, is a
+derivation; the script checks pieces of it and computes no fluid solution.

@@ -390,7 +390,8 @@ else in this report changes. (C10; C8 confirmed from Figure 4.)
 Added on 18 December 2026 (`work/shift-matter/RESULTS.md`, `work/notes/19`). It closes register row
 C6 and corrects three statements of the October draft, marked where they stood in sections 4.3 and
 4.4. A second instance of Claude with no part in the work checked the underlying note before this
-section was published; what it found and what was changed is listed in note 19, section 12.
+section was published; what it found and what was changed is listed in note 19, section 12. The
+paragraph on perfect fluids was added later the same day, with checks of its own, listed there too.
 
 **The shift requires the matter to circulate.** Write a stationary metric as
 ds^2 = -N^2 (dt - w_i dx^i)^2 + h_ij dx^i dx^j. Einstein's equations then give the energy flux that
@@ -430,8 +431,10 @@ gravity do part of the holding, and we have not built one.
 
 **Which matter could do both jobs** [ours]. A solid at rest holds the static shell and gives no
 shift. A fluid can circulate (stationary stars with a circulation of this kind have been computed:
-Birkl, Stergioulas and Müller 2011), but a fluid at rest cannot hold a hollow shell, and whether a
-circulating one can keep a cavity open we did not examine. Free particles need no strength; we
+Birkl, Stergioulas and Müller 2011; they are filled balls), but we find no way for a perfect fluid
+to enclose an empty cabin on the axis, at rest or in steady flow that is symmetric about the axis
+and has no swirl (the paragraph after this one, with the one case it leaves open). Free particles
+need no strength; we
 followed 12,000 bound orbits inside the shell with the shift on and let linear programmes choose the
 mixture that delivers the most of the required flow without putting more energy anywhere than the
 shell has there, with no condition on the pressures. The best mixture delivers about a tenth of the
@@ -442,7 +445,62 @@ off, where orbits that do not close carry no such flow, the same two readings gi
 which sizes the bias. For 3,000 of the orbits followed for twice as long the two readings meet, at
 9.4 and 9.2 %. The share depends little on the shift and is proportional to the compactness, about a
 quarter of it: 2.2 % at 1/10, 0.8 % at 1/30, 0.25 % at 1/100. A frame with a medium pumped through it needs the strength above. None of the
-four does both; that is a list of what we examined, not a proof that no matter can.
+four does both as far as we examined them: the solid by an exact statement, the frame by the rope
+law within the paper's ansatz, the particles by a search, the perfect fluid by the derivation that
+follows, under its conditions and with its one open case. That is not a proof that no matter can.
+
+**A perfect fluid around an empty cabin** [ours; a derivation, not a computed solution; note 19,
+section 8, and `work/shift-matter/RESULTS.md` section 10]. In a stationary spacetime a perfect
+fluid in steady flow keeps h Gamma Z constant along every flow line, the relativistic form of
+Bernoulli's theorem: h is the enthalpy per unit rest mass, Gamma the Lorentz factor of the fluid for
+observers at rest relative to the shell, Z the rate of a clock at rest. Where the axis meets a free
+inner face of the wall, the fluid is at rest and has no pressure. If clocks run faster in the wall
+next to that point than at the point itself, the fluid there would need a negative pressure,
+whether it moves or not. In the paper's geometry they do: Z rises through the whole wall, by
+12.7 % from the inner to the outer edge of the matter at compactness 1/3 and by 0.25 % at 1/100
+(1D replica; WarpFactory's g_tt beside the axis gives the same Z to 1.1e-8, at any shift). The flow
+the shift requires runs along the axis through the wall, at up to 0.112 c for a fluid with the
+shell's energy density and radial stress (0.1118 c by the law and 0.1114 c in WarpFactory's
+stress-energy at 14.3 m). A liquid of fixed density that left the inner face from rest would need a
+pressure of -2.4 % of its rest energy density where that flow is fastest and -7.0 % where it ends;
+at rest it would already need -1.8 % and -7.0 %. The paper's own matter is compressed along the
+axis there, by up to 9.9 % of its energy density, which its hoop stress allows and the isotropic
+pressure of a fluid does not.
+
+A body made of fluid has a geometry of its own, so the paper's geometry is no guide to it. For a
+body symmetric about the axis in steady flow without swirl (one that does not also rotate about the
+axis) the note derives the following. On the cabin's face the pressure is zero, so by Bernoulli the
+two poles, where the fluid is at rest, are the points of the face where clocks run fastest. The
+empty cabin is static, by the flux law above, and Z is harmonic in it. By the maximum principle Z
+then rises from the pole into the wall unless the cabin is exactly flat; that excludes every fluid
+around a cabin that is not flat, or that holds matter at rest with rho + S > 0 (S the sum of its
+principal stresses). Around a flat cabin a liquid is excluded because the mass of the wall itself
+makes Z rise at second order. A fluid wholly at rest is excluded for any shape of the body and any
+equation of state, by Gauss's theorem and hydrostatic balance. For a gas in motion around a flat
+cabin the local argument fails, and one over the whole body takes its place. The pole of the cabin
+and the pole of the outer surface are both at rest and without pressure and are joined by the flow
+line along the axis, so
+Bernoulli puts no point of the outer surface above the pole of the cabin; the maximum principle
+puts the highest point of the outer surface above every point inside it, as long as the
+frame-dragging term of the flow stays below its matter term in the equation for Z. In Newtonian
+gravity there is no such term, and the derivation is complete under its conditions. In general
+relativity one case is open: a gas around an exactly flat and exactly empty cabin, in a flow fast
+enough for that term to exceed the matter term somewhere in the body (for scale: in the paper's
+geometry at the paper's point it is at most 0.7 % of the matter term). In words: the pole is the
+highest point of the cabin's face in the body's own gravity, the fluid there stands still with no
+pressure behind it, and the highest point of the outside of the body lies higher still. The
+conditions: a perfect fluid
+with rho + p > 0 and p >= 0; a body and a flow that are steady and symmetric about the axis, with
+continuous velocity, pressure and entropy; a cabin that the axis crosses and whose whole face is a
+smooth free surface; no ergoregion; and, for a gas around a flat cabin, a single entropy in any
+zone of fluid at rest on the axis and, in general relativity, no further hollow away from the
+axis. Not covered: a cabin with fluid under pressure or moving matter in it; fluid streaming
+through the middle of the body along the axis, around which the cabin would be a ring; a
+ring of fluid, or a shell open at the front and at the rear, which have no closed cabin; a flow
+with swirl; a fluid between solid walls; matter that is not a perfect fluid. Three independent
+checks went over the argument. Each corrected the version it was given; the second supplied the
+argument over the whole body, and the third re-derived it (note 19, section 12). The sentence on a
+fluid wholly at rest was rewritten after the third check and read by the same checker afterwards.
 
 **How much a better design buys.** The paper calls its shift "very conservative" (its section 5.2)
 and holds that optimising the radial profiles of density, pressure and shift is a way of "possibly
@@ -623,6 +681,10 @@ reproduced under its CC BY 4.0 licence with attribution.
   weak-field bound in the areal radius; the orbit experiment is a search
   over a finite library, bracketed and not pinned (its integration, averaging and linear programmes
   were each checked by a second implementation, its design was not); the
+  statement about perfect fluids is a derivation, re-derived in independent checks and checked in
+  pieces, with no computed fluid solution behind it, it covers steady flows that are symmetric
+  about the axis and without swirl, around an empty cabin that the axis crosses, it leaves one case
+  open in general relativity, and we made no systematic search for it in the literature; the
   flux law is quoted from a textbook problem from memory, with its normalisation fixed by the
   comparison with the solver; the theorems on time delay were read as abstracts and statements, not
   as proofs.

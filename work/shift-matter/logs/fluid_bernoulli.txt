@@ -1,0 +1,77 @@
+1. redshift factor Z = sqrt(-g_tt) of the paper's shell (C = 1/3), 1D replica
+   cavity: Z = 0.761735 at r = 0.10 m
+   r [m] | Z | Z / Z(cavity) - 1 | density / peak
+     3.40 | 0.761735 | 9.353e-10 | 0.0000
+     4.16 | 0.761735 | 8.666e-08 | 0.0010
+     8.40 | 0.762001 | 3.484e-04 | 0.2331
+    10.00 | 0.763119 | 1.816e-03 | 0.5064
+    12.30 | 0.768144 | 8.414e-03 | 0.8685
+    15.00 | 0.779642 | 2.351e-02 | 1.0000
+    17.70 | 0.797092 | 4.642e-02 | 0.8685
+    20.00 | 0.815460 | 7.053e-02 | 0.5063
+    21.61 | 0.828729 | 8.795e-02 | 0.2316
+    25.84 | 0.858569 | 1.271e-01 | 0.0010
+    30.00 | 0.879544 | 1.547e-01 | 0.0000
+    50.00 | 0.929601 | 2.204e-01 | 0.0000
+   matter (density above 0.001 of the peak) from 4.16 to 25.84 m; dZ/dr there between 2.743e-07 and 8.303e-03 per metre: Z rises all the way
+   Z exceeds the cavity value by 1e-09 from r = 3.41 m
+   Z exceeds the cavity value by 1e-06 from r = 4.89 m
+   Z exceeds the cavity value by 1e-03 from r = 9.37 m
+   smallest dZ/dr over the whole table: -7.11e-15 per metre (zero or rounding in the cavity)
+2. the same from WarpFactory's exported slices (central plane, cells within 0.15 m of the axis)
+   shift | cells | largest |sqrt(-g00) - Z(r) of the replica| | largest |g00 - g00 at zero shift|
+   0.0000 | 592 | 1.11e-08 | 0.00e+00
+   0.0200 | 592 | 1.11e-08 | 0.00e+00
+   0.0300 | 592 | 1.11e-08 | 0.00e+00
+   whole plane at the paper's point: Z from 0.761735 (r = 2.55 m) to 0.914984 (r = 41.72 m); largest drop of Z from one cell to the next in radius: 2.22e-16
+3. the energy flux along the axis at the paper's point (shift 0.02), observers at rest in the shell
+   from the law (replica): outward at the front, largest at r = 14.30 m; above 0.001 of the largest from 6.46 to 20.41 m, where Z is 0.7618 and 0.8189; smallest value anywhere -3.8e-12 of the largest (rounding: never inward)
+   from WarpFactory's stress-energy, 560 cells within 0.15 m of the axis (280 at the front, 280 at the rear): largest |q_r - law| = 1.8e-04 of the largest flux; sideways part |q_theta| at most 2.3e-02 in these cells, which lie 0.1 m beside the axis, and within 1.1e-05 of the law's value there (the law's sideways part is proportional to the sine of the polar angle and is zero on the axis)
+   sign of q_r in the cells where the flux exceeds 0.001 of the largest: outward in 140 of 140 such cells at the front, inward in 140 of 140 at the rear
+4. how fast a perfect fluid with the shell's energy density and radial stress would have to move along the axis, what Bernoulli allows, and the stress the paper's own matter has there
+   each row is one pair of cells, at +x and -x, and the law at the radius of those cells
+   x [m] | r [m] | flux / largest | speed needed, from the law | speed of the matter in WarpFactory's stress-energy (front, rear) | Z / Z(inner face) - 1 | 1 / Gamma - 1 | stress along the axis over energy density in the frame without flux: from the law | in WarpFactory's stress-energy (front, rear)
+     6.1 |  6.1008 | 0.0006 | 0.0024 | 0.0024, 0.0024 | +0.0000 | -0.0000 | -0.0000 | +0.0000, +0.0000
+     8.5 |  8.5006 | 0.0085 | 0.0038 | 0.0039, 0.0039 | +0.0004 | -0.0000 | +0.0389 | +0.0389, +0.0389
+    10.1 | 10.1005 | 0.0457 | 0.0093 | 0.0093, 0.0093 | +0.0020 | -0.0000 | +0.0901 | +0.0901, +0.0901
+    12.3 | 12.3004 | 0.6009 | 0.0745 | 0.0742, 0.0742 | +0.0084 | -0.0028 | +0.0825 | +0.0822, +0.0822
+    14.3 | 14.3003 | 1.0000 | 0.1118 | 0.1114, 0.1114 | +0.0188 | -0.0063 | +0.0497 | +0.0495, +0.0495
+    14.9 | 14.9003 | 0.9730 | 0.1086 | 0.1082, 0.1082 | +0.0228 | -0.0059 | +0.0443 | +0.0442, +0.0442
+    15.1 | 15.1003 | 0.9536 | 0.1065 | 0.1062, 0.1062 | +0.0242 | -0.0057 | +0.0428 | +0.0427, +0.0427
+    17.7 | 17.7003 | 0.3407 | 0.0444 | 0.0444, 0.0444 | +0.0464 | -0.0010 | +0.0293 | +0.0293, +0.0293
+    20.1 | 20.1002 | 0.0039 | 0.0009 | 0.0009, 0.0009 | +0.0716 | -0.0000 | +0.0106 | +0.0106, +0.0106
+    21.1 | 21.1002 | 0.0000 | 0.0000 | 0.0000, 0.0000 | +0.0825 | -0.0000 | +0.0044 | +0.0044, +0.0044
+   largest speed needed on the axis: 0.1119 c at r = 14.22 m (Lorentz factor 1.0063); there Z would have to be at most 0.9937 of its value at the inner face and is 1.0183 of it; at the end of the flow along the axis (20.41 m) it is 1.0750 of it
+   the enthalpy Bernoulli would give a fluid that starts at rest and without pressure at the inner face, h/h0 = Z(inner face) / (Gamma Z): 0.9758 at 14.22 m and 0.9302 at 20.41 m; below one means a negative pressure (for a liquid of fixed density, h/h0 - 1 is the pressure as a share of the rest energy density)
+   of that shortfall a fluid at rest would have Z(inner face) / Z - 1 = -0.0180 at 14.22 m and -0.0698 at 20.41 m; the motion adds -0.0062 and -0.0000
+   with the inner face taken at 10 m instead of 4.16 m: Z is 1.0165 and 1.0730 of its value there, h/h0 = 0.9776 and 0.9319
+   the paper's own matter between 6.46 and 20.41 m on the front row: stress along the axis in the frame without flux from +0.0005 to +0.0985 of the energy density there (positive: compression); the rope-law term u^2 is at most 0.0124
+5. the rise of Z through the wall at the four compactnesses (1D replica)
+   C | Z(inner edge of the matter) | Z(10 m) | Z(20 m) | Z(outer edge) | Z(20 m)/Z(10 m) - 1 | Z(outer)/Z(inner) - 1 | smallest dZ/dr in the matter [1/m]
+   0.3333 | 0.761735 | 0.763119 | 0.815460 | 0.858569 | 0.06859 | 0.12712 | 2.74e-07
+   0.1000 | 0.933841 | 0.934223 | 0.948283 | 0.959761 | 0.01505 | 0.02776 | 1.01e-07
+   0.0333 | 0.978371 | 0.978496 | 0.983054 | 0.986769 | 0.00466 | 0.00858 | 3.52e-08
+   0.0100 | 0.993554 | 0.993591 | 0.994946 | 0.996049 | 0.00136 | 0.00251 | 1.07e-08
+6. what a perfect fluid would need instead, in the paper's geometry
+   equal Z at the two ends of the axis line through the wall: Z(4.16 m) = 0.7617, Z(25.84 m) = 0.8586, ratio 1.1271
+   equal Z at the two ends of the axis line through the wall: Z(10.00 m) = 0.7631, Z(20.00 m) = 0.8155, ratio 1.0686
+   or a cavity that is not empty: an enthalpy at the inner face 1.069 to 1.127 times its zero-pressure value before any motion is counted. For an ideal gas, h/h0 - 1 = (gamma/(gamma - 1)) p / (rest energy density): a pressure of 0.017 to 0.032 of the rest energy density for index 4/3, 0.034 to 0.064 for index 2, 0.069 to 0.127 for a liquid of fixed density
+   or fluid that arrives at the wall already moving: a Lorentz factor of 1.069 to 1.127, that is 0.35 to 0.46 c
+   the pull of part 4 against graphene's strength over rest energy, 6e-10 (work/shell/RESULTS.md section 6): 4.0e+07 and 1.2e+08 times
+7. checks of pieces of the general argument (note 19, section 8)
+   a. the equation for Z at zero shift on the replica, D^2 Z = 4 pi Z (rho + p_r + 2 p_t): largest difference 6.7e-06 of the largest value, between 3 and 28 m
+   b. its twist term on a frame rotating at angular velocity Omega in flat space (symbolic): D^2 Z + (Z^3 / 4) f_ij f^ij = 0, with D^2 Z = (-2*Omega**2) / Z^3 and f_ij f^ij = (8*Omega**2) / Z^6
+   c. the twist term over the matter term in the paper's geometry at the paper's point, to leading order in the shift, N^2 v^2 s'^2 sin^2(theta) / (8 pi B (rho + p_r + 2 p_t)) with s = S / N^2: largest abeam, 0.0071 at r = 14.81 m; zero on the axis; 1.3e-04 at 11.0 m, 1.9e-03 at 12.3 m; it grows with the square of the shift
+   d. a density that vanishes on the face and is positive below it (step 4): w = 6 b^2 d^3 - d^5, with b the distance from the axis and d the depth below a flat face, has Laplacian 4*d*(9*b**2 + d**2), value 0 and slope 0 on the face, and is -d**5 on the axis: the potential falls below its value on the face there
+   e. the maximum principle on explicit bodies in Newtonian gravity, G = 1: a spherical cabin of radius 1 in a uniform shell (1 to 2, mass 1), two caps (uniform balls on the axis, outside the cabin) and a thin ring in the equatorial plane
+   the shell alone: potential constant on the face, slope into the wall zero, second derivative just inside the wall 0.4285 = 4 pi rho = 0.4286
+   caps: mass, centre, radius | ring: mass, radius | potential at the pole minus its largest value on the face | slope of the potential at the pole, into the wall | potential at the pole minus its largest value on the sphere r = 2
+   1.0, 1.5, 0.5 | 0.0, 1.5 | -1.29060 | -3.83999 | -1.74286
+   0.3, 1.5, 0.5 | 0.0, 1.5 | -0.38718 | -1.15200 | -0.62286
+   0.0, 1.5, 0.5 | 1.0, 1.5 | +0.00000 | +0.17068 | -0.29756
+   0.0, 1.5, 0.5 | 0.3, 2.5 | +0.00000 | +0.01537 | -0.16057
+   1.0, 1.5, 0.5 | 3.0, 1.5 | -0.87026 | -3.32796 | -1.86626
+   1.0, 2.0, 1.0 | 1.0, 1.5 | -0.26751 | -0.71821 | -0.75737
+   3000 random mixtures, each with caps and ring (cap mass 0.001 to 3.2 and ring mass 0.03 to 3.2, uniform in the logarithm; cap centre 1.1 to 2.5, any radius that keeps the caps outside the cabin; ring radius 1.2 to 3)
+   Hopf's lemma at the pole (step 3): the pole is the highest point of the face in 759; in 0 of those the potential fails to rise into the wall there (smallest slope +0.00048). The potential falls from the pole into the wall in 2005; in 0 of those the pole is the highest point of the face (it is below the highest point by at least 0.00005). In the other 236 the pole is not the highest point and the potential rises
+   the whole body (step 5): the potential at the pole of the cabin reaches its largest value on the sphere r = 2, the shell's outer surface, in 0 of the 3000 (it stays below by at least 0.14382); caps and ring may reach beyond that sphere

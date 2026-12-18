@@ -6,6 +6,7 @@ figures.py -- the pictures of this folder, from its result files and formulas.
     best_profile.png   the paper's shift profile and the optimised ones, and the ceilings they reach
     light_time.png     one-way light travel time across the shell, with and without the shift
     swarm_orbits.png   the flow that mixtures of free-fall orbits deliver, against what the shift requires
+    fluid_bernoulli.png  clock rates along the axis of the paper's shell against what Bernoulli's theorem allows a fluid
 
 Usage (repository root):  .venv\\Scripts\\python work\\shift-matter\\figures.py [name ...]
 A figure whose input file is missing is skipped with a message. Colours: one blue ramp for ordered series,
@@ -306,8 +307,53 @@ def fig_swarm():
     print("written: swarm_orbits.png")
 
 
+# ------------------------------------------------------------------ 6. a perfect fluid on the axis
+def fig_fluid():
+    from circulation import flux, profile
+    from fluid_bernoulli import SHIFT, edges, speed_for_flux
+    p = profile(1 / 3)
+    r, N = p["r"], p["N"]
+    r_in, r_out = edges(p)
+    z = N / np.interp(r_in, r, N)                              # clock rate relative to the cabin's face
+    q = SHIFT * flux(p)[0]
+    q = q / q.max()
+    allowed = np.sqrt(1 - speed_for_flux(SHIFT * flux(p)[0], p["rho"], p["pr"]) ** 2)   # 1 / Gamma
+    on = np.flatnonzero(q > 1e-3)
+    a0, a1 = r[on[0]], r[on[-1]]
+    k = int(np.argmin(allowed))
+    show = r <= 30.0
+    fig, (top, low) = plt.subplots(2, 1, figsize=(9.6, 5.6), sharex=True, gridspec_kw={"height_ratios": [3.1, 1.0], "hspace": 0.12})
+    span = (r >= a0) & (r <= a1)
+    top.fill_between(r[span], allowed[span], z[span], color="#cce3fd", lw=0)
+    top.plot(r[show], z[show], color=BLUE, lw=2)
+    top.plot(r[span], allowed[span], color=ORANGE, lw=2)
+    for x, lab, dy in ((r[k], f"{100 * (z[k] - 1):.1f} % faster where\nthe flow is fastest", 0.028), (a1, f"{100 * (np.interp(a1, r, z) - 1):.1f} % faster where\nthe flow ends", 0.030)):
+        y = float(np.interp(x, r, z))
+        top.plot([x], [y], "o", ms=8, color=BLUE, mec=SURFACE, mew=2)
+        top.text(x - 0.5, y + dy, lab, ha="right", va="center", color=INK, fontsize=10)
+    top.text(25.3, 1.158, "rate of a clock at rest,\nagainst one at the cabin's face", ha="right", va="top", color=INK, fontsize=10)
+    top.text(a1 + 0.5, 0.9885, f"the most Bernoulli's theorem allows a fluid:\n1.000, and {allowed[k]:.3f} where the flow is fastest", ha="left", va="top", color=INK, fontsize=10)
+    for x, lab in ((r_in, "inner edge\nof the matter"), (r_out, "outer edge\nof the matter")):
+        top.axvline(x, color=AXIS, lw=1, ls=(0, (2, 3)))
+        top.text(x + 0.3, 1.187, lab, ha="left", va="top", color=INK2, fontsize=9)
+    top.text(0.6, 1.006, "cabin", ha="left", va="bottom", color=INK2, fontsize=9.5)
+    top.set_ylim(0.955, 1.19); top.set_xlim(0, 30)
+    top.set_ylabel("clock rate")
+    low.fill_between(r[show], 0, q[show], color=RAMP[0], lw=0)
+    low.plot(r[show], q[show], color=RAMP[2], lw=2)
+    low.set_ylim(0, 1.15); low.set_yticks([0, 1]); low.set_yticklabels(["0", "largest"])
+    low.set_ylabel("energy flow")
+    low.text(0.6, 0.62, "energy the shift requires to flow\noutward along the axis", ha="left", va="center", color=INK, fontsize=10)
+    low.set_xlabel("distance from the centre along the axis of motion, metres")
+    titled(fig, "In the paper's shell a fluid would have to climb out of the cabin starting from rest",
+           "Clock rates rise through the wall. Bernoulli's theorem lets a fluid that starts at rest and without pressure go only where they are lower.", top=0.83)
+    fig.subplots_adjust(left=0.085, right=0.975, bottom=0.11)
+    fig.savefig(HERE / "fluid_bernoulli.png", dpi=150)
+    print("written: fluid_bernoulli.png")
+
+
 FIGS = {"circulation": fig_circulation, "strength_law": fig_strength, "best_profile": fig_best_profile,
-        "light_time": fig_light_time, "swarm_orbits": fig_swarm}
+        "light_time": fig_light_time, "swarm_orbits": fig_swarm, "fluid_bernoulli": fig_fluid}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FIGS):
