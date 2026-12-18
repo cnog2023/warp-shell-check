@@ -15,8 +15,11 @@ top one divided by gamma^4, that is, multiplied by (1 - (dU/dt)^2/c^2)^2? Write-
 | `columns.csv` | Method B: the midpoint of each curve per pixel column, binned to 8 px |
 | `offsets.csv` | Offset below the top curve for each curve, method and decade of the horizontal axis, with the candidate rules |
 | `top_curve.csv` | The dU/dt = 0 curve at round abscissae, with Pfenning and Ford 1997 eq. 28 and eq. 26 |
+| `plot_chart.py` | Draws the figure from `columns.csv`: the six curves as measured with the top one moved down by (1 - (dU/dt)^2/c^2)^2 over each lower one, and the top curve against the standard total |
+| `chart_measured.png` | The figure, used in the wiki (Findings, section 16) |
 
-Nothing of the slide is copied here: the outputs are measured coordinates and tables made from them.
+Nothing of the slide is copied here: the outputs are measured coordinates, tables made from them, and a
+figure drawn from them.
 
 ## Reproduce
 
@@ -24,11 +27,15 @@ From the repository root:
 
     .venv/Scripts/python.exe tools/fetch_sources.py
     .venv/Scripts/python.exe -I work/white-chart/digitise.py
+    .venv/Scripts/python.exe -I work/white-chart/plot_chart.py
 
 The first line is needed only if the deck is not yet in `sources/papers/` (it is one of the `PDFS` of the
 fetch script; it skips what is already there). The second takes about 15 seconds, needs PyMuPDF, NumPy
 and SciPy from `.venv`, and rewrites the six output files; two runs give identical files. `-I` because the
-input is a downloaded file. `RESULTS.md` records the SHA-256 of the deck and the library versions.
+input is a downloaded file. `RESULTS.md` records the SHA-256 of the deck and the library versions. The
+third line needs Matplotlib as well, reads `columns.csv`, takes the standard total from `digitise.py`
+and rewrites `chart_measured.png`; it prints the mean distance between the standard total and the top
+curve for thickness fractions from 0.05 to 1, 8.49 decades.
 
 ## Method
 
@@ -66,6 +73,10 @@ input is a downloaded file. `RESULTS.md` records the SHA-256 of the deck and the
    standard total of the Alcubierre energy density in two forms: Pfenning and Ford 1997 eq. 28 in closed
    form for a wall of thickness x R, and their eq. 26 by quadrature for Alcubierre's tanh shape function
    with sigma = 2 / (x R). The two forms differ by the shape of the wall, 0.18 decade for thin walls.
+   A check of the normalisation against the paper's own example: for a radius of 100 m and a wall of
+   1 m, eq. 28 with c^2/G = 1.3466e27 kg/m gives 1.12e30 kg per unit of (v/c)^2, 0.56 solar masses; the
+   paper says "on the order of a quarter of a solar mass"
+   (`sources/papers-text/1997_pfenning_ford_unphysical_nature_of_warp_drive_gr-qc_9702026.txt` l. 408-413).
 10. **The dots.** The centres of the two round red dots the slide puts on the first and last points
     (largest inscribed circle of the red) are read on the calibrated axes and compared with the masses the
     deck itself prints for Jupiter and Voyager 1: a check of the vertical scale that does not use the

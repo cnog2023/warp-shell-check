@@ -238,3 +238,10 @@ for the higher-dimensional model contains it.
   drafted and nothing is sent.
 - **Not done:** no change to the wiki, `CLAIMS.md`, `PLAN.md` or `RESUME.md`. The index has the new rows
   (B6, C, D).
+
+[Added later on 18 December 2026, at Carlos's word: the result is in the wiki, as Findings section 16 and
+as a second side question on the page "What we are probing", where the October sentence about the chart
+is corrected. One figure was drawn for it from the measured points, `work/white-chart/chart_measured.png`
+(`plot_chart.py`); it shows the six curves with the rule over them and the top curve against the standard
+total, whose mean distance for thickness fractions from 0.05 to 1 is 8.49 decades (printed by the
+script).]
