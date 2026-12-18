@@ -113,6 +113,10 @@ is the smoothing width, swept in `work/shell/sweep_smoothing.py`: wider walls lo
 and raise the mass (REPORT §4.2), never the reverse, because the mass is fixed by the compactness the
 shift needs. There is no oscillation to perform on a static shell.
 
+[Added 18 December 2026: the chart has since been digitised, `work/notes/18-white-chart-reading.md`. The
+top curve is not 1/w alone, it falls as 1/w^2 for thin walls; and each lower curve is the top one times
+(1 - (dU/dt)^2/c^2)^2.]
+
 **Relevance.** The "Jupiter to Voyager" figure is a statement about the Alcubierre bubble's negative
 energy under a speculative extra-dimensional mechanism; it has no bearing on the positive mass of
 this shell. Not usable. The index row (B6) says where the numbers are.

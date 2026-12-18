@@ -37,6 +37,8 @@ WEB_PAGES = [
     ("https://github.com/matlab-actions/setup-matlab", "github_matlab_actions_setup_matlab_licensing"),
     ("https://appliedphysics.org/warp-grants/", "appliedphysics_warp_grants"),
     ("https://astro.theoj.org/article/121868-what-no-one-has-seen-before-gravitational-waveforms-from-warp-drive-collapse", "oja_clough_collapse_published"),
+    # White 2003 (Gen. Relativ. Gravit. 35, 2025) is closed access: the publisher's page gives the abstract and the reference list only.
+    ("https://link.springer.com/article/10.1023/A:1026247026218", "springer_white_2003_metric_engineering_abstract"),
 ]
 
 # PDFs that are not on arXiv: (url, file stem). Saved to sources/papers/ like the arXiv ones; the text
@@ -46,6 +48,9 @@ PDFS = [
      "2011_white_warp_field_mechanics_101_ntrs_20110015936"),
     ("https://ntrs.nasa.gov/api/citations/20130011213/downloads/20130011213.pdf",
      "2013_white_warp_field_mechanics_102_energy_optimization_ntrs_20130011213"),
+    # The co-author's institute hosts the STAIF 2006 paper (AIP Conf. Proc. 813, 1382; the publisher's copy is closed).
+    ("https://earthtech.org/publications/davis_STAIF_conference_2.pdf",
+     "2006_white_davis_alcubierre_warp_drive_higher_dimensional_spacetime_staif"),
 ]
 
 
