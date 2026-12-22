@@ -78,6 +78,20 @@ while the shift grows; what a wall of matter does while the shift changes; radia
 a question for the authors on which history they have in mind for the acceleration phase (whether the
 observers of equation (8) are meant to cross the cabin is already question 2 of note 19, section 11).
 
+Update 22 December, afternoon (Carlos's word of 22 December: the same approach, until 16:00): the
+shell pushed while its shift grows (note 21, `work/pushed-shell/`), the first of the items left open in
+the morning. One prescribed history: at every moment the paper's solution as seen by observers it
+passes. Loose bodies in the cabin stay exactly when v = N0² u, so the paper's shift covers one change
+of velocity of 3.4 % of light speed (12.2 days at one gravity), a number that belongs to the
+prescription; a prescribed tilt of the wall's clock rates does the same without shift; the push costs
+27 Earth masses of light for an ideal rocket; the history asks the vacuum outside for a stress where
+far-away observers see no energy density, which carries the whole push through every sphere computed,
+so it is not a rocket's history; the paper's remark on moving the centre is confirmed for the shell
+without shift at constant velocity (new row C15). Report: new section 4.10; wiki Findings 18 with one
+figure. Two independent checks ran before publication (note 21, section 11). Open from this part: the
+outer field of a wall pushed by contact or by exhaust; which change of velocity the shift covers in a
+shell of matter; the energy conditions in the wall during a push; a wall of matter.
+
 ## 0. The question
 
 > The metric of the "constant velocity physical warp drive" (Fuchs et al. 2024) is built from a

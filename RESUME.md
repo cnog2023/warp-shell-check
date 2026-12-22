@@ -1,6 +1,33 @@
 # Resume here
 
-**Last work session: 22 December 2026** (switching the shift on: note 20, `work/spin-up/`, report
+**Last work session: 22 December 2026, afternoon** (pushing the shell: note 21, `work/pushed-shell/`,
+report section 4.10, wiki Findings 18). Carlos's word of 22 December: the same approach as the
+morning's part, until 16:00, then stop. After that the earlier rule holds: each part on his word,
+nothing running in the background, and after a stop at a usage limit wait for his word.
+
+- What it found. In one prescribed history (every moment the paper's solution as seen by observers
+  it passes), whatever floats in the cabin stays where it is exactly when the shift keeps step with
+  the shell's velocity, v = N0² u: the paper's shift covers one change of velocity of 3.4 % of light
+  speed, 12.2 days at one gravity. The number belongs to the prescription. A prescribed tilt of
+  the wall's clock rates does the same without shift. The push costs the same either way: 27 Earth
+  masses of light for an ideal rocket. The history asks the empty space outside for a stress
+  where far-away observers see no energy density, and that stress carries the whole push through
+  every sphere from 28 m to 30 km, so it is not a rocket's history. The paper's remark on moving
+  the centre through the time slices is confirmed for the shell without shift at constant
+  velocity.
+- What is new in the repository: note 21; `work/pushed-shell/` (script, log, figure, README); report
+  section 4.10 with a summary row, a limitation and two rows in its register table (C14, which the
+  table lacked, and C15); register row C15. Two independent checks ran before publication (note 21,
+  section 11): the second found a wrong integrand in the sum over spheres (96 % where the flux of
+  the conservation law gives 100 %), the first nine places where the text said more than was
+  computed.
+- Open from this part, none started: the outer field of a wall pushed by contact or by exhaust;
+  which change of velocity one use of the shift covers in a shell of matter; the energy
+  conditions in the wall during a push; whether matter can supply the tilt; two things found by
+  number and not derived (why the flux through the spheres is the same at every radius, and the
+  factor γ^(−N0²) for bodies off the centre in the tilted history).
+
+**Earlier the same day, 22 December 2026** (switching the shift on: note 20, `work/spin-up/`, report
 section 4.9, wiki Findings 17). Carlos's word of 22 December: resume, and stop when the usage window
 reaches half. After that the earlier rule holds: each part on his word, nothing running in the
 background, and after a stop at a usage limit wait for his word.
@@ -16,7 +43,8 @@ background, and after a stop at a usage limit wait for his word.
 - What is new in the repository: note 20; `work/spin-up/` (script, log, figure, README); report
   section 4.9 with a summary row and a limitation; register row C14. Two independent checks ran before
   publication (note 20, section 11).
-- Open from this part, none started: a shell that is pushed while the shift grows; what a wall of
+- Open from this part: a shell that is pushed while the shift grows (taken up the same afternoon,
+  note 21); not started: what a wall of
   matter does while the shift changes; radiation from a switch-on. Still open from note 19: an upper
   bound for free particles; a fluid ring and flows with swirl; the elastic items of note 17, section 6.
 - For Carlos: a possible fifth question for the letter to the paper's authors (note 03), not added to

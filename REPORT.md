@@ -34,6 +34,7 @@ nobody had published. The findings, each computed two ways:
 | How much a better design could carry | With the best shift profile, 1.6 to 2.1 times the paper's ceiling; with the density profile free as well, a sixth to a seventh of the published mass at best in weak gravity with the pressures of a static shell (the paper's own margin of 1.6 included), and no less than a twelfth to a thirteenth for any pressures. Not orders of magnitude | section 4.8 |
 | What a passenger gains | At constant velocity, nothing we can find. The comoving frame is legitimate and the spacetime stationary; light through the shell arrives 46.8 ns later than through empty space across 40 m, and the shift changes that by 3.4 ns either way. The light-time difference the paper reports is real; we get 6.84 ns where it states 7.6, and could not reproduce the 7.6. For the acceleration phase see the next row | section 4.8 |
 | What switching the shift on does | Followed for the paper's shell kept in place, in two ways with the same start, end and outside. In a history that satisfies the paper's own assumption for the acceleration phase (free passengers keep zero momentum along the shift), whatever floats in the cabin is set moving forward relative to the shell, at 2.6 % of light speed for the paper's shift, and whatever is held feels a push: one Earth gravity if the switch-on takes 9.3 days on the cabin's clock, which loose things do not float through (they are at the front wall after 1.4 s). With the wall's clock rates tilted while the shift changes, a freedom the paper names, the cabin's contents stay at rest in the shell (exactly at the centre; elsewhere they end 0.034 % nearer to it). No matter model decides between the two; they differ by stresses of parts in 10^14 of the wall's energy density at that pace. The energy conditions hold down to a switch-on in 13 ns and, by one computation of the stress-energy, 79 ns, both on the far-away clock. That the shell stays is put in, not found | section 4.9 |
+| What pushing the shell while the shift grows does | Followed in one prescribed history: at every moment the paper's solution as seen by observers it passes, with the velocity and the shift of that moment. Whatever floats in the cabin stays where it is exactly when the shift keeps step with the velocity, v = N0² u, so in this history the paper's shift of 0.02 covers one change of the shell's velocity of 3.4 % of light speed; pushed at one Earth gravity that takes 12.2 days and nothing in the cabin feels it. In a second prescribed history, tilting the wall's clock rates does the same for a body at the centre with no shift and no limit in speed, for a passing stress of parts in 10^14 of the wall's energy density. The push costs the same either way: 4.5e28 N at one gravity, and for an ideal rocket whose exhaust is light 27 Earth masses for this change of speed. The history itself asks the empty space outside the shell for a stress without energy density, so as it stands it is not a rocket's history. The paper's remark that moving the centre through the time slices requires a negative energy density is confirmed by computation for the shell without shift at constant velocity | section 4.10 |
 | Is the shell stable? | Not analysed in the paper. The thin-shell version of it has been since: it holds its radius only if the wall's sound speed exceeds 0.37 c at the paper's mass, and with a fluid wall it was found unstable to wrinkling at every angular scale examined (Yang, Bonga and Pan 2023; Pitre, Schneider and Poisson 2026). A solid or thick wall is the open case | section 4.3 |
 | The critique's central derivation | Its Appendix B imposes a condition the construction never uses and gets the sign of the inner pressure wrong; its broader objection, that no constitutive law is named, stands | section 4.1 |
 | The paper's own figures | Reproduced, same pictures; their amplitudes are 1 to 11 % above the published script's output because the figures were smoothed 12 % less, at the span ratio the paper states rather than the one the code carries | section 4.6 |
@@ -641,6 +642,77 @@ independent checks of this part found no wrong headline number. The first change
 seven places and found the second history; the second corrected four statements and a number of
 wordings (note 20, section 11).
 
+### 4.10 Pushing the shell while the shift grows (added 22 December)
+
+Source: `work/notes/21-pushing-the-shell.md`, `work/pushed-shell/` (script, log, figure). "Log l. N"
+is a line of `work/pushed-shell/logs/pushed_shell.txt`.
+
+The paper names two routes for the acceleration phase that section 4.9 left out. Moving the
+coordinate centre "requires a negative energy density throughout space" (l. 300). A "rocket-like
+solution" that "cancels out the acceleration effects for passengers inside" is thought possible,
+with the doubt that the bubble "likely requires large amounts of matter" and "an even larger
+ejection of mass" (l. 301). We followed one prescribed history: at every moment of the far-away
+observers' time the metric is the paper's solution as seen by observers it passes at the velocity
+u of that moment (a Lorentz boost), with the shift v of that moment. For constant u and v this is
+exactly the paper's solution. For changing ones it is a prescription; no rocket and no wall is
+modelled.
+
+- **The cabin.** No component of the cabin's metric depends on position, so a free body keeps its
+  momentum along the axis. One that was at rest before stays at rest in the shell exactly when
+  v = N0² u (log l. 4, 5). The paper's shift of 0.02 covers a change of velocity of v/N0² =
+  0.03447 c, 10,333 km/s; pushed at one Earth gravity as seen far away that takes 12.20 days, 9.29
+  on the cabin's clock (log l. 11, 12), and a body held to the shell feels nothing (log l. 23).
+  Without the shift a loose body falls back at N0 u, in the end 7,871 km/s, and a held body feels
+  γ³ u′, the push seen far away (log l. 6 to 8, 12). Followed with warpax through the 3D metric
+  during a push of 667 ns, a loose body off the centre stays within 2.5e-9 m while the shell
+  moves 5.25 m, and without the shift it falls back 3.0456 m, within 1.1e-8 m of the law (log
+  l. 19, 20). This is the third of the three candidate speeds of section 4.9. The relation
+  belongs to the prescription, which boosts the solution in the paper's own coordinates; with
+  part of the tilt below the same shift covers more.
+- **A tilt instead of the shift**, as a second prescribed history. With the lapse multiplied by
+  a factor that falls towards the front in proportion to the push, and no shift, the shell's
+  centre is a free path (derivation in note 21, section 5; warpax geodesic to 7.6e-9 m, log
+  l. 21). Off the centre a loose body ends at rest in the shell, 3.448e-4 of its distance nearer
+  the centre along the axis in the far-away coordinate, at two paces alike (log l. 46 to 49).
+  This has no limit in speed. It asks the wall for up to 322.4 m × u′ × ρ0 on the sampled ray and
+  388.2 near the axis, 3.5e-14 and 4.2e-14 ρ0 at one gravity, with the energy density unchanged
+  (log l. 32, 51); whether matter can supply it was not tested.
+- **The bill**, from the shell's mass alone: 4.485e28 N for one gravity; for an ideal rocket whose
+  exhaust is light 1.344e37 W, 3.5e10 times the Sun's output, and 26.9 Earth masses for the speed
+  0.03447 c at any pace, an extra 3.5 % of the shell's mass carried as fuel (log l. 13, 14). A
+  slower exhaust needs more; below about 0.05 c the ejected mass exceeds the shell's own (rocket
+  equation).
+- **What the history asks for**, at first order in the pace at the moment u = 0, on a ray of 155
+  points (closed form of note 20, section 3.1, against warpax, 1.5e-14; log l. 27): nothing in
+  the cabin, at most 8.78 m × u′ × ρ0 in the wall on that ray and 10.09 near the axis (about
+  1e-15 ρ0 at one gravity), and outside, where the far-away observers see no energy density,
+  principal stresses of both signs at all 49 points: −4.546, +1.104 and +1.234 m × u′ × ρ0 at
+  30 m, a tension of 6.74e24 Pa at one gravity, 7.93e24 near the axis and 2.26e24 across it (log
+  l. 28 to 31, 51 to 55). A stress without energy density violates the null energy condition at
+  any size, and observers moving along the tension measure a negative energy density. Integrated
+  over a sphere around the shell, with the lapse as the conservation law requires, it carries
+  momentum inward at the shell's mass times u′, to seven digits, at every radius from 28 m to
+  30 km (log l. 40 to 44, 59 to 62). We read it as the push itself, arriving through the
+  surrounding space, which the prescription fills with stress because it lets the outer field
+  move rigidly with the shell **[ours]**; the outer field of a wall pushed by contact or by
+  exhaust was not constructed.
+- **Moving the centre** (l. 300). For the shell without shift, its centre moved along x = u t on
+  the shell's own time slices, the energy density seen by the slices' observers changes by
+  −u² f² sin²ϑ/(32π N² B r²), f = B − 1: negative everywhere off the axis. At u = 0.03447 it is
+  −3.195e-6 ρ0 at 30 m, warpax and the formula agreeing to 2.3e-11 of the largest value (log
+  l. 34, 35). The same metric also asks the empty space for a momentum density at first order
+  in u, 6.85e-3 ρ0 at that point (log l. 56). The part of the paper's statement about moving a
+  centre through the time slices is borne out in this case, in the replica's coordinates; the
+  accelerated case with a growing shift was not computed in that construction. The boosted
+  solution has neither the energy density nor the momentum density (log l. 36).
+
+Not covered: a rocket, its exhaust or a contact force; a law of motion for the wall; the energy
+conditions in the wall during a push; the stress of first order anywhere but on five rays and the
+spheres; whether matter can supply the tilt; radiation. Two independent checks ran before
+publication. The second found a wrong integrand in the sum over spheres (96 % where the flux of
+the conservation law gives 100 %); the other changes are to the wording and to what was sampled
+(note 21, section 11).
+
 ## 5. Interpretation [ours]
 
 Everything in this section is our judgement on the numbers above, labelled so that it can be
@@ -698,6 +770,8 @@ disagreed with separately.
 | C11 | Bobrick and Martire: flattening along the motion is more energy-efficient, "likely" for positive-energy drives too | For this shell the mass is fixed by the exterior; flattening the cavity by 15 % raises the shift ceiling by about 10 %, stretching lowers it by the same, more fails the dominant condition at zero shift |
 | C12 | The paper: the shift 0.02 is "very conservative"; optimising the profiles could reduce the mass "by orders of magnitude" | The best shift profile carries 1.6 to 2.1 times the paper's ceiling (first-order optimum, confirmed in 3D with warpax); with density and shift both free, spherical class, weak field, the mass falls to 0.17 of the paper's at its proportions and to 0.15 at any thickness with the pressures negligible, and to no less than half of that for any pressures (section 4.8) |
 | C13 | The paper: the momentum density is "indicative of a circulation pattern" | Confirmed and exact: the flux a shift requires has no divergence; at the paper's point the shell's mass circulates every 2 microseconds at up to 0.39 c; matter at rest gives no shift (section 4.8) |
+| C14 | The paper: "the key question" is whether "spinning-up" moves the entire structure without energy ejection; free passengers are assumed to keep d u_i/dt = 0 | For the shell kept in place, in two prescribed histories: under the paper's assumption loose contents of the cabin end at 0.026 c relative to the shell and held ones feel a push; with the wall's clock rates tilted they stay. That the shell stays is put in; the key question rests on the cited conservation of momentum (section 4.9) |
+| C15 | The paper: moving the coordinate centre "requires a negative energy density throughout space"; a "rocket-like solution" could cancel the acceleration for passengers but "likely requires large amounts of matter" | The first confirmed by computation for the shell without shift at constant velocity. For the second, in one prescribed history the shift cancels the push exactly when v = N0² u, once, up to 0.0345 c; a prescribed tilt of the wall's clock rates does the same without shift; the push costs 27 Earth masses of light for an ideal rocket; the history has no exhaust and asks empty space for a stress (section 4.10) |
 
 ## 7. What we ask the people involved
 
@@ -750,6 +824,11 @@ reproduced under its CC BY 4.0 licence with attribution.
   of the cabin's contents is exact at the centre only, and the wall's stress rests on one
   computation. The two histories differ in what they do to the cabin; which of them, if either, a
   wall of matter would follow is open.
+- Section 4.10 follows one prescribed history of a pushed shell, with no rocket, no exhaust and no
+  law of motion for the wall. The stress it asks of the empty space outside is a property of that
+  prescription, and so is the change of velocity that one use of the shift covers. The stress of
+  first order was sampled on five rays, and the energy conditions in the wall during a push were
+  not examined.
 - The energy-condition verdicts are pointwise. Averaged conditions, dynamics, acceleration and
   superluminal cases are outside this work; so is any stability analysis of our own. What section 4.3
   reports on stability is the thin-shell literature applied to our numbers: we know of no analysis
