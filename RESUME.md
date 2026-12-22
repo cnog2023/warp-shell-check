@@ -1,6 +1,28 @@
 # Resume here
 
-**Last work session: 22 December 2026, afternoon** (pushing the shell: note 21, `work/pushed-shell/`,
+**Last work session: 22 December 2026, 15:26 to 16:00** (the field around a shell pushed by its own
+light: note 22, `work/photon-rocket/`; a first pass). Carlos's word of 22 December: the same
+approach, stop at 16:00. After that the earlier rule holds: each part on his word, nothing running
+in the background, and after a stop at a usage limit wait for his word.
+
+- What it found. Kinnersley's photon rocket, with the shell's mass, as the field outside the
+  shell: an exact solution, verified by sympy and by warpax, in which the space outside holds only
+  outgoing light. The light's energy density is nowhere negative only from three times the
+  mass-loss rate of a perfectly directed beam on: 83.5 Earth masses for a change of velocity of
+  3.4 % of light speed, against 26.9; 1.05e11 times the Sun's output at one gravity.
+- What is new in the repository: note 22; `work/photon-rocket/` (script, log, figure, README);
+  register row C16; report section 4.11 with a summary row, a limitation and a register row;
+  lines in the index and the plan; wiki Findings 19 with the figure, Home, What-We-Are-Probing.
+  An independent check ran before publication (note 22, section 9): no wrong sign, formula or
+  arithmetic; it corrected how the radiation's density at 20 and 30 m was stated, and wordings.
+- A first pass, done in 34 minutes. Worth a second look on his word: the two papers behind the
+  solution (Kinnersley 1969, Bonnor 1994) were not read; the metric was written from memory and
+  verified by computation, and only the bibliographic details were confirmed by a web search.
+- Open from this part: the paper's wall and cabin joined to this field (which wall emits the
+  light and carries the push, what passengers feel, what the shift adds); a better directed
+  exhaust.
+
+**Earlier the same afternoon, 22 December 2026** (pushing the shell: note 21, `work/pushed-shell/`,
 report section 4.10, wiki Findings 18). Carlos's word of 22 December: the same approach as the
 morning's part, until 16:00, then stop. After that the earlier rule holds: each part on his word,
 nothing running in the background, and after a stop at a usage limit wait for his word.

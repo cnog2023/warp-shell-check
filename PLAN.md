@@ -92,6 +92,14 @@ figure. Two independent checks ran before publication (note 21, section 11). Ope
 outer field of a wall pushed by contact or by exhaust; which change of velocity the shift covers in a
 shell of matter; the energy conditions in the wall during a push; a wall of matter.
 
+Update 22 December, 15:26 to 16:00 (Carlos's word: the same approach, stop at 16:00): the field around
+a shell pushed by its own light (note 22, `work/photon-rocket/`), the first item left open by note 21.
+A first pass, the field outside only: Kinnersley's photon rocket with the shell's mass is an exact
+solution in which the space outside holds only light; its energy density is nowhere negative from
+three times the mass-loss rate of a perfect beam on (83.5 Earth masses for 3.4 % of light speed
+against 26.9). New row C16. Report: new section 4.11; wiki Findings 19 with one figure. Not done: the
+wall and the cabin joined to this field, and the shift.
+
 ## 0. The question
 
 > The metric of the "constant velocity physical warp drive" (Fuchs et al. 2024) is built from a

@@ -35,6 +35,7 @@ nobody had published. The findings, each computed two ways:
 | What a passenger gains | At constant velocity, nothing we can find. The comoving frame is legitimate and the spacetime stationary; light through the shell arrives 46.8 ns later than through empty space across 40 m, and the shift changes that by 3.4 ns either way. The light-time difference the paper reports is real; we get 6.84 ns where it states 7.6, and could not reproduce the 7.6. For the acceleration phase see the next row | section 4.8 |
 | What switching the shift on does | Followed for the paper's shell kept in place, in two ways with the same start, end and outside. In a history that satisfies the paper's own assumption for the acceleration phase (free passengers keep zero momentum along the shift), whatever floats in the cabin is set moving forward relative to the shell, at 2.6 % of light speed for the paper's shift, and whatever is held feels a push: one Earth gravity if the switch-on takes 9.3 days on the cabin's clock, which loose things do not float through (they are at the front wall after 1.4 s). With the wall's clock rates tilted while the shift changes, a freedom the paper names, the cabin's contents stay at rest in the shell (exactly at the centre; elsewhere they end 0.034 % nearer to it). No matter model decides between the two; they differ by stresses of parts in 10^14 of the wall's energy density at that pace. The energy conditions hold down to a switch-on in 13 ns and, by one computation of the stress-energy, 79 ns, both on the far-away clock. That the shell stays is put in, not found | section 4.9 |
 | What pushing the shell while the shift grows does | Followed in one prescribed history: at every moment the paper's solution as seen by observers it passes, with the velocity and the shift of that moment. Whatever floats in the cabin stays where it is exactly when the shift keeps step with the velocity, v = N0² u, so in this history the paper's shift of 0.02 covers one change of the shell's velocity of 3.4 % of light speed; pushed at one Earth gravity that takes 12.2 days and nothing in the cabin feels it. In a second prescribed history, tilting the wall's clock rates does the same for a body at the centre with no shift and no limit in speed, for a passing stress of parts in 10^14 of the wall's energy density. The push costs the same either way: 4.5e28 N at one gravity, and for an ideal rocket whose exhaust is light 27 Earth masses for this change of speed. The history itself asks the empty space outside the shell for a stress without energy density, so as it stands it is not a rocket's history. The paper's remark that moving the centre through the time slices requires a negative energy density is confirmed by computation for the shell without shift at constant velocity | section 4.10 |
+| What the space around the shell holds if its own light pushes it | A first pass, the field outside only. Kinnersley's photon rocket with the shell's mass is an exact solution in which the space outside holds only outgoing light. Its energy density is nowhere negative only from three times the mass-loss rate of a perfectly directed beam on: 83.5 Earth masses for a change of velocity of 3.4 % of light speed, against 26.9. Wall, cabin and shift are not covered | section 4.11 |
 | Is the shell stable? | Not analysed in the paper. The thin-shell version of it has been since: it holds its radius only if the wall's sound speed exceeds 0.37 c at the paper's mass, and with a fluid wall it was found unstable to wrinkling at every angular scale examined (Yang, Bonga and Pan 2023; Pitre, Schneider and Poisson 2026). A solid or thick wall is the open case | section 4.3 |
 | The critique's central derivation | Its Appendix B imposes a condition the construction never uses and gets the sign of the inner pressure wrong; its broader objection, that no constitutive law is named, stands | section 4.1 |
 | The paper's own figures | Reproduced, same pictures; their amplitudes are 1 to 11 % above the published script's output because the figures were smoothed 12 % less, at the span ratio the paper states rather than the one the code carries | section 4.6 |
@@ -713,6 +714,49 @@ publication. The second found a wrong integrand in the sum over spheres (96 % wh
 the conservation law gives 100 %); the other changes are to the wording and to what was sampled
 (note 21, section 11).
 
+### 4.11 The field around a shell pushed by its own light (added 22 December, a first pass)
+
+Source: `work/notes/22-pushed-by-its-own-light.md`, `work/photon-rocket/` (script, log, figure). "Log
+l. N" is a line of `work/photon-rocket/logs/photon_rocket.txt`.
+
+The paper says of a rocket-like solution that "creating the metric itself which describes this
+situation, has not been done in detail before beyond simple photon rockets [22]" (l. 301). Section
+4.10 used a history without a rocket, which asked empty space for a stress. Here the simple photon
+rocket without charge (Kinnersley 1969; that the sentence points to it is our inference from the
+title of [22]), with the shell's mass, is taken as the field outside the shell. The
+metric is written down from memory of the literature; the original papers were not read, and the
+solution stands on the verification below.
+
+- **The solution.** A mass m on a worldline with acceleration a, in flat space plus one term
+  (Kerr–Schild form), g = η + (2m/r) k k at the retarded point. Its stress-energy is pure
+  radiation streaming outward (light in the ray limit, not a solved Maxwell field), q k k with
+  q = (−dm/dτ − 3 m a cos θ)/(4π r²), θ counted from the direction
+  of the acceleration. Verified by sympy in coordinates that move with the body (flat for m = 0;
+  for m(u), a(u) the Einstein tensor is 8π q du du and nothing else; log l. 2, 3) and by warpax in
+  Cartesian coordinates for a worldline accelerated in two directions with a changing mass, at
+  400 points (1.3e-15 and 5.2e-15 of the largest component; log l. 6, 7).
+- **Momentum.** Added up over directions the light carries off energy at −dm/dτ and momentum at
+  −m a (log l. 4): the push is the recoil of the body's own light.
+- **The condition.** Stress-energy q k k satisfies the four energy conditions where q ≥ 0 and
+  violates them where q < 0, so they hold outside exactly when −dm/dτ ≥ 3 m a. Below that rate
+  the energy density is negative in a cone ahead: at 124 of 400 points in the case run, the same
+  points by warpax and by the formula (log l. 7).
+- **The fuel.** At the least rate the mass falls as exp(−3 × rapidity). For the change of
+  velocity 0.03447 c of section 4.10: 0.1090 of the final mass, 83.5 Earth masses, against 0.0351
+  and 26.9 for a perfectly directed beam, which is the momentum balance of special relativity
+  and not a solution of Einstein's equations (log l. 11). The factor three belongs to this
+  solution's pattern of light **[ours]**; no solution with a better directed exhaust was looked
+  for. The body loses 9.83 % of its mass in the push, so it is not a shell of fixed mass.
+- **At one gravity**, at the least rate: 4.033e37 W, 1.05e11 times the Sun's output (log l. 10);
+  at 30 m an observer at rest measures an energy density of the radiation of up to 3.075e25
+  J/m³, 2.26e-15 of the wall's peak density (log l. 14); at 20 m a flux that a black body would
+  emit at 2.15e10 K (log l. 13). Counted far away these are smaller by the factor 1 − 2m/r.
+
+Not covered: the wall and the cabin joined to this field, the shift, what passengers feel,
+gravitational radiation, other exhausts. An independent check ran before publication. It found
+no wrong sign, formula or arithmetic, and it corrected how the radiation's density at 20 and 30 m
+was stated, and several wordings (note 22, section 9).
+
 ## 5. Interpretation [ours]
 
 Everything in this section is our judgement on the numbers above, labelled so that it can be
@@ -772,6 +816,7 @@ disagreed with separately.
 | C13 | The paper: the momentum density is "indicative of a circulation pattern" | Confirmed and exact: the flux a shift requires has no divergence; at the paper's point the shell's mass circulates every 2 microseconds at up to 0.39 c; matter at rest gives no shift (section 4.8) |
 | C14 | The paper: "the key question" is whether "spinning-up" moves the entire structure without energy ejection; free passengers are assumed to keep d u_i/dt = 0 | For the shell kept in place, in two prescribed histories: under the paper's assumption loose contents of the cabin end at 0.026 c relative to the shell and held ones feel a push; with the wall's clock rates tilted they stay. That the shell stays is put in; the key question rests on the cited conservation of momentum (section 4.9) |
 | C15 | The paper: moving the coordinate centre "requires a negative energy density throughout space"; a "rocket-like solution" could cancel the acceleration for passengers but "likely requires large amounts of matter" | The first confirmed by computation for the shell without shift at constant velocity. For the second, in one prescribed history the shift cancels the push exactly when v = N0² u, once, up to 0.0345 c; a prescribed tilt of the wall's clock rates does the same without shift; the push costs 27 Earth masses of light for an ideal rocket; the history has no exhaust and asks empty space for a stress (section 4.10) |
+| C16 | The paper: the metric of a rocket-like solution "has not been done in detail before beyond simple photon rockets" | First pass, the field outside only: the simple photon rocket with the shell's mass is an exact solution in which the space outside holds only light; the energy conditions hold there exactly when −dm/dτ ≥ 3 m a, three times the rate of a perfect beam (section 4.11) |
 
 ## 7. What we ask the people involved
 
@@ -829,6 +874,9 @@ reproduced under its CC BY 4.0 licence with attribution.
   prescription, and so is the change of velocity that one use of the shift covers. The stress of
   first order was sampled on five rays, and the energy conditions in the wall during a push were
   not examined.
+- Section 4.11 is a first pass and covers the field outside the shell only, for one exact
+  solution with one pattern of light. The wall, the cabin and the shift are not joined to it, and
+  the metric was written from memory of the literature and verified by computation, not quoted.
 - The energy-condition verdicts are pointwise. Averaged conditions, dynamics, acceleration and
   superluminal cases are outside this work; so is any stability analysis of our own. What section 4.3
   reports on stability is the thin-shell literature applied to our numbers: we know of no analysis
