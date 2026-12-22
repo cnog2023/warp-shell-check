@@ -39,8 +39,9 @@ been done in detail before beyond simple photon rockets [22]." Reference [22] is
 What is tested: nothing of the paper's own. The note takes the simple photon rocket without
 charge, puts in the shell's mass and asks what it requires of the space outside. That the paper's
 sentence points to this solution is our inference from the title of [22]: neither [22] nor
-Kinnersley's paper was read for this note (they are not in `sources/`). The metric below is written down from memory of the literature and stands here on
-the verification of section 4, not on a quotation.
+Kinnersley's paper was read for this note (they are not in `sources/`). The metric below is
+written down from memory of the literature and stands here on the verification of section 4,
+not on a quotation.
 
 ## 3. The solution
 
@@ -144,8 +145,9 @@ said, and not of pushing a body of this mass, as far as the space outside goes.
 The note does not join the paper's shell to this field. The solution is that of a point mass; it
 is used here only outside the body, where for this mass (3.396 m) it is regular: the radius 2m
 is 6.8 m, inside the paper's cabin. Gravity at 20 to 30 m is strong, though (2m/r is 0.34 and
-0.23), and that is where the factors of section 6 come from. Which wall, with which stresses, emits this light
-and holds together under the push is open, and so is everything about the cabin: what passengers
+0.23), and that is where the factors of section 6 come from. Which wall, with which stresses,
+emits this light and holds together under the push is open, and so is everything about the
+cabin: what passengers
 feel, and what the shift adds.
 
 ## 8. Conditions and what is not covered
