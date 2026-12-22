@@ -1,0 +1,18 @@
+1. cabin (E = N0, mu = 0, A = constant): all 96 Riemann components vanish: True
+2. order zero, mixed Einstein tensor G^a_b (row a, column b), non-zero components:
+   G0^u_u = -2*Derivative(mu(r, u), r)/r**2
+   G0^u_r = -2*Derivative(E(r), r)/(r*E(r)**2)
+   G0^r_u = 2*Derivative(mu(r, u), u)/r**2
+   G0^r_r = 2*(r*Derivative(E(r), r) - E(r)*Derivative(mu(r, u), r) - 2*mu(r, u)*Derivative(E(r), r))/(r**2*E(r))
+   G0^theta_theta = (r**2*Derivative(E(r), (r, 2)) + r*(-2*mu(r, u)*Derivative(E(r), (r, 2)) - 3*Derivative(E(r), r)*Derivative(mu(r, u), r) + Derivative(E(r), r)) - r*E(r)*Derivative(mu(r, u), (r, 2)) + mu(r, u)*Derivative(E(r), r))/(r**2*E(r))
+   G0^phi_phi = (r**2*Derivative(E(r), (r, 2)) + r*(-2*mu(r, u)*Derivative(E(r), (r, 2)) - 3*Derivative(E(r), r)*Derivative(mu(r, u), r) + Derivative(E(r), r)) - r*E(r)*Derivative(mu(r, u), (r, 2)) + mu(r, u)*Derivative(E(r), r))/(r**2*E(r))
+3. first order in eps, mixed Einstein tensor, non-zero components:
+   G1^u_u = (-2*A(r)*Derivative(E(r), r) + E(r)*Derivative(A(r), r))*cos(theta)/E(r)**2
+   G1^u_theta = r*(-r*E(r)*Derivative(A(r), (r, 2)) + r*Derivative(A(r), r)*Derivative(E(r), r) - 4*E(r)*Derivative(A(r), r))*sin(theta)/(2*E(r)**3)
+   G1^r_u = (2*r**2*A(r)*Derivative(E(r), r) - r**2*E(r)*Derivative(A(r), r) + 2*r*(-A(r)*Derivative(mu(r, u), r) + mu(r, u)*Derivative(A(r), r))*E(r) - 4*r*A(r)*mu(r, u)*Derivative(E(r), r) + 6*A(r)*E(r)*mu(r, u))*cos(theta)/(r**2*E(r))
+   G1^r_r = (2*A(r)*Derivative(E(r), r) + E(r)*Derivative(A(r), r))*cos(theta)/E(r)**2
+   G1^r_theta = r*(A(r)*Derivative(E(r), r) + E(r)*Derivative(A(r), r))*sin(theta)/E(r)**2
+   G1^theta_u = (-2*r**2*A(r)*Derivative(E(r), (r, 2)) + r**2*E(r)*Derivative(A(r), (r, 2)) - r**2*Derivative(A(r), r)*Derivative(E(r), r) + 2*r*A(r)*E(r)*Derivative(mu(r, u), (r, 2)) + 4*r*A(r)*mu(r, u)*Derivative(E(r), (r, 2)) + 6*r*A(r)*Derivative(E(r), r)*Derivative(mu(r, u), r) - 4*r*A(r)*Derivative(E(r), r) - 2*r*E(r)*mu(r, u)*Derivative(A(r), (r, 2)) + 2*r*E(r)*Derivative(A(r), r) + 2*r*mu(r, u)*Derivative(A(r), r)*Derivative(E(r), r) - 4*A(r)*E(r)*Derivative(mu(r, u), r) - 2*A(r)*mu(r, u)*Derivative(E(r), r) - 8*E(r)*mu(r, u)*Derivative(A(r), r))*sin(theta)/(2*r**2*E(r))
+   G1^theta_r = (r*E(r)*Derivative(A(r), (r, 2)) - r*Derivative(A(r), r)*Derivative(E(r), r) - 4*A(r)*Derivative(E(r), r) + 4*E(r)*Derivative(A(r), r))*sin(theta)/(2*r*E(r)**2)
+   G1^theta_theta = (-r*A(r)*Derivative(E(r), r)**2 + (r*Derivative(A(r), (r, 2)) + 3*Derivative(A(r), r))*E(r)**2 + (r*A(r)*Derivative(E(r), (r, 2)) + r*Derivative(A(r), r)*Derivative(E(r), r) + A(r)*Derivative(E(r), r))*E(r))*cos(theta)/E(r)**3
+   G1^phi_phi = (-r*A(r)*Derivative(E(r), r)**2 + (r*Derivative(A(r), (r, 2)) + 3*Derivative(A(r), r))*E(r)**2 + (r*A(r)*Derivative(E(r), (r, 2)) + r*Derivative(A(r), r)*Derivative(E(r), r) + A(r)*Derivative(E(r), r))*E(r))*cos(theta)/E(r)**3

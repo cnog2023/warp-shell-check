@@ -1,5 +1,24 @@
 # Resume here
 
+**Work in progress on the branch `rocket-wall`, 22 December 2026, late evening** (the wall and the
+cabin joined to the field of note 22: `work/rocket-wall/`, see its README). Carlos's word of
+22 December: the same approach for this part, continued in a cloud session while he is away from
+his laptop. Nothing of it is checked, and nothing of it is in the report, the register or the wiki.
+
+- State: a family of metrics in retarded coordinates with Kinnersley's solution outside and a flat
+  cabin inside, and a first symbolic test of it (one implementation). The folder's README lists
+  what is planned.
+- What a copy made from GitHub lacks. `.venv`: rebuild it with `python -m venv .venv` and
+  `pip install warpax sympy scipy matplotlib` (the local one: Python 3.14.8, jax 0.10.2, sympy
+  1.14.0, numpy 2.5.4, scipy 1.18.1, matplotlib 3.11.2, warpax 1.5.1). `sources/`: the papers'
+  texts; quote the shell paper as earlier notes already quote and locate it, or fetch
+  arXiv:2405.02709 again and say so. `repos/`: not needed for this part. The wiki clone:
+  `https://github.com/cnog2023/warp-shell-check.wiki.git`. `private/`: not needed.
+- Do not regenerate the logs of earlier parts in another environment: their last digits may differ.
+- When the part is done and checked: main first, then the wiki, as before. If the cloud session
+  cannot push to main or to the wiki, it pushes the branch, keeps the wiki text in
+  `work/rocket-wall/wiki-text.md` and says what is left.
+
 **Last work session: 22 December 2026, 15:26 to 16:00** (the field around a shell pushed by its own
 light: note 22, `work/photon-rocket/`; a first pass). Carlos's word of 22 December: the same
 approach, stop at 16:00. After that the earlier rule holds: each part on his word, nothing running
