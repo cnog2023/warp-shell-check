@@ -32,7 +32,8 @@ nobody had published. The findings, each computed two ways:
 | Combined | A shell whose material sustains a strength-to-energy ratio s can carry a shift of about **0.26 s^1.5**, once the tension of the circulating matter is counted: about a micrometre per second for graphene | sections 4.4, 4.8 |
 | A matter model that needs no strength | A swarm of orbiting particles (Einstein's 1939 cluster) supports the same density with a third of the stress and none of it radial, at orbital speeds up to 0.46 c. It is a source for the static shell's density only: it does not reproduce the construction's own stress state, which is under slight tension in its outer fifth, and the best mixture of free orbits we found delivers about a tenth of the flow the shift needs | sections 4.3, 4.8 |
 | How much a better design could carry | With the best shift profile, 1.6 to 2.1 times the paper's ceiling; with the density profile free as well, a sixth to a seventh of the published mass at best in weak gravity with the pressures of a static shell (the paper's own margin of 1.6 included), and no less than a twelfth to a thirteenth for any pressures. Not orders of magnitude | section 4.8 |
-| What a passenger gains | At constant velocity, nothing we can find. The comoving frame is legitimate and the spacetime stationary; light through the shell arrives 46.8 ns later than through empty space across 40 m, and the shift changes that by 3.4 ns either way. The light-time difference the paper reports is real; we get 6.84 ns where it states 7.6, and could not reproduce the 7.6. The acceleration phase is not modelled | section 4.8 |
+| What a passenger gains | At constant velocity, nothing we can find. The comoving frame is legitimate and the spacetime stationary; light through the shell arrives 46.8 ns later than through empty space across 40 m, and the shift changes that by 3.4 ns either way. The light-time difference the paper reports is real; we get 6.84 ns where it states 7.6, and could not reproduce the 7.6. For the acceleration phase see the next row | section 4.8 |
+| What switching the shift on does | Followed for the paper's shell kept in place, in two ways with the same start, end and outside. In a history that satisfies the paper's own assumption for the acceleration phase (free passengers keep zero momentum along the shift), whatever floats in the cabin is set moving forward relative to the shell, at 2.6 % of light speed for the paper's shift, and whatever is held feels a push: one Earth gravity if the switch-on takes 9.3 days on the cabin's clock, which loose things do not float through (they are at the front wall after 1.4 s). With the wall's clock rates tilted while the shift changes, a freedom the paper names, the cabin's contents stay at rest in the shell (exactly at the centre; elsewhere they end 0.034 % nearer to it). No matter model decides between the two; they differ by stresses of parts in 10^14 of the wall's energy density at that pace. The energy conditions hold down to a switch-on in 13 ns and, by one computation of the stress-energy, 79 ns, both on the far-away clock. That the shell stays is put in, not found | section 4.9 |
 | Is the shell stable? | Not analysed in the paper. The thin-shell version of it has been since: it holds its radius only if the wall's sound speed exceeds 0.37 c at the paper's mass, and with a fluid wall it was found unstable to wrinkling at every angular scale examined (Yang, Bonga and Pan 2023; Pitre, Schneider and Poisson 2026). A solid or thick wall is the open case | section 4.3 |
 | The critique's central derivation | Its Appendix B imposes a condition the construction never uses and gets the sign of the inner pressure wrong; its broader objection, that no constitutive law is named, stands | section 4.1 |
 | The paper's own figures | Reproduced, same pictures; their amplitudes are 1 to 11 % above the published script's output because the figures were smoothed 12 % less, at the span ratio the paper states rather than the one the code carries | section 4.6 |
@@ -562,7 +563,83 @@ number. The remark: the shell should not be able to start itself by spinning up 
 the momentum of an isolated system is conserved; this is the conservation law the paper itself
 points to, not a computation of ours. The number: the scale is set by G/c^3, and one metre per
 second of dragging takes 3.7e26 kg/s of circulation through a wall of this geometry, a fifth of
-Jupiter's mass every second. Nothing here models the acceleration phase.
+Jupiter's mass every second. Nothing in this section models the acceleration phase; section 4.9
+takes a first exact step into it.
+
+### 4.9 Switching the shift on (added 22 December)
+
+Source: `work/notes/20-switching-the-shift-on.md`, `work/spin-up/` (script, log, figure). "Log l. N"
+is a line of `work/spin-up/logs/spin_up.txt`.
+
+The paper does not model the acceleration phase. It assumes that the passengers keep d u_i/dt = 0
+through it (l. 143), adds that this "is not a requirement in general solutions" (l. 303), and names
+as "the key question" whether "the ‘spinning-up’ of the warp drive results in the forward motion of
+the entire structure without the need for any energy ejection" (l. 302). We followed the smallest
+case that can be done exactly: the paper's shell, kept in place and in shape, while its shift grows
+from zero to 0.02. The field outside then never changes. That is put in, so this computation does
+not answer the key question; for it we have only the conservation law the paper itself points to
+(section 4.8).
+
+**First history: every moment is one of the paper's solutions.** This satisfies the paper's
+assumption exactly: d u_x/dt = 0 for every free body in the cabin, so a body that was at rest in the
+shell before the switch-on keeps u_x = 0 (log l. 4, 35). What follows for the cabin needs only that
+assumption and the end state; what follows for the wall belongs to this history.
+
+- The cabin stays flat, and a body that floated at rest in the shell moves forward relative to it as
+  x = x0 + ∫ v dt. With the full shift on, its speed against an observer held to the shell is
+  v/√(N0² + v²) = 0.02625 c = 7,869 km/s (log l. 10). Followed with warpax's geodesic integrator
+  through the 3D metric it agrees with the law to 9.1e-9 m over 3.05 m (log l. 36).
+- A body held to the shell feels a = c v′/(N0 √(N0² + v²)) for as long as the shift changes, directed
+  against the motion of the free bodies (twelve digits against warpax's connection, log l. 38). At
+  one Earth gravity the paper's shift takes 9.29 days on the cabin's clock; in one second it is
+  802,600 gravities (log l. 17, 18).
+- The two do not occur together in this cabin. At one gravity a loose body reaches the front face
+  after 1.43 s at 14 m/s and is held from then on. To be afloat when the shift is fully on, held
+  bodies have to feel 9e11 to 3e11 gravities at some moment (3.4 to 10 m of room); at a steady pace
+  the switch-on is then over in 0.86 to 2.54 microseconds on the cabin's clock (log l. 17, 21 to
+  23).
+- The matter: the energy density and the momentum density are those of the stationary solution of
+  the moment, and the stresses change by a closed form that matches warpax's exact differentiation
+  to 3.2e-15 (log l. 45). Its largest principal value is 105.8 m × v′ × ρ0, which is 6.7e-15 ρ0 at
+  one gravity (log l. 55, 56). All four energy conditions hold down to a switch-on in 13.1 ns on a
+  far-away clock; above that pace the strong condition fails first. Two routes give this limit (log
+  l. 62, 67); they share warpax's stationary stress-energy and differ in the part that depends on
+  the pace and in the test of the conditions.
+
+**Second history: the wall's clock rates tilted while the shift changes** (the lapse multiplied by
+1 + ε x S(r), ε = v′/(N0² + v²); found by the independent check of this part and recomputed). The
+start, the end, the slices' metric, the shift and the exterior are those of the first history. A
+body released at the centre does not move (6e-16 m in the 3D metric, log l. 40), a body held there
+feels nothing (log l. 42), and with the tilt reversed the body ends at 5.2 % of light speed (log
+l. 41). Off the centre a loose body ends at rest in the shell, nearer the centre by 0.034 % of its
+distance from it (note 20, section 4). The wall is asked for 591.8 m × v′ × ρ0, which is 3.7e-14 ρ0
+at the pace of one gravity, and the energy conditions hold down to 78.9 ns on the far-away clock
+(log l. 51, 52, 70). These two numbers rest on one computation of the stress-energy in the
+repository (warpax's), with the conditions decided two ways; the first independent check obtained
+the same from code that is not kept.
+
+So what the cabin's contents do while the shift comes on differs between two histories whose demands
+on the wall differ by stresses of first order in the pace, negligible in size at any pace a person
+could bear. Neither history solves a law of motion for the wall's matter, and nothing here selects
+between them. The first satisfies the paper's assumption and asks the wall for the smaller stress;
+neither fact says what a wall of matter would do.
+
+Our reading [ours]. Under the paper's assumption the shift is a difference in velocity that
+switching it on puts between the shell and whatever floats in the cabin: 2.6 % of light speed at the
+paper's point, about 4 % at the largest shift this shell allows (log l. 27, 28), about a micrometre
+per second for a real material (section 4.8). The observers of the paper's equation (8) are the
+bodies this produces, and they cross the cabin; they do not ride in it. The use the paper names for
+the shift, sparing the passengers the push while something else accelerates the shell, is
+consistent with this and is not computed here. For scale, an ideal rocket whose exhaust is light
+would turn 15 to 27 Earth masses into light to bring the shell to 0.02, 0.0262 or 0.0345 c, three
+candidate speeds (log l. 30 to 32); which speed uses up the paper's shift depends on a dragging that
+we have not computed and have not found computed for this shell.
+
+Not covered: a shell that is pushed or sheds mass; a wall that changes shape; radiation; a full
+cycle of on and off with a load that has met the wall; the paper's other routes (l. 300, 303). Two
+independent checks of this part found no wrong headline number. The first changed the conclusions in
+seven places and found the second history; the second corrected four statements and a number of
+wordings (note 20, section 11).
 
 ## 5. Interpretation [ours]
 
@@ -667,6 +744,12 @@ reproduced under its CC BY 4.0 licence with attribution.
 - The strength law and the shift ceiling were computed at the published script's smoothing; at the
   figures' smoothing the hoop stress is 9 % higher and the ceiling would be slightly lower, not
   recomputed.
+- Section 4.9 follows two prescribed histories of one shell that is kept in place. No law of motion
+  for the wall's matter is solved. The loose body was followed through a smooth switch-on, while
+  the wall's stress and its fastest pace are for a constant pace. In the second history the rest
+  of the cabin's contents is exact at the centre only, and the wall's stress rests on one
+  computation. The two histories differ in what they do to the cabin; which of them, if either, a
+  wall of matter would follow is open.
 - The energy-condition verdicts are pointwise. Averaged conditions, dynamics, acceleration and
   superluminal cases are outside this work; so is any stability analysis of our own. What section 4.3
   reports on stability is the thin-shell literature applied to our numbers: we know of no analysis

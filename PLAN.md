@@ -59,6 +59,25 @@ which has no closed cabin, and fluid flows with swirl (not examined; for the hol
 without swirl see note 19, section 8, with its one open case); and the elastic items of note 17 section 6, which now concern the matter
 shell only.
 
+Update 22 December (Carlos's word of 22 December: resume, up to half of the current usage window; the
+step chosen by Claude): a first exact step into the acceleration phase (note 20, `work/spin-up/`). The
+paper's shell, kept in place, while its shift grows from zero to 0.02, in two prescribed histories with
+the same start, end and exterior. With every moment one of the paper's solutions (which satisfies the paper's
+assumption d u_i/dt = 0) loose bodies in the cabin are set moving forward relative to the shell, 2.6 % of light speed at
+the full shift, and held bodies feel a push, one gravity for 9.3 days on the cabin's clock, which loose
+bodies do not float through. With the wall's clock rates tilted while the shift changes, the cabin's
+contents stay at rest in the shell (exactly at the centre, to 0.034 % of the distance from it
+elsewhere). The two
+differ by stresses of parts in 10^14 of the wall's energy density at one gravity, and no matter model
+decides between them. The energy conditions hold down to 13 ns and 79 ns. That the shell stays is put in;
+the paper's "key question" is addressed only by the cited conservation of momentum (new row C14). Two
+independent checks changed the text before publication, the first in its conclusions (note 20,
+section 11).
+Report: new section 4.9; wiki Findings 17 with one figure. Open from this part: a shell that is pushed
+while the shift grows; what a wall of matter does while the shift changes; radiation from a switch-on;
+a question for the authors on which history they have in mind for the acceleration phase (whether the
+observers of equation (8) are meant to cross the cabin is already question 2 of note 19, section 11).
+
 ## 0. The question
 
 > The metric of the "constant velocity physical warp drive" (Fuchs et al. 2024) is built from a

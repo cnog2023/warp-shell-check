@@ -1,6 +1,29 @@
 # Resume here
 
-**Last work session: 17 and 18 December 2026** (the shift taken apart: note 19, `work/shift-matter/`,
+**Last work session: 22 December 2026** (switching the shift on: note 20, `work/spin-up/`, report
+section 4.9, wiki Findings 17). Carlos's word of 22 December: resume, and stop when the usage window
+reaches half. After that the earlier rule holds: each part on his word, nothing running in the
+background, and after a stop at a usage limit wait for his word.
+
+- What it found. The paper's shell kept in place while its shift grows, in two prescribed histories
+  with the same start, end and exterior. First (every moment one of the paper's solutions, which
+  satisfies its assumption): loose bodies in the cabin are set moving forward relative to the shell, 2.6 % of light speed
+  at the full shift; held bodies feel a push, one gravity for 9.3 days on the cabin's clock, during
+  which loose bodies are at the front wall after 1.4 s. Second (the wall's clock rates tilted while the shift changes; found
+  by the independent check and recomputed): the cabin's contents stay at rest in the shell (exactly at
+  the centre). No matter model decides
+  between them. The energy conditions hold down to 13 ns and 79 ns. That the shell stays is put in.
+- What is new in the repository: note 20; `work/spin-up/` (script, log, figure, README); report
+  section 4.9 with a summary row and a limitation; register row C14. Two independent checks ran before
+  publication (note 20, section 11).
+- Open from this part, none started: a shell that is pushed while the shift grows; what a wall of
+  matter does while the shift changes; radiation from a switch-on. Still open from note 19: an upper
+  bound for free particles; a fluid ring and flows with swirl; the elastic items of note 17, section 6.
+- For Carlos: a possible fifth question for the letter to the paper's authors (note 03), not added to
+  the letter: which history the authors have in mind for the acceleration phase (whether the observers
+  of equation (8) are meant to cross the cabin is already question 2 of note 19, section 11).
+
+**Session before: 17 and 18 December 2026** (the shift taken apart: note 19, `work/shift-matter/`,
 report section 4.8, wiki Findings 15). Carlos's word of 17 December: the next step was Claude's
 choice, with no limit on consumption until Monday 21 December 2026, 13:00 local time. After that the
 earlier rule is back: each part on his word, nothing running in the background.

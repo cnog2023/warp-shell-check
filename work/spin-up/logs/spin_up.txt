@@ -1,0 +1,77 @@
+spin_up: the paper's shell (compactness 0.3333) with a shift that changes in time
+1. symbolic, the cabin
+   cabin metric -N0^2 dt^2 - 2 v(t) dt dx + dx^2 + dy^2 + dz^2: components of the Riemann tensor that do not vanish: 0 of 256
+   curve dx/dt = v(t), y and z fixed: residual of the geodesic equation [0, 0, 0, 0]; its covariant x-component g_x,mu dx^mu/dt = 0
+   body held at fixed x: proper acceleration squared minus v'^2 / (N0^2 (N0^2 + v^2)) = 0; its x-component is -Derivative(v(t), t)/(N0**2 + v(t)**2) (it is pushed against the direction in which free bodies move)
+   with X = x - xi(t), xi' = v, dT = sqrt(N0^2 + v^2) dt: -dT^2 + dX^2 minus the cabin metric = 0
+   cabin metric with the lapse sqrt(N0^2 + v^2) (1 + e(t) x) and the same shift: components of the Riemann tensor that do not vanish: 0 of 256; with e = v'/(N0^2 + v^2) the acceleration Gamma^x_tt of a body held at x = 0 is 0
+2. numbers for the paper's shell
+   clock rate in the cabin N0 = 0.761735; shift v = 0.02
+   a body that was at rest before the switch-on: dx/dt = v = 5996 km/s on the far-away clock; speed measured by an observer held to the shell w = v / sqrt(N0^2 + v^2) = 0.02625 c = 7869 km/s; rapidity asinh(v/N0) = 0.02625
+   after a switch-on much faster than a microsecond, from the centre (far-away clock):
+        3.4 m (clock rate uniform to 1e-9 up to here) after 0.57 microseconds
+        4.2 m (first matter, density above 0.001 rho0) after 0.70 microseconds
+        8.4 m (shift profile begins to fall) after 1.40 microseconds
+       10.0 m (nominal inner face) after 1.67 microseconds
+   a body held to the shell feels a = c v' / (N0 sqrt(N0^2 + v^2)); at constant a the switch-on takes (c/a) asinh(v/N0) on the cabin's clock:
+      a = 1 g: 8.0256e+05 s = 9.29 days in the cabin, 12.19 days on the far-away clock; a loose body then falls the 10 m to the front in 1.43 s
+      switch-on in 1 second: a = 7.870e+06 m/s^2 = 8.026e+05 g
+      switch-on in 1 hour: a = 2.186e+03 m/s^2 = 2.229e+02 g
+      switch-on in 1 day: a = 9.109e+01 m/s^2 = 9.289e+00 g
+      at 1 g the loose body reaches the 10 m face at 14.0 m/s; to float through the whole switch-on at 1 g the cabin would have to be (c^2/a)(cosh(rapidity) - 1) = 3.16e+12 m long
+      a loose body is still within 3.4 m of its start when the shift is fully on only if the switch-on (constant v') takes less than 1.13 microseconds far away, 0.86 in the cabin; held bodies then feel 9.3e+11 g
+      a loose body is still within 10.0 m of its start when the shift is fully on only if the switch-on (constant v') takes less than 3.34 microseconds far away, 2.54 in the cabin; held bodies then feel 3.2e+11 g
+      the smoothed wall's density first exceeds 1e-06 of its peak at r = 2.99 m
+      the smoothed wall's density first exceeds 0.001 of its peak at r = 4.16 m
+   energy per unit rest energy, as counted far away: 0.76174 at rest in the cabin, 0.76200 after the switch-on (gain 2.63e-04); leaving the shell needs 1, a speed of 0.6479 c in the cabin
+   at the largest shift found allowed for this shell, 0.03 (passed in Part 1, where 0.0333 failed): w = 0.0394 c
+   at the largest shift found allowed for this shell, 0.0304 (bisection in 3D, work/shift-matter/ceiling_3d.csv): w = 0.0399 c
+   mass of the shell 4.573e+27 kg; an ideal rocket whose exhaust is light, bringing it to a speed u, turns exp(atanh u) - 1 times that mass into light:
+      u = v = 0.0200: 0.0202 of the mass, 9.239e+25 kg = 15.5 Earth masses
+      u = w = 0.0262: 0.0266 of the mass, 1.216e+26 kg = 20.4 Earth masses
+      u = v/N0^2 = 0.0345: 0.0351 of the mass, 1.604e+26 kg = 26.9 Earth masses
+3. a free body through a fast switch-on (warpax geodesic integration in the 3D metric)
+   switch-on from t = 5.0 m to 205.0 m (667 ns), start at rest at (x, y, z) = (-1.0, 0.5, 0.2) m, followed to t = 257.3 m; largest radius reached 2.11 m
+   1961 saved points: largest |u_x| = 8.2e-11, largest |u.u + 1| = 1.1e-12
+   x(t) against x0 + integral of v dt: displacement 3.045245 m, largest difference 9.1e-09 m; largest change of y or z 0.0e+00 m
+   at the end dx/dt = 0.0200000000 (v = 0.02); speed against an observer held to the shell 0.02624680 c (law: 0.02624680)
+   a body held at the start point while v = 0.012 changes at 0.001 per metre: proper acceleration from warpax's connection 1.723209505524e-03 per metre, law 1.723209505524e-03; x-component -1.723e-03
+3b. the same switch-on with the wall's clock rates tilted: the lapse times 1 + s eps x S(r), eps = v'/(N0^2 + v^2)
+   s = +1: a free body from the centre, followed to t = 257.3 m: moved -5.933e-16 m, speed against an observer held to the shell at the end 0.00000 c, dx/dt = -3.133e-18
+   s = -1: a free body from the centre, followed to t = 210.1 m: moved +4.203e+00 m, speed against an observer held to the shell at the end 0.05246 c, dx/dt = +4.000e-02
+   s = +1: a body held at the centre while v = 0.012 changes at 0.001 per metre: proper acceleration 0.0e+00 per metre (with the clock rates kept: 1.7e-03)
+4. the stress-energy while the shift changes (warpax, exact differentiation) against the closed form
+   109 points on a ray off the axes, r = 1 to 28 m; v = 0.012, v' = 0.001 per metre, v'' = 3e-05 per metre^2
+   largest component of the closed form: 9.021e-02 rho0; largest |difference of the two stress-energies - closed form|: 3.2e-15 of that
+   energy density and momentum density of the slices: largest change 3.3e-15 and 3.6e-16 of the same scale
+   adding v'': largest change of any component 8.4e-17 of the same scale (the second derivative does not enter)
+   in the cabin (r < 3.4 m, 10 points): largest component of the stationary stress-energy 9.9e-06 rho0, largest change while v changes 3.9e-08 rho0
+4b. what the tilted history (s = 1) asks of the wall
+   central plane, 15186 points, shift 0.02, differences against the stationary solution taken at v' = 1e-06 per metre
+   largest principal change of the stress = 591.8 m x v' x rho0 at (x, y) = (-12.60, 0.15) m; largest change of the energy density = 0.019 m x v' x rho0
+   for a change that would press with 1 g if the clock rates were kept (v' = 6.33e-17 per metre): stress 3.7e-14 rho0, energy density 1.2e-18 rho0
+5. the extra stress in the wall and the fastest change
+   central plane, 15186 points (0.3 m grid, half plane), shift 0.02; rho0 = 1.1225e-04 per m^2 = 1.512e+23 kg/m^3
+   largest principal extra stress = 105.83 m x v' x rho0, at (x, y) = (14.40, 0.15) m, r = 14.40 m
+   at a felt acceleration of 1 g (v' = 6.33e-17 per metre): 6.7e-15 rho0
+   it reaches 1 % of rho0 at v' = 9.45e-05 per metre: the paper's shift in 212 m of light travel (706 ns), felt acceleration 1.5e+13 m/s^2 = 1.5e+12 g
+   all-observer margins / rho0 with the shift constant (nec wec sec dec): -7.9e-09 -7.9e-09 -1.6e-08 -1.2e-08   (one evaluation: 4 s with compilation)
+   fastest change with all four conditions holding at every point (margin above -0.0001 rho0), at three values of the shift:
+      shift 0.005: v' = 5.222e-03 per metre (the paper's shift in 3.8 m of light travel = 12.8 ns far away, 9.7 ns in the cabin; felt acceleration 8.25e+13 g; extra stress 0.553 rho0); first to fail above it: sec at (x, y) = (-14.40, 0.15) m; with the shift falling at that rate the smallest margin is -1.6e-08 rho0 (rising: -1.6e-08)
+      shift 0.01: v' = 5.201e-03 per metre (the paper's shift in 3.8 m of light travel = 12.8 ns far away, 9.8 ns in the cabin; felt acceleration 8.21e+13 g; extra stress 0.550 rho0); first to fail above it: sec at (x, y) = (-14.40, 0.15) m; with the shift falling at that rate the smallest margin is -4.5e-05 rho0 (rising: -4.5e-05)
+      shift 0.02: v' = 5.112e-03 per metre (the paper's shift in 3.9 m of light travel = 13.1 ns far away, 9.9 ns in the cabin; felt acceleration 8.07e+13 g; extra stress 0.541 rho0); first to fail above it: sec at (x, y) = (-14.40, 0.15) m; with the shift falling at that rate the smallest margin is -5.3e-05 rho0 (rising: -5.3e-05)
+      the plane covers x < 0 and x > 0, and a shift falling at x is a shift rising at -x
+   the same limits by a second route: the stationary stress-energy plus the closed form of part 4, each condition decided from the eigenvalues of T^a_b (energy density and principal pressures), same threshold
+      shift 0.005: all four hold up to v' = 5.223e-03 per metre (first route: 5.222e-03); each alone: nec 9.782e-03, wec 9.782e-03, sec 5.223e-03, dec 8.993e-03; points not of type I at the limit: 0; with the shift constant the smallest margins are -1.6e-08 -1.6e-08 -3.2e-08 -2.4e-08
+      shift 0.01: all four hold up to v' = 5.201e-03 per metre (first route: 5.201e-03); each alone: nec 9.754e-03, wec 9.754e-03, sec 5.201e-03, dec 8.981e-03; points not of type I at the limit: 0; with the shift constant the smallest margins are -1.6e-08 -1.6e-08 -3.2e-08 -2.4e-08
+      shift 0.02: all four hold up to v' = 5.112e-03 per metre (first route: 5.112e-03); each alone: nec 9.226e-03, wec 9.226e-03, sec 5.112e-03, dec 8.934e-03; points not of type I at the limit: 0; with the shift constant the smallest margins are -1.6e-08 -1.6e-08 -3.2e-08 -2.4e-08
+      shift 0.02, each alone, as the time for the paper's shift on the far-away clock: nec 7.2 ns, wec 7.2 ns, sec 13.1 ns, dec 7.5 ns
+      shift 0.02, warpax's test over all observers at 0.98 and at 1.02 times each of these four limits: nec holds and fails, wec holds and fails, sec holds and fails, dec holds and fails
+      shift 0.02 with the clock rates tilted (s = 1): v' = 8.460e-04 per metre (the paper's shift in 78.9 ns far away, 60.1 ns in the cabin); first to fail above it: sec at (x, y) = (12.90, 0.15) m
+      the same from the eigenvalues of the stress-energy warpax differentiates: v' = 8.457e-04 per metre
+6. figure
+   written: spin_up.png
+7. how uniform the cabin of the replica is (largest deviation inside the given radius)
+   r < 3.0 m: clock rate N 2.6e-12, radial metric B 4.7e-10, shift profile S 0.0e+00, density 1.1e-06 of its peak
+   r < 3.4 m: clock rate N 7.1e-10, radial metric B 5.7e-08, shift profile S 0.0e+00, density 4.8e-05 of its peak
+   r < 4.2 m: clock rate N 7.5e-08, radial metric B 3.3e-06, shift profile S 0.0e+00, density 1.1e-03 of its peak
